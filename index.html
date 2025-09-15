@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunaris Atelier - Digital & Data Artisans</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FDFBF6;
+            --text-color: #2D3748;
+            --accent-color: #BDB7AB;
+            --border-color: #e5e5e5;
+        }
+        html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+        body { 
+            font-family: 'Manrope', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-color);
+            background: 
+            background-size: cover;
+        }
+        h1, h2, h3, h4, .font-serif { font-family: 'Cormorant Garamond', serif; }
+        
+        .nav-link-active::after { 
+            content: ''; display: block; width: 100%; height: 1px; 
+            background-color: var(--accent-color); margin-top: 2px;
+        }
+        
+        /* Mengubah arah animasi sidebar menjadi dari kiri */
+        #sidebar { transform: translateX(-100%); }
+        body.sidebar-open #sidebar { transform: translateX(0); }
+        
+        /* Mengontrol visibilitas ikon hamburger/close */
+        .hamburger-icon { display: block; }
+        .close-icon { display: none; }
+        body.sidebar-open .hamburger-icon { display: none; }
+        body.sidebar-open .close-icon { display: block; }
+
+        body.sidebar-open { overflow: hidden; }
+    </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <canvas id="bg-canvas" class="fixed top-0 left-0 -z-10"></canvas>
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-[var(--bg-color)] shadow-lg z-50 transition-transform duration-300 ease-in-out md:hidden">
+        <div class="p-8 pt-20">
+            <nav class="flex flex-col space-y-4 text-xl text-left">
+                <a href="#home" class="sidebar-link py-2 hover:text-[var(--accent-color)] transition-colors">Home</a>
+                <a href="#services" class="sidebar-link py-2 hover:text-[var(--accent-color)] transition-colors">Layanan</a>
+                <a href="#portfolio" class="sidebar-link py-2 hover:text-[var(--accent-color)] transition-colors">Portofolio</a>
+                <a href="#contact" class="sidebar-link py-2 hover:text-[var(--accent-color)] transition-colors">Kontak</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="overlay" class="fixed inset-0 bg-black/20 z-40 transition-opacity duration-300 md:hidden opacity-0 pointer-events-none"></div>
+
+    <div class="relative z-10 w-full">
+        <header class="fixed top-0 left-0 w-full z-20 bg-[var(--bg-color)]/80 backdrop-blur-md border-b border-[var(--border-color)]">
+            <div class="container mx-auto px-6 py-5 flex justify-between items-center">
+                <h1 class="text-3xl font-bold">Lunaris<span style="color: var(--accent-color);">.</span></h1>
+                
+                <nav class="hidden md:flex items-center space-x-10 text-lg">
+                    <a href="#home" class="nav-link transition-colors flex flex-col items-center hover:text-[var(--accent-color)]"><span>Home</span></a>
+                    <a href="#services" class="nav-link transition-colors flex flex-col items-center hover:text-[var(--accent-color)]"><span>Layanan</span></a>
+                    <a href="#portfolio" class="nav-link transition-colors flex flex-col items-center hover:text-[var(--accent-color)]"><span>Portofolio</span></a>
+                    <a href="#contact" class="nav-link transition-colors flex flex-col items-center hover:text-[var(--accent-color)]"><span>Kontak</span></a>
+                </nav>
+                
+                <button id="hamburger-btn" class="z-50 md:hidden">
+                    <svg class="hamburger-icon w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    <svg class="close-icon w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+        </header>
+        
+        <main class="container mx-auto px-6">
+            <section id="home" class="min-h-screen flex items-center pt-24">
+                <div class="max-w-3xl">
+                    <h2 class="text-4xl sm:text-5xl md:text-8xl font-bold leading-tight reveal">Seni Bertemu Sains. <br class="hidden md:block">Visi Menjadi Realitas.</h2>
+                    <p class="text-lg md:text-xl max-w-2xl mt-8 reveal leading-relaxed">Lunaris Atelier adalah butik digital tempat ide-ide cemerlang diwujudkan menjadi solusi teknologi yang presisi, platform yang intuitif, dan pengalaman digital yang tak terlupakan. Kami bukan hanya membangun, kami menciptakan.</p>
+                    <div class="mt-10 reveal"><a href="#contact" class="inline-block outline-button px-8 py-3 md:px-10 md:py-4 text-base md:text-lg font-medium rounded-sm border border-[var(--border-color)] hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] hover:border-[var(--text-color)] transition-colors duration-300">Diskusi Proyek Anda</a></div>
+                </div>
+            </section>
+
+            <section id="services" class="py-20 md:py-32">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl md:text-6xl font-bold reveal tracking-wide">Keahlian Kami</h3>
+                    <p class="text-base md:text-lg mt-4 reveal leading-relaxed">Solusi yang dirancang dengan presisi dan kreativitas.</p>
+                </div>
+                <div id="services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10"></div>
+            </section>
+            
+            <section id="portfolio" class="py-20 md:py-32">
+                <div class="text-center mb-16">
+                    <h3 class="text-4xl md:text-6xl font-bold reveal tracking-wide">Karya Pilihan</h3>
+                    <p class="text-base md:text-lg mt-4 reveal leading-relaxed">Studi kasus dalam inovasi dan desain.</p>
+                </div>
+                <div id="portfolio-container" class="space-y-16 md:space-y-20"></div>
+            </section>
+            
+            <section id="contact" class="py-20 md:py-32">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h3 class="text-4xl md:text-6xl font-bold reveal tracking-wide">Visi Anda, Awal dari Kolaborasi Kita.</h3>
+                    <p class="text-base md:text-lg mt-4 mb-12 reveal leading-relaxed">Setiap proyek besar dimulai dengan percakapan. Bagikan ide, tujuan, atau tantangan Anda, dan mari kita lihat bagaimana kita dapat merancangnya bersama.</p>
+                    <div class="reveal border border-[var(--border-color)] p-6 md:p-12 rounded-sm">
+                        <form action="#" method="POST" class="space-y-6 text-left">
+                           <div class="grid md:grid-cols-2 gap-6">
+                               <div><label for="name" class="block text-sm mb-1">Nama</label><input type="text" id="name" name="name" class="w-full px-4 py-3 border rounded-sm bg-transparent border-[var(--border-color)] transition-shadow duration-200 focus:border-[var(--accent-color)] focus:ring-2 focus:ring-opacity-50 focus:ring-[var(--accent-color)]"></div>
+                               <div><label for="email" class="block text-sm mb-1">Email</label><input type="email" id="email" name="email" class="w-full px-4 py-3 border rounded-sm bg-transparent border-[var(--border-color)] transition-shadow duration-200 focus:border-[var(--accent-color)] focus:ring-2 focus:ring-opacity-50 focus:ring-[var(--accent-color)]"></div>
+                           </div>
+                           <div><label for="message" class="block text-sm mb-1">Pesan Anda</label><textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border rounded-sm bg-transparent border-[var(--border-color)] transition-shadow duration-200 focus:border-[var(--accent-color)] focus:ring-2 focus:ring-opacity-50 focus:ring-[var(--accent-color)]"></textarea></div>
+                           <div class="text-right"><button type="submit" class="outline-button px-10 py-3 text-base md:text-lg font-medium rounded-sm border border-[var(--border-color)] hover:bg-[var(--text-color)] hover:text-[var(--bg-color)] hover:border-[var(--text-color)] transition-colors duration-300">Mulai Percakapan</button></div>
+                        </form>
+                    </div>
+                     <div class="mt-12 reveal">
+                        <p class="text-lg mb-4">Atau hubungi kami langsung melalui:</p>
+                        <div class="flex justify-center items-center space-x-6 md:space-x-8">
+                            <a href="https://wa.me/6281234567890" target="_blank" class="flex items-center space-x-2 group transition-transform duration-300 hover:-translate-y-1">
+                                <svg class="w-6 h-6 text-[var(--accent-color)] group-hover:text-[var(--text-color)] transition-colors" fill="currentColor" viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.886-.004 2.114.65 4.16 1.824 5.942l-1.095 4.022 4.212-1.1z"/></svg>
+                                <span class="group-hover:underline">WhatsApp</span>
+                            </a>
+                             <a href="https://instagram.com/lunaris" target="_blank" class="flex items-center space-x-2 group transition-transform duration-300 hover:-translate-y-1">
+                                <svg class="w-6 h-6 text-[var(--accent-color)] group-hover:text-[var(--text-color)] transition-colors" fill="currentColor" viewBox="0 0 24 24" role="img" aria-label="Instagram"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664 4.771 4.919-4.919 1.266-.057 1.645-.069 4.85-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.28-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.441 1.441 1.441 1.441-.645 1.441-1.441-.645-1.44-1.441-1.44z"/></svg>
+                                <span class="group-hover:underline">Instagram</span>
+                            </a>
+                            <a href="mailto:hello@lunaris.atelier" class="flex items-center space-x-2 group transition-transform duration-300 hover:-translate-y-1">
+                                <svg class="w-6 h-6 text-[var(--accent-color)] group-hover:text-[var(--text-color)] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24" role="img" aria-label="Email"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <span class="group-hover:underline">Email</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer class="border-t border-[var(--border-color)] mt-16 text-[var(--text-color)]">
+            <div class="container mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-center md:text-left">
+                <div class="lg:col-span-1">
+                    <h4 class="text-2xl font-bold font-serif">Lunaris.</h4>
+                    <p class="text-sm mt-2 text-gray-500 leading-relaxed">Merancang pengalaman digital yang elegan dan berdampak.</p>
+                </div>
+                <div>
+                    <h5 class="font-bold tracking-wider uppercase text-sm">Tautan</h5>
+                    <nav class="mt-4 flex flex-col space-y-2 text-gray-500">
+                        <a href="#services" class="hover:underline">Layanan</a>
+                        <a href="#portfolio" class="hover:underline">Portofolio</a>
+                        <a href="#contact" class="hover:underline">Kontak</a>
+                    </nav>
+                </div>
+                <div>
+                    <h5 class="font-bold tracking-wider uppercase text-sm">Hubungi</h5>
+                     <nav class="mt-4 flex flex-col space-y-2 text-gray-500">
+                        <a href="https://wa.me/6281234567890" target="_blank" class="hover:underline">WhatsApp</a>
+                        <a href="https://instagram.com/lunaris" target="_blank" class="hover:underline">Instagram</a>
+                        <a href="mailto:hello@lunaris.atelier" class="hover:underline">Email</a>
+                    </nav>
+                </div>
+                <div class="map-container rounded-sm overflow-hidden border border-[var(--border-color)] min-h-[150px]">
+                     <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.333333333333!2d106.824583!3d-6.188222!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f42c55555555%3A0x5e6b7d2e2e6b7d2e!2sMonumen%20Nasional!5e0!3m2!1sen!2sid!4v1631720208123!5m2!1sen!2sid0"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+            <div class="text-center py-6 border-t border-[var(--border-color)]">
+                <p class="text-sm text-gray-400">© 2025 Lunaris Atelier. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

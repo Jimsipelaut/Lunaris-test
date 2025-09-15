@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Pengembangan Web Visioner",
+    "description": "Kami menciptakan platform web yang tidak hanya berfungsi sempurna, tetapi juga memberikan pengalaman yang berkesan dan intuitif bagi pengguna Anda.",
+    "tags": ["Aplikasi Kustom", "E-commerce", "Situs Perusahaan"]
+  },
+  {
+    "title": "Analitik & Wawasan Data",
+    "description": "Mengubah data mentah menjadi narasi yang kuat. Kami membantu Anda menemukan pola, memahami pelanggan, dan membuat keputusan yang lebih cerdas.",
+    "tags": ["Visualisasi Data", "Business Intelligence", "Machine Learning"]
+  },
+  {
+    "title": "Desain Antarmuka & Pengalaman",
+    "description": "Setiap piksel dan interaksi dirancang dengan tujuan. Kami membangun jembatan antara teknologi Anda dan penggunanya melalui desain yang humanis.",
+    "tags": ["UI/UX Research", "Prototyping", "Design Systems"]
+  }
+]

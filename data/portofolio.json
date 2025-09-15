@@ -1,0 +1,20 @@
+[
+  {
+    "image": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?q=80&w=1470&auto=format&fit=crop",
+    "category": "Platform Digital",
+    "title": "Artisan Connect",
+    "description": "Sebuah platform e-commerce yang dirancang untuk perajin lokal, dengan fokus pada penceritaan visual dan pengalaman belanja yang imersif untuk menghubungkan pembuat dengan pembeli."
+  },
+  {
+    "image": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?q=80&w=1470&auto=format&fit=crop",
+    "category": "Analisis Data",
+    "title": "Insight Dashboard",
+    "description": "Mengembangkan dasbor analitik interaktif untuk perusahaan ritel, memberikan wawasan real-time tentang perilaku konsumen dan efektivitas rantai pasokan."
+  },
+  {
+    "image": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1472&auto=format&fit=crop",
+    "category": "Identitas Digital",
+    "title": "Veritas Law Firm",
+    "description": "Membangun kembali identitas digital untuk sebuah firma hukum, menciptakan situs web yang mencerminkan profesionalisme, kepercayaan, dan keahlian mereka."
+  }
+]
