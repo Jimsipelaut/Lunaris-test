@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/porto3d.CS5u30eF.js","_astro/lite3d.B577d7lh.js"])))=>i.map(i=>d[i]);
+import{_ as o}from"./preload-helper.BlTxHScW.js";document.addEventListener("astro:page-load",()=>{if(!document.querySelector("[data-porto3d]"))return;const e=()=>o(()=>import("./porto3d.CS5u30eF.js"),__vite__mapDeps([0,1])).then(t=>t.initPorto3D());"requestIdleCallback"in window?requestIdleCallback(e,{timeout:900}):setTimeout(e,250)});
