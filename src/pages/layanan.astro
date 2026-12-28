@@ -1,50 +1,28 @@
 ---
 import Base from '../layouts/Base.astro';
-const layanan = [
-  ['01', 'Sistem Inventory & POS Custom', 'Produk utama', 'Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke supplier, dan laporan laba dalam satu sistem, dengan hak akses per peran: owner, admin, marketing, kasir, dan karyawan.'],
-  ['02', 'Presensi QR / Barcode', 'Pintu masuk', 'Absensi karyawan menggunakan QR atau barcode dari HP, dengan rekap kehadiran otomatis per periode. Sesuai sebagai project pertama karena manfaatnya langsung terasa.'],
-  ['03', 'Dashboard Penjualan & BI', 'Pintu masuk', 'Data penjualan dari Excel atau sistem yang sudah ada kami olah menjadi dashboard: tren penjualan, produk terlaris, segmentasi pelanggan, dan retensi pelanggan.'],
-  ['04', 'Website Company Profile', 'Pintu masuk', 'Website perusahaan yang cepat dan mudah ditemukan di Google, dilengkapi katalog produk dan tombol WhatsApp agar calon pelanggan mudah menghubungi Anda.'],
-  ['05', 'Audit Stok & Alur Kasir', 'Konsultasi', 'Kami memeriksa alur stok, kasir, dan pencatatan Anda, kemudian menyampaikan temuan tertulis beserta rekomendasi perbaikan. Tanpa kewajiban melanjutkan ke project sistem.'],
-  ['06', 'Aplikasi Web & Mobile', 'Pengembangan', 'Aplikasi web dan Android sesuai kebutuhan usaha, dari sistem internal sampai aplikasi pelanggan, dengan biaya operasional yang dijaga tetap hemat.'],
+const layanan=[
+ ['01','Sistem Inventory & POS Custom','Produk utama','Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke supplier, dan laporan laba dalam satu sistem, dengan hak akses owner, admin, marketing, kasir, dan karyawan.'],
+ ['02','Presensi QR / Barcode','Karyawan','Absensi karyawan dari HP dengan rekap kehadiran otomatis per periode. Project pertama yang manfaatnya langsung terasa.'],
+ ['03','Dashboard Penjualan & BI','Data','Data penjualan dari Excel atau sistem yang ada diolah menjadi dashboard: tren, produk terlaris, segmentasi dan retensi pelanggan.'],
+ ['04','Website Company Profile','Digital presence','Website perusahaan cepat dan terindeks Google, katalog produk, dan jalur kontak yang jelas untuk calon pelanggan.'],
+ ['05','Audit Stok & Alur Kasir','Konsultasi','Pemeriksaan alur stok, kasir, dan pencatatan, disampaikan sebagai temuan tertulis beserta rekomendasi. Tanpa kewajiban lanjut project.'],
+ ['06','Aplikasi Web & Mobile','Pengembangan','Sistem internal sampai aplikasi pelanggan, biaya operasional dijaga tetap hemat.'],
 ];
 ---
-<Base
-  title="Layanan Lunaris Teams — Sistem Inventory, POS, Absensi & Dashboard UMKM"
-  description="Layanan Lunaris Teams: sistem inventory dan POS custom, presensi QR karyawan, dashboard penjualan dan BI, website company profile, serta audit alur stok dan kasir untuk toko dan UMKM."
-  path="/layanan/"
->
-  <section class="wrap phero">
-    <div class="sticker floaty" data-parallax="0.05" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#C6F16D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
-    </div>
-    <div class="sticker wiggle" data-parallax="0.09" style="bottom:8%;right:24vw;width:66px;height:66px" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
-    </div>
-    <p class="badge pink">★ Layanan</p>
-    <h1><span class="line">Layanan sistem</span><span class="line">&amp; data untuk</span><span class="line">toko &amp; <span class="hl lime">UMKM.</span></span></h1>
-    <p class="lead">Sistem dibangun mengikuti alur operasional usaha Anda, bukan aplikasi jadi yang dipaksakan untuk semua jenis usaha. Laporan disusun agar pemilik usaha dapat mengambil keputusan berdasarkan data penjualan dan stok yang tercatat.</p>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="cards" style="padding-top:26px">
-        {layanan.map(([no, h, tag, p]) => (
-          <a class="card rv" href="/kontak/">
-            <span class="no">{no}</span><span class="tag">{tag}</span>
-            <h3>{h}</h3><p>{p}</p><span class="arr">↗</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-  <section class="band band-yellow bigcta">
-    <div class="wrap section-pad">
-      <div class="sticker wiggle" data-parallax="0.07" style="top:48px;right:6vw;width:92px;height:92px" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
-      </div>
-      <h2 class="rv">Belum yakin layanan mana yang <span class="hl">sesuai?</span></h2>
-      <p class="rv">Sampaikan kondisi operasional usaha Anda saat ini. Kami bantu menentukan layanan yang paling relevan dengan kebutuhan dan skala usaha Anda.</p>
-      <a class="cta solid rv" href="/kontak/">Konsultasi gratis ↗</a>
-    </div>
-  </section>
+<Base title="Layanan Lunaris Teams — Sistem Bisnis, Presensi, Dashboard & Aplikasi" description="Layanan teknologi informasi Lunaris Teams: sistem inventory dan POS custom, presensi QR, dashboard penjualan dan BI, website company profile, audit alur stok dan kasir, aplikasi web dan mobile." path="/layanan/">
+<section class="phero"><div class="wrap">
+<p class="kicker">Layanan — SYS / DEV / DATA</p>
+<h1><span class="line"><span>Layanan</span></span><span class="line"><span class="outline">teknologi</span></span><span class="line"><span>informasi<span class="org">.</span></span></span></h1>
+<p class="lead">Sistem dibangun mengikuti alur operasional usaha Anda. Laporan disusun agar pemilik usaha mengambil keputusan dari data penjualan dan stok yang tercatat.</p>
+</div></section>
+<section style="padding-top:40px"><div class="wrap">
+<div class="rows">{layanan.map(([no,h,tag,p])=>(
+<a class="row rv" href="/kontak/"><span class="rno">/{no}</span><h3><span class="rtag">{tag}</span>{h}</h3><p>{p}</p><span class="arr">↗</span></a>))}
+</div></div></section>
+<section class="bigcta"><div class="wrap">
+<p class="kicker rv">Konsultasi gratis</p>
+<h2 class="rv">Belum yakin layanan mana yang <span class="org">sesuai?</span></h2>
+<p class="rv">Sampaikan kondisi operasional usaha Anda. Kami bantu menentukan layanan paling relevan dengan kebutuhan dan skala usaha Anda.</p>
+<a class="cta solid rv" href="/kontak/">Konsultasi gratis ↗</a>
+</div></section>
 </Base>

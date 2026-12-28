@@ -1,54 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
-const prinsip = [
-  ['Ruang lingkup tertulis sejak awal', 'Pekerjaan yang dikerjakan, hal yang tidak termasuk, jadwal, dan biaya disepakati secara tertulis sebelum pengerjaan dimulai.'],
-  ['Uji coba sebelum digunakan', 'Sistem diuji terlebih dahulu di staging dengan data contoh. Keputusan untuk menerapkan sistem berada di tangan Anda.'],
-  ['Biaya operasional yang wajar', 'Teknologi dipilih berdasarkan kebutuhan dan skala usaha, dengan biaya operasional bulanan yang masuk akal untuk UMKM.'],
-  ['Data usaha milik Anda', 'Data dan akses sistem adalah milik Anda. Kami membantu pengelolaan sistem tanpa membatasi akses Anda terhadap data sendiri.'],
+const prinsip=[
+ ['Ruang lingkup tertulis','Pekerjaan, batasan, jadwal, dan biaya disepakati tertulis sebelum pengerjaan dimulai.'],
+ ['Uji coba sebelum digunakan','Sistem diuji di staging dengan data contoh. Keputusan menerapkan berada di tangan Anda.'],
+ ['Biaya operasional wajar','Teknologi dipilih sesuai kebutuhan dan skala usaha, biaya bulanan masuk akal untuk UMKM.'],
+ ['Data milik Anda','Data dan akses sistem adalah milik Anda, tanpa ketergantungan yang mengunci.'],
 ];
 ---
-<Base
-  title="Tentang Lunaris Teams — Tim Sistem & Data untuk Toko dan UMKM"
-  description="Lunaris Teams adalah tim dua orang berlatar Sistem Informasi: pengembangan sistem operasional toko dan analisis data/dashboard untuk UMKM di Indonesia."
-  path="/tentang/"
->
-  <section class="wrap phero">
-    <div class="sticker floaty" data-parallax="0.05" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
-    </div>
-    <p class="badge purple">★ Tentang kami</p>
-    <h1><span class="line">Tentang</span><span class="line">Lunaris <span class="hl yellow">Teams.</span></span></h1>
-    <p class="lead">Lunaris Teams adalah tim dua orang berlatar belakang Sistem Informasi yang berfokus pada dua bidang: pengembangan sistem operasional untuk toko dan UMKM, serta analisis data dan dashboard penjualan. Karena timnya kecil, Anda berkomunikasi langsung dengan orang yang mengerjakan sistem Anda.</p>
-  </section>
-  <section>
-    <div class="wrap">
-      <div class="work" style="padding-top:26px">
-        <article class="card rv c6">
-          <span class="tag">Sistem &amp; backend</span>
-          <h3 style="margin-top:34px">Muhammad Pashya<br />Mahesa Farhat</h3>
-          <p>Berfokus pada arsitektur sistem, backend, database, dan aplikasi. Berpengalaman membangun sistem HR dan sistem operasional toko dengan hak akses per peran dan pengujian otomatis.</p>
-          <a class="more" href="https://github.com/Jimsipelaut"><span>GitHub ↗</span></a>
-        </article>
-        <article class="card rv c6">
-          <span class="tag">Data &amp; dashboard</span>
-          <h3 style="margin-top:34px">Naufal Daffa<br />Erlangga</h3>
-          <p>Berfokus pada analisis data dan machine learning: segmentasi pelanggan, analisis attrition, dan dashboard yang membantu pemilik usaha membaca kondisi usaha dari data.</p>
-          <a class="more" href="https://github.com/nfldffa"><span>GitHub ↗</span></a>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="band band-green">
-    <div class="wrap">
-      <div class="shead">
-        <div><p class="badge rv">Prinsip kerja</p>
-        <h2 class="rv">Prinsip yang kami terapkan di setiap <span class="hl">project.</span></h2></div>
-      </div>
-      <div class="steps">
-        {prinsip.map(([h, p], i) => (
-          <div class="step rv"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
+<Base title="Tentang Lunaris Teams — Tim Teknologi Informasi Berdiri 2026" description="Lunaris Teams terbentuk 2026 di Bekasi: tim teknologi informasi dua orang berlatar Sistem Informasi, bergerak di sistem operasional bisnis, pengembangan aplikasi, dan analisis data." path="/tentang/">
+<section class="phero"><div class="wrap">
+<p class="kicker">Tentang kami — EST. 2026</p>
+<h1><span class="line"><span>Tim teknologi</span></span><span class="line"><span class="outline">informasi</span></span><span class="line"><span>dua orang<span class="org">.</span></span></span></h1>
+<p class="lead">Lunaris Teams terbentuk pada <strong>2026</strong> di Bekasi. Kami bergerak di bidang teknologi informasi untuk operasional bisnis: sistem inventory dan POS, HR dan presensi digital, aplikasi web dan mobile, serta analisis data dan dashboard. Karena timnya kecil, Anda berkomunikasi langsung dengan orang yang mengerjakan sistem Anda.</p>
+</div></section>
+<section style="padding-top:30px"><div class="wrap">
+<div class="vm">
+<div class="vm-card rv" data-ghost="Visi"><p class="mono org">Visi</p><h3>Operasional rapi, keputusan berbasis data.</h3>
+<p>Menjadi mitra teknologi bagi toko dan UMKM Indonesia agar operasionalnya tercatat rapi dalam sistem dan setiap keputusan bisnis diambil dari data yang akurat, bukan perkiraan.</p></div>
+<div class="vm-card rv" data-ghost="Misi"><p class="mono org">Misi</p><h3>Yang kami lakukan.</h3>
+<ul>
+<li><b>01</b><span>Membangun sistem mengikuti alur bisnis klien, ruang lingkup dan biaya tertulis sejak awal.</span></li>
+<li><b>02</b><span>Menguji sistem di staging sebelum digunakan.</span></li>
+<li><b>03</b><span>Menjaga biaya operasional teknologi tetap wajar untuk UMKM.</span></li>
+<li><b>04</b><span>Memastikan data dan akses sistem tetap milik klien.</span></li>
+</ul></div>
+</div>
+<div class="work" style="margin-top:22px">
+<article class="card rv c6" data-tilt><span class="tag">Sistem & backend</span>
+<h3>Muhammad Pashya Mahesa Farhat</h3>
+<p>Arsitektur sistem, backend, database, dan aplikasi. Berpengalaman membangun sistem HR dan sistem operasional toko dengan hak akses per peran dan pengujian otomatis.</p>
+<div class="tags" style="margin-top:18px"><i>PHP</i><i>WordPress</i><i>Astro</i><i>Database</i><i>Sistem POS</i></div>
+<a class="more" href="https://github.com/Jimsipelaut">GitHub ↗</a></article>
+<article class="card rv c6" data-tilt><span class="tag">Data & machine learning</span>
+<h3>Naufal Daffa Erlangga</h3>
+<p>Analisis data dan machine learning: segmentasi pelanggan, analisis attrition, dan dashboard yang membantu pemilik usaha membaca kondisi usaha dari data.</p>
+<div class="tags" style="margin-top:18px"><i>Python</i><i>Power BI</i><i>MySQL</i><i>Segmentasi</i><i>ML</i></div>
+<a class="more" href="https://github.com/nfldffa">GitHub ↗</a></article>
+</div>
+</div></section>
+<section style="padding-top:0"><div class="wrap">
+<div class="shead"><div><p class="kicker rv">Prinsip kerja</p><h2 class="rv">Diterapkan di setiap <span class="org">project.</span></h2></div></div>
+<div class="steps">{prinsip.map(([h,p],i)=>(<div class="step rv"><span class="n">0{i+1}</span><h3>{h}</h3><p>{p}</p></div>))}</div>
+</div></section>
 </Base>

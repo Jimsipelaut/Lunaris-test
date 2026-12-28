@@ -1,106 +1,140 @@
 ---
 import Base from '../layouts/Base.astro';
-const layanan = [
-  ['01', 'Inventory & POS terhubung', 'Stok & kasir', 'Setiap transaksi penjualan mengurangi stok secara otomatis. Invoice dan surat jalan diterbitkan dari transaksi yang sama, tanpa input ulang.'],
-  ['02', 'Invoice & pembayaran tercatat', 'Keuangan', 'Invoice, bukti pembayaran bernomor, dan rekap penjualan harian tersimpan per transaksi sehingga mudah ditelusuri kembali.'],
-  ['03', 'Absensi karyawan QR', 'Karyawan', 'Karyawan melakukan presensi dengan QR atau barcode dari HP. Rekap kehadiran per periode terbentuk otomatis, tanpa rekap manual dari chat.'],
-  ['04', 'Dashboard & laporan penjualan', 'Data', 'Tren penjualan, produk terlaris, dan pelanggan paling bernilai ditampilkan dalam dashboard yang dapat dibaca langsung oleh pemilik usaha.'],
+const bidang=[
+ ['2026','Tahun berdiri','Lunaris Teams terbentuk pada 2026 di Bekasi sebagai tim teknologi informasi dua orang berlatar Sistem Informasi.'],
+ ['02','Orang inti','Anda berkomunikasi langsung dengan orang yang merancang dan membangun sistem Anda, tanpa perantara berlapis.'],
+ ['03','Bidang gerak','Sistem operasional bisnis, pengembangan aplikasi, dan analisis data — tiga bidang yang saling terhubung.'],
+ ['100%','Ruang lingkup tertulis','Pekerjaan, batasan, jadwal, dan biaya disepakati tertulis sebelum pengerjaan dimulai.'],
 ];
-const cara = [
-  ['Konsultasi & pemetaan kebutuhan', 'Kami mempelajari alur operasional usaha Anda saat ini dan menentukan bagian mana yang perlu disistemkan terlebih dahulu.'],
-  ['Proposal tertulis', 'Ruang lingkup pekerjaan, hal yang tidak termasuk, jadwal, dan biaya disepakati secara tertulis sebelum pengerjaan dimulai.'],
-  ['Uji coba di staging', 'Sistem diuji terlebih dahulu di lingkungan staging dengan data contoh. Anda menilai hasilnya sebelum sistem digunakan.'],
-  ['Implementasi & pendampingan', 'Setelah disetujui, sistem diterapkan di usaha Anda disertai dokumentasi singkat, pelatihan penggunaan, dan masa pendampingan.'],
+const skills=[
+ ['Sistem Operasional','SYS / 01','92%','Inventory, POS/kasir, invoice, surat jalan, pembelian, pembayaran, dan laporan keuangan operasional dalam satu sistem dengan hak akses per peran.',['Inventory','POS','Invoice','Multi-role','Audit log']],
+ ['Pengembangan Web','DEV / 02','90%','Aplikasi web dan company profile cepat, aman, dan mudah ditemukan di Google — dari landing page sampai sistem internal perusahaan.',['Astro','WordPress','PHP','JavaScript','SEO teknis']],
+ ['HR & Presensi Digital','SYS / 03','88%','Data karyawan, dokumen HR, rekrutmen, dan presensi QR/barcode dengan rekap otomatis per periode.',['Presensi QR','Data karyawan','Dokumen HR','Rekap otomatis']],
+ ['Data & Dashboard','DATA / 04','86%','Dashboard penjualan, segmentasi pelanggan, analisis retensi, dan pipeline data yang mengubah catatan transaksi menjadi keputusan.',['Power BI','MySQL','PostgreSQL','ETL Python','RFM / CLV']],
+ ['Aplikasi Mobile','DEV / 05','78%','Aplikasi Android untuk kebutuhan internal maupun pelanggan, dirancang hemat biaya operasional.',['Flutter','Firebase','Android widget']],
+ ['Integrasi & Otomasi','SYS / 06','84%','Menghubungkan sistem yang sudah ada, mengotomasi rekap dan notifikasi, serta merapikan alur data antar bagian.',['REST API','Webhook','Otomasi laporan','Migrasi data']],
 ];
-const marquee = 'Inventory ✦ POS / Kasir ✦ Invoice ✦ Surat Jalan ✦ Absensi QR ✦ Dashboard Penjualan ✦ ';
+const layanan=[
+ ['01','Sistem Inventory & POS Custom','Produk utama','Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke supplier, dan laporan laba dalam satu sistem, dengan hak akses owner, admin, marketing, kasir, dan karyawan.'],
+ ['02','Presensi QR / Barcode','Karyawan','Absensi dari HP karyawan dengan rekap kehadiran otomatis per periode, menggantikan rekap manual dari chat.'],
+ ['03','Dashboard Penjualan & BI','Data','Tren penjualan, produk terlaris, segmentasi dan retensi pelanggan dari data Excel atau sistem yang sudah berjalan.'],
+ ['04','Website Company Profile','Digital presence','Website perusahaan cepat dan terindeks Google, dilengkapi katalog produk dan jalur kontak yang jelas.'],
+ ['05','Audit Stok & Alur Kasir','Konsultasi','Pemeriksaan alur stok, kasir, dan pencatatan dengan temuan tertulis serta rekomendasi perbaikan.'],
+ ['06','Aplikasi Web & Mobile','Pengembangan','Sistem internal sampai aplikasi pelanggan, dibangun sesuai proses bisnis Anda.'],
+];
+const porto=[
+ ['c7','01','Studi kasus utama','Sistem Operasional Toko Material','Inventory, POS marketing, meja kasir terpisah, invoice, surat jalan setelah pembayaran lunas, akuntansi dan jurnal, HR dan absensi — hak akses per peran dengan pengujian otomatis.','https://github.com/Jimsipelaut/sagara-baja-suite'],
+ ['c5','02','Presensi','Presensi QR UKM','Pemindaian QR badge anggota dan rekap kehadiran otomatis, mobile-first.','https://github.com/Jimsipelaut/badminton-attendance'],
+ ['c4','03','Data & BI','Analisis Retensi Pelanggan','Cohort dan churn 18 bulan dengan MySQL dan Power BI, dikaitkan nilai pelanggan jangka panjang.','https://github.com/Jimsipelaut/Cohort-Retention-Analysis'],
+ ['c4','04','Data engineering','Pipeline Data Warehouse','ETL Python ke PostgreSQL skema bintang, dashboard eksekutif Power BI.','https://github.com/Jimsipelaut/data-warehouse-superstore-etl'],
+ ['c4','05','Mobile','OurSpace','Aplikasi Flutter dengan widget Android live, biaya operasional Rp0 di Firebase Spark.','https://github.com/Jimsipelaut/OurSpace'],
+];
+const cara=[
+ ['Konsultasi & pemetaan','Kami mempelajari alur operasional Anda dan menentukan bagian yang perlu disistemkan terlebih dahulu.'],
+ ['Proposal tertulis','Ruang lingkup, batasan, jadwal, dan biaya disepakati tertulis sebelum pengerjaan.'],
+ ['Uji coba staging','Sistem diuji di lingkungan staging dengan data contoh. Anda menilai sebelum digunakan.'],
+ ['Implementasi & pendampingan','Penerapan di usaha Anda, dokumentasi singkat, pelatihan, dan masa pendampingan.'],
+];
+const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard Data ✦ Web & Mobile ✦ Integrasi API ✦ ';
 ---
-<Base
-  title="Lunaris Teams — Sistem Stok, Kasir, Invoice & Dashboard untuk Toko dan UMKM"
-  description="Lunaris Teams membantu toko dan UMKM merapikan stok, kasir, invoice, absensi karyawan, dan laporan penjualan dalam satu sistem yang mudah dipakai."
-  path="/"
->
-  <section class="hero">
-    <div class="sticker floaty" data-parallax="0.05" style="top:5%;right:4vw;width:clamp(110px,17vw,230px);height:clamp(110px,17vw,230px)" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
-    </div>
-    <div class="sticker wiggle" data-parallax="0.09" style="top:46%;right:20vw;width:74px;height:74px" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
-    </div>
-    <div class="sticker spin-slow" data-parallax="0.04" style="bottom:24%;left:-34px;width:120px;height:120px" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#37C978" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
-    </div>
-    <p class="badge">★ Lunaris Teams — Bekasi, Indonesia</p>
-    <h1>
-      <span class="line">Sistem stok</span>
-      <span class="line">&amp; kasir untuk</span>
-      <span class="line">toko &amp; <span class="hl">UMKM.</span></span>
-    </h1>
-    <div class="hero-row">
-      <p>Lunaris Teams membangun <strong>sistem operasional untuk toko dan UMKM</strong>: inventory, POS/kasir, invoice, surat jalan, absensi karyawan, dan dashboard penjualan dalam satu sistem yang saling terhubung.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
-        <a class="cta solid" href="/kontak/">Konsultasi gratis ↗</a>
-        <a class="cta pink" href="/layanan/">Lihat layanan</a>
-        <span class="badge cream">Scroll ↓</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track"><span>{marquee.repeat(2)}</span><span>{marquee.repeat(2)}</span></div>
+<Base title="Lunaris Teams — Tim Teknologi Informasi: Sistem Bisnis, Aplikasi & Data" description="Lunaris Teams adalah tim teknologi informasi yang berdiri 2026 di Bekasi: sistem operasional bisnis, inventory dan POS, presensi digital, aplikasi web dan mobile, serta analisis data dan dashboard untuk toko dan UMKM." path="/">
+<section class="hero"><div class="wrap" style="width:100%">
+  <div class="hero-glow"></div>
+  <svg class="tower" data-parallax="0.06" viewBox="0 0 400 520" fill="none" aria-hidden="true">
+    <g stroke="#2c333c" stroke-width="1.5">
+      <path d="M200 30 340 110v240L200 430 60 350V110Z"/><path d="M60 110l140 80 140-80M200 190v240"/>
+      <path d="M60 190l140 80 140-80M60 270l140 80 140-80" opacity=".55"/>
+      <path d="M130 70v240M270 70v240" opacity=".4"/>
+    </g>
+    <g class="cube"><path d="M200 150l62 36v72l-62 36-62-36v-72Z" fill="rgba(255,90,0,.14)" stroke="#ff5a00" stroke-width="2"/>
+    <path d="M138 186l62 36 62-36M200 222v72" stroke="#ff5a00" stroke-width="2"/></g>
+    <circle cx="200" cy="30" r="5" fill="#ff5a00"/><circle cx="340" cy="350" r="4" fill="#7ee7ff"/><circle cx="60" cy="350" r="4" fill="#7ee7ff"/>
+  </svg>
+  <div class="hero-meta">
+    <span class="chip hot">● IT Systems Studio</span><span class="chip">Berdiri 2026</span><span class="chip">Bekasi — Indonesia</span>
   </div>
+  <h1>
+    <span class="line"><span>Lunaris</span></span>
+    <span class="line"><span class="outline">Teams</span></span>
+    <span class="line"><span>Teknologi<span class="org">.</span></span></span>
+  </h1>
+  <div class="hero-row">
+    <p>Kami adalah <strong>tim teknologi informasi</strong> yang membangun sistem operasional bisnis, aplikasi web dan mobile, serta dashboard data untuk toko dan UMKM — dirancang mengikuti proses bisnis Anda, bukan aplikasi jadi yang dipaksakan.</p>
+    <div class="ctas"><a class="cta solid" href="/kontak/">Konsultasi gratis ↗</a><a class="cta" href="/portofolio/">Lihat portofolio</a></div>
+  </div>
+  <div class="pillars">
+    <div class="pillar"><b>SYS<i>.</i></b><span>Sistem operasional: inventory, POS, invoice, HR, presensi.</span></div>
+    <div class="pillar"><b>DEV<i>.</i></b><span>Pengembangan: website, aplikasi web, dan aplikasi mobile.</span></div>
+    <div class="pillar"><b>DATA<i>.</i></b><span>Analitik: dashboard penjualan, segmentasi, dan pipeline data.</span></div>
+  </div>
+</div></section>
 
-  <section class="band band-yellow">
-    <div class="wrap section-pad manifesto">
-      <div class="sticker wiggle" data-parallax="0.07" style="top:44px;right:5vw;width:84px;height:84px" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#B9A7F9" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
-      </div>
-      <p class="badge pink rv">Masalah yang kami selesaikan</p>
-      <p class="big rv">Stok tidak akurat, tagihan tercecer, laporan <span class="hl lime">terlambat.</span></p>
-      <p class="sub rv">Banyak toko masih mencatat operasional dengan buku, chat, dan spreadsheet yang tidak saling terhubung. Akibatnya data stok tidak akurat, tagihan sulit ditelusuri, dan pemilik usaha tidak mengetahui hasil penjualan hari ini. Lunaris Teams merapikan proses tersebut ke dalam satu sistem.</p>
-    </div>
-  </section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>{mq.repeat(2)}</span><span>{mq.repeat(2)}</span></div></div>
 
-  <section>
-    <div class="wrap">
-      <div class="shead">
-        <div><p class="badge rv">01 — Layanan utama</p>
-        <h2 class="rv">Stok, kasir, dan laporan dalam <span class="hl yellow">satu sistem.</span></h2></div>
-        <p class="rv">Empat kebutuhan operasional yang paling umum di toko dan UMKM, dikerjakan dalam satu sistem yang saling terhubung.</p>
-      </div>
-      <div class="cards">
-        {layanan.map(([no, h, tag, p]) => (
-          <a class="card rv" href="/layanan/">
-            <span class="no">{no}</span><span class="tag">{tag}</span>
-            <h3>{h}</h3><p>{p}</p><span class="arr">↗</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+<section><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">01 — Profil</p>
+  <h2 class="rv">Bergerak di teknologi informasi untuk <span class="org">operasional bisnis.</span></h2></div>
+  <p class="rv">Lunaris Teams terbentuk pada 2026 dari dua orang berlatar Sistem Informasi: satu berfokus arsitektur sistem dan backend, satu berfokus analisis data dan machine learning.</p></div>
+  <div class="grid4">{bidang.map(([n,h,p])=>(<div class="cell rv"><div class="num">{n}</div><h3>{h}</h3><p>{p}</p></div>))}</div>
+</div></section>
 
-  <section class="band band-purple">
-    <div class="wrap">
-      <div class="shead">
-        <div><p class="badge yellow rv">02 — Cara kami bekerja</p>
-        <h2 class="rv">Proses kerja yang jelas, dari konsultasi sampai <span class="hl">implementasi.</span></h2></div>
-      </div>
-      <div class="steps">
-        {cara.map(([h, p], i) => (
-          <div class="step rv"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
-        ))}
-      </div>
-    </div>
-  </section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">02 — Keahlian</p>
+  <h2 class="rv">Skill yang kami <span class="outline">kerjakan.</span></h2></div>
+  <p class="rv">Enam area keahlian inti, masing-masing terbukti di project nyata pada portofolio kami.</p></div>
+  <div class="skills">{skills.map(([h,lvl,w,p,tags])=>(
+    <div class="skill rv"><div class="skill-top"><h3>{h}</h3><span class="lvl">{lvl}</span></div>
+    <p>{p}</p><div class="tags">{tags.map((t)=>(<i>{t}</i>))}</div>
+    <div class="bar" style={`--w:${w}`}><i></i></div></div>))}
+  </div>
+</div></section>
 
-  <section class="band band-green bigcta">
-    <div class="wrap section-pad">
-      <div class="sticker floaty" data-parallax="0.06" style="top:52px;right:6vw;width:110px;height:110px" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
-      </div>
-      <p class="badge rv">Konsultasi awal</p>
-      <h2 class="rv">Diskusikan kebutuhan sistem <span class="hl yellow">toko Anda.</span></h2>
-      <p class="rv">Konsultasi awal tidak dikenakan biaya dan tanpa kewajiban. Kami bantu menilai apakah usaha Anda membutuhkan sistem baru atau cukup merapikan sistem yang sudah ada.</p>
-      <a class="cta pink rv" href="/kontak/">Hubungi kami ↗</a>
-    </div>
-  </section>
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">03 — Visi & misi</p>
+  <h2 class="rv">Arah yang kami <span class="org">pegang.</span></h2></div></div>
+  <div class="vm">
+    <div class="vm-card rv" data-ghost="Visi"><p class="mono org">Visi</p><h3>Operasional rapi, keputusan berbasis data.</h3>
+    <p>Menjadi mitra teknologi bagi toko dan UMKM Indonesia agar operasionalnya tercatat rapi dalam sistem dan setiap keputusan bisnis diambil dari data yang akurat, bukan perkiraan.</p></div>
+    <div class="vm-card rv" data-ghost="Misi"><p class="mono org">Misi</p><h3>Yang kami lakukan.</h3>
+    <ul>
+      <li><b>01</b><span>Membangun sistem mengikuti alur bisnis klien, dengan ruang lingkup dan biaya tertulis sejak awal.</span></li>
+      <li><b>02</b><span>Menguji sistem di staging sebelum digunakan, agar klien menilai hasil sebelum diterapkan.</span></li>
+      <li><b>03</b><span>Menjaga biaya operasional teknologi tetap wajar untuk skala UMKM.</span></li>
+      <li><b>04</b><span>Memastikan data dan akses sistem tetap milik klien sepenuhnya.</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">04 — Layanan</p>
+  <h2 class="rv">Layanan <span class="outline">kami.</span></h2></div>
+  <p class="rv">Dari sistem inti sampai pintu masuk yang ringan. Arahkan kursor, klik untuk konsultasi.</p></div>
+  <div class="rows">{layanan.map(([no,h,tag,p])=>(
+    <a class="row rv" href="/kontak/"><span class="rno">/{no}</span>
+    <h3><span class="rtag">{tag}</span>{h}</h3><p>{p}</p><span class="arr">↗</span></a>))}
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">05 — Portofolio</p>
+  <h2 class="rv">Project yang sudah <span class="org">berjalan.</span></h2></div>
+  <p class="rv">Project utama kami sistem operasional toko material di Bekasi. Setiap project tertaut ke repositori GitHub.</p></div>
+  <div class="work">{porto.map(([cls,no,tag,h,p,href])=>(
+    <article class={`card rv ${cls}`} data-tilt><span class="ghost">{no}</span><span class="tag">{tag}</span>
+    <h3>{h}</h3><p>{p}</p><a class="more" href={href}>Lihat repositori ↗</a></article>))}
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">06 — Proses kerja</p>
+  <h2 class="rv">Jelas dari awal sampai <span class="outline">berjalan.</span></h2></div></div>
+  <div class="steps">{cara.map(([h,p],i)=>(<div class="step rv"><span class="n">0{i+1}</span><h3>{h}</h3><p>{p}</p></div>))}</div>
+</div></section>
+
+<section class="bigcta"><div class="wrap">
+  <p class="kicker rv">Konsultasi awal — gratis</p>
+  <h2 class="rv">Diskusikan kebutuhan sistem <span class="org">bisnis Anda.</span></h2>
+  <p class="rv">Tanpa kewajiban. Kami bantu menilai apakah usaha Anda membutuhkan sistem baru atau cukup merapikan sistem yang sudah ada.</p>
+  <a class="cta solid rv" href="/kontak/">Hubungi kami ↗</a>
+</div></section>
 </Base>
