@@ -1,0 +1,23 @@
+---
+const { items } = Astro.props;
+---
+<div class="work porto-work">{items.map(([cls,no,tag,h,p,href,kind])=>(
+  <a class={`porto-card rv ${cls}`} href={href} target="_blank" rel="noopener" data-porto3d={kind}
+     aria-label={`${h} — ${p} Buka repositori.`}>
+    <span class="porto-stage" aria-hidden="true"></span>
+    <span class="porto-hint" aria-hidden="true">drag · putar</span>
+    <span class="porto-meta">
+      <span class="porto-no">/{no}</span>
+      <span class="porto-titles"><small>{tag}</small><strong>{h}</strong></span>
+      <span class="porto-arr">↗</span>
+    </span>
+    <span class="porto-desc">{p}</span>
+  </a>))}
+</div>
+<script>
+document.addEventListener('astro:page-load',()=>{
+  if(!document.querySelector('[data-porto3d]'))return;
+  const go=()=>import('../scripts/porto3d.js').then(m=>m.initPorto3D());
+  'requestIdleCallback'in window?requestIdleCallback(go,{timeout:900}):setTimeout(go,250);
+});
+</script>

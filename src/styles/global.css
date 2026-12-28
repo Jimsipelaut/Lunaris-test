@@ -186,3 +186,41 @@ section::before{content:'';position:absolute;inset:0;pointer-events:none;
 footer{background:radial-gradient(900px 460px at 50% 118%,rgba(255,90,0,.2),transparent 65%)}
 @media(max-width:900px){.hero3d{top:2%;right:-26vw;width:110vw;height:62svh;opacity:.75}}
 @media(prefers-reduced-motion:reduce){.layer-aurora,.layer-conic{animation:none}[data-tilt]::after{display:none}}
+
+/* ===== portofolio objek interaktif ===== */
+.porto-card{grid-column:span 6;position:relative;display:block;height:clamp(340px,38vw,470px);
+ border:1px solid var(--line);overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ background:radial-gradient(620px 380px at var(--mx,78%) var(--my,12%),rgba(255,90,0,.2),transparent 62%),
+ radial-gradient(520px 340px at 8% 96%,rgba(126,231,255,.13),transparent 62%),
+ linear-gradient(160deg,rgba(255,255,255,.06),rgba(13,16,20,.94) 55%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 24px 56px rgba(0,0,0,.4);
+ transition:border-color .35s,box-shadow .35s}
+.porto-card.c7{grid-column:span 7}.porto-card.c5{grid-column:span 5}
+.porto-card.c4{grid-column:span 4;height:clamp(320px,30vw,410px)}
+.porto-card.c12{grid-column:span 12;height:clamp(340px,34vw,440px)}
+.porto-card:hover{border-color:rgba(255,90,0,.7);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 36px 90px rgba(0,0,0,.55),0 20px 70px rgba(255,90,0,.26)}
+.porto-card.dragging{cursor:grabbing;border-color:var(--org)}
+.porto-stage{position:absolute;inset:0 0 64px}
+.porto-stage canvas{display:block;width:100%;height:100%}
+.porto-hint{position:absolute;top:16px;right:18px;font-family:var(--mono);font-size:10px;letter-spacing:.18em;
+ text-transform:uppercase;color:var(--mut);border:1px solid var(--line);padding:6px 10px;
+ background:rgba(8,9,11,.55);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s;pointer-events:none}
+.porto-card:hover .porto-hint{opacity:1}
+.porto-meta{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;
+ padding:16px 20px;border-top:1px solid var(--line);
+ background:linear-gradient(180deg,rgba(10,12,15,.25),rgba(8,9,11,.92));backdrop-filter:blur(8px)}
+.porto-no{font-family:var(--mono);color:var(--org);font-size:13px;letter-spacing:.12em}
+.porto-titles{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.porto-titles small{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--org2)}
+.porto-titles strong{font-family:var(--disp);font-weight:400;font-size:clamp(19px,2vw,27px);
+ text-transform:uppercase;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.porto-arr{font-size:24px;transition:transform .35s;color:var(--org)}
+.porto-card:hover .porto-arr{transform:translate(5px,-5px) rotate(45deg)}
+.porto-desc{position:absolute;left:20px;right:20px;bottom:92px;max-width:520px;color:#dbe1e8;
+ font-size:14.5px;line-height:1.6;padding:14px 16px;border:1px solid rgba(255,255,255,.14);
+ background:rgba(8,9,11,.78);backdrop-filter:blur(10px);opacity:0;transform:translateY(10px);
+ transition:.35s;pointer-events:none}
+.porto-card:hover .porto-desc,.porto-card:focus-visible .porto-desc{opacity:1;transform:none}
+@media(max-width:900px){.porto-card,.porto-card.c7,.porto-card.c5,.porto-card.c4{grid-column:span 12;height:380px}}
+@media(prefers-reduced-motion:reduce){.porto-desc{transition:none}}

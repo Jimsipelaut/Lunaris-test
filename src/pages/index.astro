@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PortoGrid from '../components/PortoGrid.astro';
 const bidang=[
  ['2026','Tahun berdiri','Lunaris Teams terbentuk pada 2026 di Bekasi sebagai tim teknologi informasi dua orang berlatar Sistem Informasi.'],
  ['02','Orang inti','Anda berkomunikasi langsung dengan orang yang merancang dan membangun sistem Anda, tanpa perantara berlapis.'],
@@ -23,11 +24,11 @@ const layanan=[
  ['06','Aplikasi Web & Mobile','Pengembangan','Sistem internal sampai aplikasi pelanggan, dibangun sesuai proses bisnis Anda.'],
 ];
 const porto=[
- ['c7','01','Studi kasus utama','Sistem Operasional Toko Material','Inventory, POS marketing, meja kasir terpisah, invoice, surat jalan setelah pembayaran lunas, akuntansi dan jurnal, HR dan absensi — hak akses per peran dengan pengujian otomatis.','https://github.com/Jimsipelaut/sagara-baja-suite'],
- ['c5','02','Presensi','Presensi QR UKM','Pemindaian QR badge anggota dan rekap kehadiran otomatis, mobile-first.','https://github.com/Jimsipelaut/badminton-attendance'],
- ['c4','03','Data & BI','Analisis Retensi Pelanggan','Cohort dan churn 18 bulan dengan MySQL dan Power BI, dikaitkan nilai pelanggan jangka panjang.','https://github.com/Jimsipelaut/Cohort-Retention-Analysis'],
- ['c4','04','Data engineering','Pipeline Data Warehouse','ETL Python ke PostgreSQL skema bintang, dashboard eksekutif Power BI.','https://github.com/Jimsipelaut/data-warehouse-superstore-etl'],
- ['c4','05','Mobile','OurSpace','Aplikasi Flutter dengan widget Android live, biaya operasional Rp0 di Firebase Spark.','https://github.com/Jimsipelaut/OurSpace'],
+ ['c7','01','Studi kasus utama','Sistem Operasional Toko Material','Inventory, POS marketing, meja kasir terpisah, invoice, surat jalan setelah pembayaran lunas, akuntansi dan jurnal, HR dan absensi — hak akses per peran dengan pengujian otomatis.','https://github.com/Jimsipelaut/sagara-baja-suite','sagara'],
+ ['c5','02','Presensi','Presensi QR UKM','Pemindaian QR badge anggota dan rekap kehadiran otomatis, mobile-first.','https://github.com/Jimsipelaut/badminton-attendance','qr'],
+ ['c4','03','Data & BI','Analisis Retensi Pelanggan','Cohort dan churn 18 bulan dengan MySQL dan Power BI, dikaitkan nilai pelanggan jangka panjang.','https://github.com/Jimsipelaut/Cohort-Retention-Analysis','cohort'],
+ ['c4','04','Data engineering','Pipeline Data Warehouse','ETL Python ke PostgreSQL skema bintang, dashboard eksekutif Power BI.','https://github.com/Jimsipelaut/data-warehouse-superstore-etl','star'],
+ ['c4','05','Mobile','OurSpace','Aplikasi Flutter dengan widget Android live, biaya operasional Rp0 di Firebase Spark.','https://github.com/Jimsipelaut/OurSpace','phone'],
 ];
 const cara=[
  ['Konsultasi & pemetaan','Kami mempelajari alur operasional Anda dan menentukan bagian yang perlu disistemkan terlebih dahulu.'],
@@ -113,11 +114,8 @@ const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard D
 <section style="padding-top:0"><div class="wrap">
   <div class="shead"><div><p class="kicker rv">05 — Portofolio</p>
   <h2 class="rv">Project yang sudah <span class="org">berjalan.</span></h2></div>
-  <p class="rv">Project utama kami sistem operasional toko material di Bekasi. Setiap project tertaut ke repositori GitHub.</p></div>
-  <div class="work">{porto.map(([cls,no,tag,h,p,href])=>(
-    <article class={`card rv ${cls}`} data-tilt><span class="ghost">{no}</span><span class="tag">{tag}</span>
-    <h3>{h}</h3><p>{p}</p><a class="more" href={href}>Lihat repositori ↗</a></article>))}
-  </div>
+  <p class="rv">Objeknya bisa diputar — arahkan kursor, seret, lalu klik untuk membuka repositori.</p></div>
+  <PortoGrid items={porto} />
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
