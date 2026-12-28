@@ -38,18 +38,13 @@ const cara=[
 const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard Data ✦ Web & Mobile ✦ Integrasi API ✦ ';
 ---
 <Base title="Lunaris Teams — Tim Teknologi Informasi: Sistem Bisnis, Aplikasi & Data" description="Lunaris Teams adalah tim teknologi informasi yang berdiri 2026 di Bekasi: sistem operasional bisnis, inventory dan POS, presensi digital, aplikasi web dan mobile, serta analisis data dan dashboard untuk toko dan UMKM." path="/">
-<section class="hero"><div class="wrap" style="width:100%">
-  <div class="hero-glow"></div>
-  <svg class="tower" data-parallax="0.06" viewBox="0 0 400 520" fill="none" aria-hidden="true">
-    <g stroke="#2c333c" stroke-width="1.5">
-      <path d="M200 30 340 110v240L200 430 60 350V110Z"/><path d="M60 110l140 80 140-80M200 190v240"/>
-      <path d="M60 190l140 80 140-80M60 270l140 80 140-80" opacity=".55"/>
-      <path d="M130 70v240M270 70v240" opacity=".4"/>
-    </g>
-    <g class="cube"><path d="M200 150l62 36v72l-62 36-62-36v-72Z" fill="rgba(255,90,0,.14)" stroke="#ff5a00" stroke-width="2"/>
-    <path d="M138 186l62 36 62-36M200 222v72" stroke="#ff5a00" stroke-width="2"/></g>
-    <circle cx="200" cy="30" r="5" fill="#ff5a00"/><circle cx="340" cy="350" r="4" fill="#7ee7ff"/><circle cx="60" cy="350" r="4" fill="#7ee7ff"/>
-  </svg>
+<section class="hero">
+  <div class="hero-layers" aria-hidden="true">
+    <div class="layer layer-aurora"></div><div class="layer layer-conic"></div>
+    <div class="layer layer-grid"></div><div class="layer layer-vignette"></div>
+  </div>
+  <div class="hero3d" data-hero3d aria-hidden="true"></div>
+  <div class="wrap" style="width:100%">
   <div class="hero-meta">
     <span class="chip hot">● IT Systems Studio</span><span class="chip">Berdiri 2026</span><span class="chip">Bekasi — Indonesia</span>
   </div>
@@ -63,9 +58,9 @@ const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard D
     <div class="ctas"><a class="cta solid" href="/kontak/">Konsultasi gratis ↗</a><a class="cta" href="/portofolio/">Lihat portofolio</a></div>
   </div>
   <div class="pillars">
-    <div class="pillar"><b>SYS<i>.</i></b><span>Sistem operasional: inventory, POS, invoice, HR, presensi.</span></div>
-    <div class="pillar"><b>DEV<i>.</i></b><span>Pengembangan: website, aplikasi web, dan aplikasi mobile.</span></div>
-    <div class="pillar"><b>DATA<i>.</i></b><span>Analitik: dashboard penjualan, segmentasi, dan pipeline data.</span></div>
+    <div class="pillar" data-tilt><b>SYS<i>.</i></b><span>Sistem operasional: inventory, POS, invoice, HR, presensi.</span></div>
+    <div class="pillar" data-tilt><b>DEV<i>.</i></b><span>Pengembangan: website, aplikasi web, dan aplikasi mobile.</span></div>
+    <div class="pillar" data-tilt><b>DATA<i>.</i></b><span>Analitik: dashboard penjualan, segmentasi, dan pipeline data.</span></div>
   </div>
 </div></section>
 
@@ -75,7 +70,7 @@ const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard D
   <div class="shead"><div><p class="kicker rv">01 — Profil</p>
   <h2 class="rv">Bergerak di teknologi informasi untuk <span class="org">operasional bisnis.</span></h2></div>
   <p class="rv">Lunaris Teams terbentuk pada 2026 dari dua orang berlatar Sistem Informasi: satu berfokus arsitektur sistem dan backend, satu berfokus analisis data dan machine learning.</p></div>
-  <div class="grid4">{bidang.map(([n,h,p])=>(<div class="cell rv"><div class="num">{n}</div><h3>{h}</h3><p>{p}</p></div>))}</div>
+  <div class="grid4">{bidang.map(([n,h,p])=>(<div class="cell rv" data-tilt><div class="num">{n}</div><h3>{h}</h3><p>{p}</p></div>))}</div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -83,7 +78,7 @@ const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard D
   <h2 class="rv">Skill yang kami <span class="outline">kerjakan.</span></h2></div>
   <p class="rv">Enam area keahlian inti, masing-masing terbukti di project nyata pada portofolio kami.</p></div>
   <div class="skills">{skills.map(([h,lvl,w,p,tags])=>(
-    <div class="skill rv"><div class="skill-top"><h3>{h}</h3><span class="lvl">{lvl}</span></div>
+    <div class="skill rv" data-tilt><div class="skill-top"><h3>{h}</h3><span class="lvl">{lvl}</span></div>
     <p>{p}</p><div class="tags">{tags.map((t)=>(<i>{t}</i>))}</div>
     <div class="bar" style={`--w:${w}`}><i></i></div></div>))}
   </div>
@@ -93,9 +88,9 @@ const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard D
   <div class="shead"><div><p class="kicker rv">03 — Visi & misi</p>
   <h2 class="rv">Arah yang kami <span class="org">pegang.</span></h2></div></div>
   <div class="vm">
-    <div class="vm-card rv" data-ghost="Visi"><p class="mono org">Visi</p><h3>Operasional rapi, keputusan berbasis data.</h3>
+    <div class="vm-card rv" data-tilt data-ghost="Visi"><p class="mono org">Visi</p><h3>Operasional rapi, keputusan berbasis data.</h3>
     <p>Menjadi mitra teknologi bagi toko dan UMKM Indonesia agar operasionalnya tercatat rapi dalam sistem dan setiap keputusan bisnis diambil dari data yang akurat, bukan perkiraan.</p></div>
-    <div class="vm-card rv" data-ghost="Misi"><p class="mono org">Misi</p><h3>Yang kami lakukan.</h3>
+    <div class="vm-card rv" data-tilt data-ghost="Misi"><p class="mono org">Misi</p><h3>Yang kami lakukan.</h3>
     <ul>
       <li><b>01</b><span>Membangun sistem mengikuti alur bisnis klien, dengan ruang lingkup dan biaya tertulis sejak awal.</span></li>
       <li><b>02</b><span>Menguji sistem di staging sebelum digunakan, agar klien menilai hasil sebelum diterapkan.</span></li>
@@ -138,3 +133,4 @@ const mq='Sistem Operasional ✦ Inventory & POS ✦ Presensi QR ✦ Dashboard D
   <a class="cta solid rv" href="/kontak/">Hubungi kami ↗</a>
 </div></section>
 </Base>
+<script>document.addEventListener("astro:page-load",()=>{const go=()=>import("../scripts/hero3d.js").then(m=>m.initHero3D());"requestIdleCallback"in window?requestIdleCallback(go,{timeout:900}):setTimeout(go,250)});</script>

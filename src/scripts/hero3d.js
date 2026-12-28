@@ -1,335 +1,201 @@
-// Hero object Lunaris Teams — bukan game, ini etalase compro.
-// 12 teknik rendering diterapkan halus ke satu objek hero (bulan Lunaris
-// di atas pedestal sistem/gudang abstrak) supaya materialnya realistis,
-// bukan plastik, tapi tetap ringan dan tidak mengganggu teks.
-// 1 PBR · 2 Normal map · 3 Roughness map · 4 Clearcoat · 5 AO (kontak/baked)
-// 6 Environment lighting (PMREM) · 7 Planar reflection · 8 Fog + light shaft
-// 9 GPU particles (debu cahaya) · 10 Emissive + HDR bloom
-// 11 Motion blur halus (afterimage) · 12 ACES filmic tone mapping
+// Lunaris Teams hero 3D — objek sistem interaktif (Three.js)
+// Inti icosahedron metalik + wireframe oranye, cincin orbit, node modul
+// melayang, partikel debu data. Mengikuti mouse (lerp), berhenti saat
+// di luar layar, statis pada prefers-reduced-motion.
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { Reflector } from 'three/addons/objects/Reflector.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { AfterimagePass } from 'three/addons/postprocessing/AfterimagePass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
-const canvas = document.getElementById('hero-3d');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ORG = 0xff5a00, CYAN = 0x7ee7ff, VIO = 0x8b5cf6;
 
-if (canvas && !reduceMotion) {
-  try {
-    init(canvas);
-  } catch (err) {
-    canvas.remove(); // fallback: gradasi CSS hero tetap tampil
-  }
-} else if (canvas) {
-  canvas.remove();
-}
+export function initHero3D() {
+  const host = document.querySelector('[data-hero3d]');
+  if (!host || host.dataset.ready) return;
+  host.dataset.ready = '1';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function makeNoiseTexture(size, base, spread, repeat) {
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const ctx = c.getContext('2d');
-  const img = ctx.createImageData(size, size);
-  for (let i = 0; i < img.data.length; i += 4) {
-    const v = base + (Math.random() - 0.5) * spread;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
-    img.data[i + 3] = 255;
-  }
-  ctx.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(repeat, repeat);
-  return tex;
-}
-
-function makeNormalTexture(size, repeat) {
-  // Normal map prosedural: permukaan batu/logam berpori halus.
-  const c = document.createElement('canvas');
-  c.width = c.height = size;
-  const ctx = c.getContext('2d');
-  const img = ctx.createImageData(size, size);
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const i = (y * size + x) * 4;
-      const n = Math.sin(x * 0.35) * Math.cos(y * 0.3) + (Math.random() - 0.5) * 0.9;
-      img.data[i] = 128 + n * 42;
-      img.data[i + 1] = 128 + Math.cos(x * 0.22 + y * 0.18) * 36;
-      img.data[i + 2] = 235;
-      img.data[i + 3] = 255;
-    }
-  }
-  ctx.putImageData(img, 0, 0);
-  const tex = new THREE.CanvasTexture(c);
-  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(repeat, repeat);
-  return tex;
-}
-
-function makeRadialShadowTexture() {
-  // AO kontak/baked: bayangan lembut supaya objek menapak, tidak melayang.
-  const c = document.createElement('canvas');
-  c.width = c.height = 256;
-  const ctx = c.getContext('2d');
-  const g = ctx.createRadialGradient(128, 128, 10, 128, 128, 128);
-  g.addColorStop(0, 'rgba(0,0,0,0.72)');
-  g.addColorStop(0.55, 'rgba(0,0,0,0.34)');
-  g.addColorStop(1, 'rgba(0,0,0,0)');
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 256, 256);
-  return new THREE.CanvasTexture(c);
-}
-
-function init(canvas) {
-  const hero = canvas.parentElement;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; // 12
-  renderer.toneMappingExposure = 1.12;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.15;
+  host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x07090f, 0.028); // 8: fog halus
+  scene.fog = new THREE.FogExp2(0x08090b, 0.045);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+  camera.position.set(0, 0.4, 11.5);
 
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 1.55, 10.5);
+  // ---- cahaya berlapis: oranye utama, cyan rim, violet fill ----
+  scene.add(new THREE.AmbientLight(0x334155, 1.6));
+  const key = new THREE.PointLight(ORG, 260, 40); key.position.set(6, 5, 6); scene.add(key);
+  const rim = new THREE.PointLight(CYAN, 180, 40); rim.position.set(-7, -3, 4); scene.add(rim);
+  const fill = new THREE.PointLight(VIO, 110, 40); fill.position.set(-4, 6, -4); scene.add(fill);
+  const front = new THREE.DirectionalLight(0xffffff, 1.1); front.position.set(2, 3, 8); scene.add(front);
 
-  // 6: environment lighting 360° (PMREM) — pantulan material terasa nyata
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  const world = new THREE.Group(); scene.add(world);
 
-  const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.6); // cahaya hangat
-  keyLight.position.set(5, 8, 6);
-  keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
-  keyLight.shadow.radius = 6;
-  scene.add(keyLight);
-  const rimLight = new THREE.DirectionalLight(0x4d8dff, 1.7); // bayangan dingin
-  rimLight.position.set(-7, 3, -5);
-  scene.add(rimLight);
-  scene.add(new THREE.HemisphereLight(0x8fb4ff, 0x0b0e18, 0.35));
-
-  const normalTex = makeNormalTexture(256, 5); // 2
-  const roughTex = makeNoiseTexture(256, 150, 130, 5); // 3
-  const aoTex = makeNoiseTexture(256, 205, 70, 3); // 5 (aoMap)
-
-  const group = new THREE.Group();
-  group.position.set(2.55, -0.35, 0);
-  scene.add(group);
-
-  // Bulan Lunaris: batu PBR + clearcoat tipis seperti permukaan basah/pernis
-  const moonMat = new THREE.MeshPhysicalMaterial({
-    color: 0xd8d2c2,
-    metalness: 0.08,
-    roughness: 0.62,
-    roughnessMap: roughTex,
-    normalMap: normalTex,
-    normalScale: new THREE.Vector2(0.55, 0.55),
-    aoMap: aoTex,
-    aoMapIntensity: 0.85,
-    clearcoat: 0.55, // 4
-    clearcoatRoughness: 0.32,
-    envMapIntensity: 0.9,
-  });
-  const moon = new THREE.Mesh(new THREE.SphereGeometry(1.55, 72, 72), moonMat);
-  moon.position.y = 2.05;
-  moon.castShadow = true;
-  group.add(moon);
-
-  // Cincin orbit logam: PBR metal + emissive tipis (10)
-  const ringMat = new THREE.MeshPhysicalMaterial({
-    color: 0x9db8e8,
-    metalness: 1,
-    roughness: 0.24,
-    roughnessMap: roughTex,
-    clearcoat: 0.8,
-    clearcoatRoughness: 0.18,
-    emissive: 0x1256c4,
-    emissiveIntensity: 0.55,
-    envMapIntensity: 1.5,
-  });
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.25, 0.045, 24, 180), ringMat);
-  ring.position.y = 2.05;
-  ring.rotation.set(1.18, 0.25, 0);
-  group.add(ring);
-
-  // Pedestal sistem: blok-blok seperti rak gudang / modul sistem
-  const steelMat = new THREE.MeshPhysicalMaterial({
-    color: 0x2a3550,
-    metalness: 0.85,
-    roughness: 0.38,
-    roughnessMap: roughTex,
-    normalMap: normalTex,
-    normalScale: new THREE.Vector2(0.22, 0.22),
-    aoMap: aoTex,
-    aoMapIntensity: 0.9,
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.28,
-    envMapIntensity: 1.1,
-  });
-  const glowMat = new THREE.MeshStandardMaterial({
-    color: 0x111111,
-    emissive: 0xffc400,
-    emissiveIntensity: 2.4,
-    roughness: 0.4,
-  });
-  const blocks = [
-    [-1.15, 0.28, 0, 1.15, 0.56, 1.15],
-    [0.05, 0.28, 0.12, 1.3, 0.56, 1.3],
-    [1.28, 0.28, -0.08, 1.0, 0.56, 1.0],
-    [-0.62, 0.84, 0.05, 1.25, 0.56, 1.25],
-    [0.72, 0.84, -0.02, 1.1, 0.56, 1.1],
-    [0.02, 1.4, 0, 1.35, 0.56, 1.35],
-  ];
-  blocks.forEach(([x, y, z, w, h, d], i) => {
-    const block = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), steelMat);
-    block.position.set(x, y, z);
-    block.castShadow = true;
-    block.receiveShadow = true;
-    group.add(block);
-    if (i % 2 === 0) {
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.045, 0.02), glowMat);
-      strip.position.set(x, y + 0.12, z + d / 2 + 0.012);
-      group.add(strip);
-    }
-  });
-
-  // 7: planar reflection lantai + lapisan gelap kasar di atasnya (pantulan lembut)
-  const mirror = new Reflector(new THREE.CircleGeometry(5.4, 64), {
-    clipBias: 0.003,
-    textureWidth: 1024,
-    textureHeight: 1024,
-    color: 0x39445e,
-  });
-  mirror.rotation.x = -Math.PI / 2;
-  mirror.position.set(2.55, -0.02, 0);
-  scene.add(mirror);
-  const floorVeil = new THREE.Mesh(
-    new THREE.CircleGeometry(5.4, 64),
+  // ---- inti: icosahedron metalik gelap + wireframe oranye + inti energi ----
+  const core = new THREE.Group(); world.add(core);
+  const coreSolid = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.55, 1),
     new THREE.MeshPhysicalMaterial({
-      color: 0x0a0f1e,
-      metalness: 0.2,
-      roughness: 0.42,
-      roughnessMap: roughTex,
-      normalMap: normalTex,
-      normalScale: new THREE.Vector2(0.16, 0.16),
-      transparent: true,
-      opacity: 0.68,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.22,
-    }),
-  );
-  floorVeil.rotation.x = -Math.PI / 2;
-  floorVeil.position.set(2.55, 0.0, 0);
-  floorVeil.receiveShadow = true;
-  scene.add(floorVeil);
+      color: 0x14181f, metalness: 0.92, roughness: 0.28,
+      clearcoat: 0.7, clearcoatRoughness: 0.35, flatShading: true,
+      emissive: 0x1a0a00, emissiveIntensity: 0.6,
+    }));
+  core.add(coreSolid);
+  const coreWire = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.58, 1)),
+    new THREE.LineBasicMaterial({ color: ORG, transparent: true, opacity: 0.95 }));
+  core.add(coreWire);
+  const energy = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.72, 2),
+    new THREE.MeshStandardMaterial({
+      color: 0x2a0e00, emissive: ORG, emissiveIntensity: 2.6,
+      metalness: 0.1, roughness: 0.4, flatShading: true,
+    }));
+  core.add(energy);
+  // halo gradien di belakang inti (sprite radial)
+  const haloTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d');
+    const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    grad.addColorStop(0, 'rgba(255,90,0,0.55)');
+    grad.addColorStop(0.45, 'rgba(255,90,0,0.18)');
+    grad.addColorStop(1, 'rgba(255,90,0,0)');
+    g.fillStyle = grad; g.fillRect(0, 0, 256, 256);
+    return new THREE.CanvasTexture(c);
+  })();
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  halo.scale.setScalar(9); halo.position.z = -1.6; world.add(halo);
 
-  // 5: AO kontak di bawah pedestal
-  const contact = new THREE.Mesh(
-    new THREE.PlaneGeometry(5.6, 5.6),
-    new THREE.MeshBasicMaterial({ map: makeRadialShadowTexture(), transparent: true, depthWrite: false }),
-  );
-  contact.rotation.x = -Math.PI / 2;
-  contact.position.set(2.55, 0.02, 0);
-  scene.add(contact);
-
-  // 8: berkas cahaya volumetrik halus (kerucut aditif)
-  const shaft = new THREE.Mesh(
-    new THREE.ConeGeometry(2.5, 7.5, 48, 1, true),
-    new THREE.MeshBasicMaterial({
-      color: 0x8fb4ff,
-      transparent: true,
-      opacity: 0.055,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    }),
-  );
-  shaft.position.set(3.6, 3.4, -0.6);
-  shaft.rotation.z = 0.32;
-  scene.add(shaft);
-
-  // 9: partikel GPU — debu cahaya, bukan hujan game
-  const particleCount = 420;
-  const positions = new Float32Array(particleCount * 3);
-  for (let i = 0; i < particleCount; i++) {
-    positions[i * 3] = 2.55 + (Math.random() - 0.5) * 9;
-    positions[i * 3 + 1] = Math.random() * 5.2;
-    positions[i * 3 + 2] = (Math.random() - 0.5) * 5;
+  // ---- cincin orbit miring (torus tipis) ----
+  const rings = [];
+  const ringDefs = [
+    [2.75, 0.016, ORG, 1.15, 0.35], [3.25, 0.011, CYAN, 1.35, -0.5],
+    [3.8, 0.008, 0x9aa3ad, 0.9, 0.9],
+  ];
+  for (const [r, tube, col, rx, rz] of ringDefs) {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(r, tube, 10, 180),
+      new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.75 }));
+    ring.rotation.set(rx, 0, rz); world.add(ring); rings.push(ring);
   }
-  const particleGeo = new THREE.BufferGeometry();
-  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const particles = new THREE.Points(
-    particleGeo,
-    new THREE.PointsMaterial({
-      color: 0xe8dcc3,
-      size: 0.035,
-      transparent: true,
-      opacity: 0.55,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
-  scene.add(particles);
 
-  // Post-processing: 10 bloom halus + 11 motion blur sangat tipis
-  const composer = new EffectComposer(renderer);
-  composer.addPass(new RenderPass(scene, camera));
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.42, 0.65, 0.82);
-  composer.addPass(bloom);
-  const afterimage = new AfterimagePass(0.72);
-  composer.addPass(afterimage);
-  composer.addPass(new OutputPass());
-
-  let targetX = 0;
-  let targetY = 0;
-  hero.addEventListener('pointermove', (event) => {
-    const rect = hero.getBoundingClientRect();
-    targetX = ((event.clientX - rect.left) / rect.width - 0.5) * 0.55;
-    targetY = ((event.clientY - rect.top) / rect.height - 0.5) * 0.3;
-  });
-
-  function resize() {
-    const w = hero.clientWidth;
-    const h = hero.clientHeight;
-    renderer.setSize(w, h, false);
-    composer.setSize(w, h);
-    camera.aspect = w / h;
-    camera.position.z = w < 760 ? 13.5 : 10.5;
-    group.position.x = w < 760 ? 0.9 : 2.55;
-    mirror.position.x = floorVeil.position.x = contact.position.x = group.position.x;
-    camera.updateProjectionMatrix();
+  // ---- node modul: kubus kecil metalik mengorbit inti ----
+  const nodes = [];
+  const nodeCols = [ORG, CYAN, VIO, ORG, CYAN, 0xf2f3f0];
+  for (let i = 0; i < 6; i++) {
+    const s = 0.2 + (i % 3) * 0.07;
+    const m = new THREE.Mesh(
+      new THREE.BoxGeometry(s, s, s),
+      new THREE.MeshPhysicalMaterial({
+        color: 0x181d24, metalness: 0.9, roughness: 0.25, clearcoat: 0.8,
+        emissive: nodeCols[i], emissiveIntensity: 0.55, flatShading: true,
+      }));
+    const edge = new THREE.LineSegments(
+      new THREE.EdgesGeometry(m.geometry),
+      new THREE.LineBasicMaterial({ color: nodeCols[i], transparent: true, opacity: 0.9 }));
+    m.add(edge); world.add(m);
+    nodes.push({
+      mesh: m, radius: 2.9 + (i % 3) * 0.55, speed: 0.22 + i * 0.045,
+      phase: (i / 6) * Math.PI * 2, tilt: 0.35 + (i % 3) * 0.28, spin: 0.6 + i * 0.22,
+    });
   }
-  resize();
-  window.addEventListener('resize', resize);
+  // garis penghubung inti -> node (data link)
+  const linkGeo = new THREE.BufferGeometry();
+  const linkPos = new Float32Array(nodes.length * 6);
+  linkGeo.setAttribute('position', new THREE.BufferAttribute(linkPos, 3));
+  const links = new THREE.LineSegments(linkGeo, new THREE.LineBasicMaterial({
+    color: ORG, transparent: true, opacity: 0.28, blending: THREE.AdditiveBlending,
+  }));
+  world.add(links);
 
-  let visible = true;
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-  }).observe(hero);
-  document.addEventListener('visibilitychange', () => {
-    visible = !document.hidden;
-  });
+  // ---- partikel debu data ----
+  const N = 520, pPos = new Float32Array(N * 3), pCol = new Float32Array(N * 3);
+  const palette = [new THREE.Color(ORG), new THREE.Color(CYAN), new THREE.Color(0xf2f3f0), new THREE.Color(VIO)];
+  for (let i = 0; i < N; i++) {
+    const r = 3.4 + Math.random() * 5.5, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pPos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    pPos[i * 3 + 1] = r * Math.cos(ph) * 0.72;
+    pPos[i * 3 + 2] = r * Math.sin(ph) * Math.sin(th) - 1.5;
+    const c = palette[i % palette.length];
+    pCol[i * 3] = c.r; pCol[i * 3 + 1] = c.g; pCol[i * 3 + 2] = c.b;
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+  const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+    size: 0.045, vertexColors: true, transparent: true, opacity: 0.85,
+    depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
+  world.add(particles);
+
+  // ---- lantai grid perspektif samar ----
+  const grid = new THREE.GridHelper(26, 34, ORG, 0x232a33);
+  grid.material.transparent = true; grid.material.opacity = 0.16;
+  grid.position.y = -3.4; scene.add(grid);
+
+  // ---- interaksi mouse / sentuh / scroll ----
+  let mx = 0, my = 0, tx = 0, ty = 0, visible = true, raf = 0;
+  const onMove = (e) => {
+    tx = (e.clientX / innerWidth - 0.5) * 2;
+    ty = (e.clientY / innerHeight - 0.5) * 2;
+  };
+  addEventListener('pointermove', onMove, { passive: true });
+
+  const resize = () => {
+    const w = host.clientWidth || 600, h = host.clientHeight || 600;
+    renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const s = w < 560 ? 0.72 : 1; world.scale.setScalar(s);
+  };
+  resize(); addEventListener('resize', resize);
 
   const clock = new THREE.Clock();
-  function tick() {
-    requestAnimationFrame(tick);
+  const frame = () => {
+    raf = requestAnimationFrame(frame);
     if (!visible) return;
     const t = clock.getElapsedTime();
-    group.rotation.y = Math.sin(t * 0.22) * 0.34 + targetX;
-    moon.rotation.y = t * 0.06;
-    moon.position.y = 2.05 + Math.sin(t * 0.8) * 0.07;
-    ring.rotation.z = t * 0.14;
-    particles.rotation.y = t * 0.018;
-    particles.position.y = Math.sin(t * 0.35) * 0.12;
-    camera.position.x += (targetX * 1.4 - camera.position.x) * 0.04;
-    camera.position.y += (1.55 - targetY - camera.position.y) * 0.04;
-    camera.lookAt(1.15, 1.35, 0);
-    composer.render();
+    mx += (tx - mx) * 0.045; my += (ty - my) * 0.045;
+    world.rotation.y = mx * 0.55 + Math.sin(t * 0.12) * 0.08;
+    world.rotation.x = my * 0.32;
+    world.position.y = Math.sin(t * 0.9) * 0.16;
+    core.rotation.y = t * 0.32; core.rotation.x = Math.sin(t * 0.4) * 0.22;
+    energy.rotation.y = -t * 0.8; energy.rotation.z = t * 0.5;
+    const pulse = 1 + Math.sin(t * 2.4) * 0.07; energy.scale.setScalar(pulse);
+    halo.material.opacity = 0.8 + Math.sin(t * 2.4) * 0.2;
+    rings[0].rotation.z += 0.0016; rings[1].rotation.z -= 0.0011; rings[2].rotation.z += 0.0007;
+    nodes.forEach((n, i) => {
+      const a = n.phase + t * n.speed;
+      n.mesh.position.set(
+        Math.cos(a) * n.radius,
+        Math.sin(a * 1.7 + n.phase) * n.tilt + Math.sin(t * 1.3 + i) * 0.12,
+        Math.sin(a) * n.radius * 0.62);
+      n.mesh.rotation.x = t * n.spin; n.mesh.rotation.y = t * n.spin * 0.8;
+      linkPos.set([0, 0, 0, n.mesh.position.x, n.mesh.position.y, n.mesh.position.z], i * 6);
+    });
+    linkGeo.attributes.position.needsUpdate = true;
+    particles.rotation.y = t * 0.03;
+    key.position.x = 6 + mx * 3; key.position.y = 5 - my * 3;
+    camera.position.x = mx * 0.7; camera.position.y = 0.4 - my * 0.5;
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  };
+
+  if (reduced) { // satu frame statis
+    world.rotation.set(0.15, 0.5, 0); core.rotation.y = 0.6;
+    nodes.forEach((n, i) => {
+      n.mesh.position.set(Math.cos(n.phase) * n.radius, Math.sin(n.phase * 1.7) * n.tilt, Math.sin(n.phase) * n.radius * 0.62);
+      linkPos.set([0, 0, 0, n.mesh.position.x, n.mesh.position.y, n.mesh.position.z], i * 6);
+    });
+    renderer.render(scene, camera);
+    return;
   }
-  tick();
+  new IntersectionObserver((es) => es.forEach((e) => { visible = e.isIntersecting; })).observe(host);
+  frame();
+  document.addEventListener('astro:before-swap', () => {
+    cancelAnimationFrame(raf); removeEventListener('pointermove', onMove);
+    removeEventListener('resize', resize); renderer.dispose();
+  }, { once: true });
 }

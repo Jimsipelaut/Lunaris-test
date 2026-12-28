@@ -86,10 +86,27 @@ function initScroll(){
 function initTilt(){
   if(reduced()||matchMedia('(pointer: coarse)').matches)return;
   document.querySelectorAll('[data-tilt]').forEach((el)=>{
-    el.addEventListener('mousemove',(e)=>{const r=el.getBoundingClientRect();
-      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      el.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-6px)`});
-    el.addEventListener('mouseleave',()=>{el.style.transform=''});
+    let raf=0;
+    el.addEventListener('pointerenter',()=>{el.classList.add('tilting')});
+    el.addEventListener('pointermove',(e)=>{
+      const r=el.getBoundingClientRect();
+      const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--mx',(px*100)+'%');
+      el.style.setProperty('--my',(py*100)+'%');
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(()=>{
+        el.style.transform=`perspective(1000px) rotateY(${(px-.5)*11}deg) rotateX(${(.5-py)*11}deg) translateY(-7px) scale(1.015)`;
+      });
+    });
+    el.addEventListener('pointerleave',()=>{
+      cancelAnimationFrame(raf);el.classList.remove('tilting');el.style.transform='';
+    });
+  });
+  // glow mengikuti kursor di baris layanan & CTA
+  document.querySelectorAll('.row,.cta,.chip').forEach((el)=>{
+    el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
   });
 }
 function init(){initPreloader();initReveal();initScroll();initTilt()}
