@@ -13,7 +13,7 @@ const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',na
 <link rel="canonical" href={canonical}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Lunaris Teams"/>
 <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
-<meta name="twitter:card" content="summary"/><meta name="theme-color" content="#f6f4ef"/>
+<meta name="twitter:card" content="summary"/><meta name="theme-color" content="#07080d"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)}/>
@@ -87,6 +87,49 @@ if(!reduced&&matchMedia('(pointer: fine)').matches){
     document.body.classList.toggle('cursor-view',!!e.target.closest('.porto-card'));
   });
   document.addEventListener('mouseleave',()=>{document.body.classList.remove('cursor-on');seen=false});
+}
+
+// v6: magnetik, tilt, spotlight, scramble, count-up — semua ringan, berhenti saat diam
+if(!reduced&&matchMedia('(pointer: fine)').matches){
+  document.querySelectorAll('.cta').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+      el.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+  document.querySelectorAll('.cell,.skill,.vm-card,.card').forEach(el=>{
+    el.classList.add('tilt');
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+      const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+      el.style.transform='perspective(900px) rotateY('+(dx*5)+'deg) rotateX('+(-dy*5)+'deg) translateY(-2px)'});
+    el.addEventListener('pointerleave',()=>el.style.transform='');
+  });
+  document.querySelectorAll('.row').forEach(el=>{
+    el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+      el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
+  });
+}
+// scramble kicker saat masuk layar
+if(!reduced){
+  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ/0123456789';
+  const so=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting)return;so.unobserve(en.target);
+    const el=en.target,orig=el.textContent;let f=0;
+    const iv=setInterval(()=>{f++;
+      el.textContent=orig.split('').map((c,i)=>i<f*1.4||c===' '||c==='—'?c:chars[Math.random()*chars.length|0]).join('');
+      if(f*1.4>=orig.length){el.textContent=orig;clearInterval(iv)}},28);
+  }),{threshold:.4});
+  document.querySelectorAll('.kicker').forEach(el=>so.observe(el));
+  // count-up angka profil
+  const co=new IntersectionObserver(es=>es.forEach(en=>{
+    if(!en.isIntersecting)return;co.unobserve(en.target);
+    const el=en.target,m=el.textContent.match(/^(\d+)(.*)$/);if(!m)return;
+    const end=+m[1],suf=m[2],t0=performance.now();
+    const tick=t=>{const p=Math.min(1,(t-t0)/900),e=1-Math.pow(1-p,3);
+      el.textContent=Math.round(end*e)+suf;if(p<1)requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  }),{threshold:.5});
+  document.querySelectorAll('.cell .num').forEach(el=>co.observe(el));
 }
 </script>
 </body>
