@@ -1,0 +1,1 @@
+import{m as t,p as o,C as s,o as a,a as n,r as e,c as r}from"./lite3d.Gqo2Hxdf.js";function i(){t(document.querySelector("[data-hero3d]"),()=>[o(a(.72),s.o,1.6),o(a(.42),s.w,1,{spin:.5}),o(n(.95),s.v,1,{spin:-.18}),o(e(1.35,48,.5),s.o,1.1,{spin:.25}),o(e(1.55,48,1.15),s.c,.9,{spin:-.16}),o(r(46),s.c,.7)],{mouse:!0,scale:.3})}export{i as initHero3D};
