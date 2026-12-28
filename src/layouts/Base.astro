@@ -22,7 +22,7 @@ const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',na
 <ClientRouter/>
 </head>
 <body>
-<div id="progress"></div><div id="cursor-dot" aria-hidden="true"></div><div id="cursor-ring" aria-hidden="true"><span>Lihat</span></div>
+<div id="progress"></div><div id="cursor-dot" aria-hidden="true" transition:persist="cursor-dot"></div><div id="cursor-ring" aria-hidden="true" transition:persist="cursor-ring"><span>Lihat</span></div>
 <div id="preloader" aria-hidden="true">
   <div class="pre-top"><span>Lunaris Teams®</span><span>IT Systems Studio</span><span>EST. 2026 — Bekasi, ID</span></div>
   <div><p class="pre-word">Lunaris<br/><em>Teams</em><i>.</i></p>
@@ -71,38 +71,45 @@ function initReveal(){
 }
 let bound=false;
 function initScroll(){
-  if(bound)return;bound=true;let ticking=false;
-  const update=()=>{ticking=false;const h=document.documentElement;
-    const max=h.scrollHeight-innerHeight;const bar=document.getElementById('progress');
-    if(bar)bar.style.width=(max>0?(scrollY/max)*100:0)+'%';
-    if(!reduced()){const mid=innerHeight/2;
-      document.querySelectorAll('[data-parallax]').forEach((el)=>{
-        const r=el.getBoundingClientRect();
+  if(bound)return;bound=true;
+  // Animorio-style spring follow: parallax + velocity skew mengejar scroll, bukan nempel kaku
+  let sy=scrollY,vel=0,skew=0,sv=0,last=performance.now();
+  const loop=(t)=>{requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
+    const target=scrollY;vel=(target-sy);sy+=(target-sy)*(1-Math.pow(.0018,dt)); // exponential lag
+    const want=Math.max(-2.4,Math.min(2.4,vel*-.028));
+    sv+=(want-skew)*90*dt;sv*=Math.pow(.0001,dt);skew+=sv*dt; // spring underdamped
+    const h=document.documentElement,max=h.scrollHeight-innerHeight,bar=document.getElementById('progress');
+    if(bar)bar.style.transform=`scaleX(${max>0?sy/max:0})`;
+    if(!reduced()){
+      document.querySelectorAll('main section').forEach(el=>{el.style.transform=`skewY(${skew.toFixed(3)}deg)`});
+      const mid=innerHeight/2;
+      document.querySelectorAll('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();
         const off=(r.top+r.height/2-mid)*-parseFloat(el.dataset.parallax||'0.05');
-        el.style.translate='0 '+off.toFixed(1)+'px'})}};
-  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
-  update();
+        const cur=parseFloat(el.dataset.pcur||'0'),nxt=cur+(off-cur)*(1-Math.pow(.002,dt));
+        el.dataset.pcur=nxt;el.style.translate='0 '+nxt.toFixed(1)+'px'});
+      const mq=document.querySelector('.marquee-track');
+      if(mq)mq.style.animationDuration=Math.max(9,26-Math.abs(vel)*.05)+'s';
+    }};
+  requestAnimationFrame(loop);
+}
+function springTo(el,apply){
+  let tx=0,ty=0,x=0,y=0,vx=0,vy=0,raf=0,last=0;
+  const step=(t)=>{const dt=Math.min(.04,(t-last)/1000||.016);last=t;
+    vx+=((tx-x)*170-vx*16)*dt;vy+=((ty-y)*170-vy*16)*dt;x+=vx*dt;y+=vy*dt;apply(x,y);
+    if(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(vx)+Math.abs(vy)>.01)raf=requestAnimationFrame(step);else raf=0};
+  return (nx,ny)=>{tx=nx;ty=ny;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
 }
 function initTilt(){
   if(reduced()||matchMedia('(pointer: coarse)').matches)return;
-  document.querySelectorAll('[data-tilt]').forEach((el)=>{
-    let raf=0;
-    el.addEventListener('pointerenter',()=>{el.classList.add('tilting')});
-    el.addEventListener('pointermove',(e)=>{
-      const r=el.getBoundingClientRect();
+  document.querySelectorAll('[data-tilt]:not([data-bound])').forEach((el)=>{el.dataset.bound=1;
+    const set=springTo(el,(x,y)=>{el.style.transform=`perspective(1000px) rotateY(${x}deg) rotateX(${y}deg) translateY(${x||y?-7:0}px)`});
+    el.addEventListener('pointerenter',()=>el.classList.add('tilting'));
+    el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
       const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-      el.style.setProperty('--mx',(px*100)+'%');
-      el.style.setProperty('--my',(py*100)+'%');
-      cancelAnimationFrame(raf);
-      raf=requestAnimationFrame(()=>{
-        el.style.transform=`perspective(1000px) rotateY(${(px-.5)*11}deg) rotateX(${(.5-py)*11}deg) translateY(-7px) scale(1.015)`;
-      });
-    });
-    el.addEventListener('pointerleave',()=>{
-      cancelAnimationFrame(raf);el.classList.remove('tilting');el.style.transform='';
-    });
+      el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
+      set((px-.5)*10,(.5-py)*10)});
+    el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');set(0,0)});
   });
-  // glow mengikuti kursor di baris layanan & CTA
   document.querySelectorAll('.row,.cta,.chip').forEach((el)=>{
     el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
       el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
@@ -110,34 +117,39 @@ function initTilt(){
   });
 }
 function initCursor(){
-  if(reduced()||matchMedia('(pointer: coarse)').matches)return;
-  document.documentElement.classList.add('has-cursor');
-  const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
-  if(!dot||!ring)return;
-  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,raf=0,seen=false;
-  const loop=()=>{rx+=(x-rx)*.16;ry+=(y-ry)*.16;
+  if(window.__lunarisCursor||reduced()||matchMedia('(pointer: coarse)').matches)return;
+  window.__lunarisCursor=true;
+  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,vx=0,vy=0,seen=false,last=performance.now();
+  const loop=(t)=>{requestAnimationFrame(loop);const dt=Math.min(.04,(t-last)/1000);last=t;
+    const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+    if(!dot||!ring||!seen)return;
+    // spring Animorio vernier: stiffness 170, damping di bawah kritis -> overshoot halus
+    vx+=((x-rx)*170-vx*15)*dt;vy+=((y-ry)*170-vy*15)*dt;rx+=vx*dt;ry+=vy*dt;
+    const speed=Math.hypot(vx,vy),stretch=1+Math.min(.55,speed/2600),ang=Math.atan2(vy,vx)*180/Math.PI;
     dot.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
-    ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
-    raf=requestAnimationFrame(loop)};
+    ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%) rotate(${ang}deg) scale(${stretch},${2-stretch>0.6?2-stretch:.6})`;
+    const sp=ring.querySelector('span');if(sp)sp.style.transform=`rotate(${-ang}deg)`;
+  };
+  requestAnimationFrame(loop);
   addEventListener('pointermove',(e)=>{x=e.clientX;y=e.clientY;
-    if(!seen){seen=true;rx=x;ry=y;document.body.classList.add('cursor-on');cancelAnimationFrame(raf);loop()}},{passive:true});
+    if(!seen){seen=true;rx=x;ry=y;document.documentElement.classList.add('has-cursor');document.body.classList.add('cursor-on')}},{passive:true});
   const hoverables='a,button,.porto-card,[data-tilt],.row,.tags i';
   document.addEventListener('pointerover',(e)=>{
-    const t=e.target.closest(hoverables);
-    document.body.classList.toggle('cursor-hover',!!t);
+    document.body.classList.toggle('cursor-hover',!!e.target.closest(hoverables));
     document.body.classList.toggle('cursor-view',!!e.target.closest('.porto-card'));
   });
   document.addEventListener('pointerdown',()=>document.body.classList.add('cursor-down'));
   document.addEventListener('pointerup',()=>document.body.classList.remove('cursor-down'));
-  document.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-on'));
+  document.addEventListener('mouseleave',()=>{document.body.classList.remove('cursor-on');document.documentElement.classList.remove('has-cursor');seen=false});
 }
 function initMagnetic(){
   if(reduced()||matchMedia('(pointer: coarse)').matches)return;
   document.querySelectorAll('.cta,nav a,.logo').forEach((el)=>{
+    if(el.dataset.mag)return;el.dataset.mag=1;
+    const set=springTo(el,(x,y)=>{el.style.translate=`${x}px ${y}px`});
     el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
-      const dx=(e.clientX-r.left-r.width/2)*.18,dy=(e.clientY-r.top-r.height/2)*.28;
-      el.style.translate=`${dx}px ${dy}px`});
-    el.addEventListener('pointerleave',()=>{el.style.translate=''});
+      set((e.clientX-r.left-r.width/2)*.18,(e.clientY-r.top-r.height/2)*.3)});
+    el.addEventListener('pointerleave',()=>set(0,0));
   });
 }
 function initCounters(){

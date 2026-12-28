@@ -2,18 +2,18 @@
 // Satu rAF bersama untuk semua canvas yang terlihat, DPR maks 1.25, 30fps.
 const scenes=new Set();let raf=0,last=0;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function loop(t){raf=requestAnimationFrame(loop);if(t-last<33)return;last=t;scenes.forEach(s=>s.visible&&s.draw(t/1000))}
+function loop(t){raf=requestAnimationFrame(loop);if(t-last<15)return;last=t;scenes.forEach(s=>s.visible&&s.draw(t/1000))}
 export function mount(host,build,opts={}){
  if(!host||host.dataset.ready)return;host.dataset.ready='1';
  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
  cv.style.cssText='display:block;width:100%;height:100%';host.appendChild(cv);
  const ctx=cv.getContext('2d');const st={rx:-.42,ry:.6,vx:0,vy:.004,mx:0,my:0,hover:0,drag:false};
  const shapes=build();let W=0,H=0;
- const resize=()=>{const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.25);
+ const resize=()=>{const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.1);
   W=Math.max(50,r.width);H=Math.max(50,r.height);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
  resize();new ResizeObserver(resize).observe(host);
  const scene={visible:false,draw(t){
-  if(!st.drag){st.ry+=st.vy+(st.hover?.012:0);st.rx+= (opts.mouse?st.my*.35:-.42-st.rx)*.04;if(opts.mouse)st.ry+=st.mx*.002}
+  if(!st.drag){st.vy+=(.004-st.vy)*.02;st.ry+=st.vy+(st.hover?.012:0);st.rx+= (opts.mouse?st.my*.35:-.42-st.rx)*.04;if(opts.mouse)st.ry+=st.mx*.002}
   ctx.clearRect(0,0,W,H);
   const cx=W/2,cy=H/2,S=Math.min(W,H)*(opts.scale||.34),f=4.2;
   const cosY=Math.cos(st.ry),sinY=Math.sin(st.ry),cosX=Math.cos(st.rx),sinX=Math.sin(st.rx);
@@ -46,7 +46,7 @@ export function mount(host,build,opts={}){
   el.addEventListener('pointerenter',()=>st.hover=1);el.addEventListener('pointerleave',()=>{st.hover=0;st.drag=false});
   el.addEventListener('pointerdown',e=>{st.drag=true;moved=0;px=e.clientX;py=e.clientY});
   addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);
-   st.ry+=dx*.012;st.rx=Math.max(-1.2,Math.min(1.2,st.rx+dy*.01));px=e.clientX;py=e.clientY},{passive:true});
+   st.vy=dx*.0012;st.ry+=dx*.012;st.rx=Math.max(-1.2,Math.min(1.2,st.rx+dy*.01));px=e.clientX;py=e.clientY},{passive:true});
   addEventListener('pointerup',()=>{if(st.drag&&moved>8)el.dataset.dragged='1',setTimeout(()=>delete el.dataset.dragged,50);st.drag=false});
   el.addEventListener('click',e=>{if(el.dataset.dragged){e.preventDefault();e.stopPropagation()}},true);
  }

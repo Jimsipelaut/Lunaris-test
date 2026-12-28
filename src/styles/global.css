@@ -301,3 +301,14 @@ section .wrap::before{content:attr(data-no);position:absolute;top:-64px;right:0;
 .hero h1 .line:last-child .org{color:var(--org);-webkit-text-fill-color:var(--org)}
 .hero-row p strong{background:linear-gradient(transparent 62%,rgba(255,90,0,.45) 62%)}
 @media(prefers-reduced-motion:reduce){#cursor-dot,#cursor-ring{display:none}.bar i::after,.foot-word,.kicker::after{animation:none}.shead::after{transform:scaleX(1)}}
+
+/* ===== v5 fluid Animorio/Awwwards: spring reveal, blur-in, progress scaleX ===== */
+#progress{width:100%!important;transform-origin:left;transform:scaleX(0)}
+.rv{opacity:0;transform:translateY(54px) scale(.985);filter:blur(10px);
+ transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1.15s cubic-bezier(.34,1.4,.4,1),filter 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none;filter:blur(0)}
+main section{will-change:transform;transform-origin:center}
+h1 .line>span{animation:rise 1.25s cubic-bezier(.34,1.35,.4,1) both}
+#cursor-ring{transition:width .38s cubic-bezier(.34,1.56,.64,1),height .38s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
+.row::before{transition:transform .55s cubic-bezier(.76,0,.24,1)}
+@media(prefers-reduced-motion:reduce){.rv{filter:none}main section{transform:none!important}}
