@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["_astro/hero3d.D2NCAod3.js","_astro/RoomEnvironment.CRqiM1HT.js"])))=>i.map(i=>d[i]);
+import{_ as o}from"./preload-helper.BlTxHScW.js";document.addEventListener("astro:page-load",()=>{const e=()=>o(()=>import("./hero3d.D2NCAod3.js"),__vite__mapDeps([0,1])).then(t=>t.initHero3D());"requestIdleCallback"in window?requestIdleCallback(e,{timeout:900}):setTimeout(e,250)});
