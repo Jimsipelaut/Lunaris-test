@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Lunaris Teams — Sistem Stok, Kasir, Invoice & Dashboard untuk Toko dan UMKM"
+  description="Lunaris Teams membantu toko dan UMKM merapikan stok, kasir, invoice, absensi karyawan, dan laporan penjualan dalam satu sistem yang mudah dipakai."
+  path="/"
+>
+  <section class="hero">
+    <canvas id="hero-3d" aria-hidden="true"></canvas>
+    <div class="hero-in">
+      <p class="eyebrow">Sistem &amp; data untuk bisnis yang mau rapi — Bekasi, Indonesia</p>
+      <h1>
+        <span class="line"><span>Lunaris</span></span>
+        <span class="line"><span><span class="outline">Teams</span><span class="dot"></span></span></span>
+      </h1>
+      <div class="hero-meta">
+        <p class="hero-tag">
+          Kami membangun sistem operasional untuk toko dan UMKM: inventory,
+          POS/kasir, invoice, surat jalan, absensi karyawan, sampai dashboard
+          penjualan yang bisa dibaca owner tanpa menunggu rekap manual.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/kontak/">Konsultasi gratis</a>
+          <a class="btn btn-ghost" href="/portofolio/">Lihat portofolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>Inventory <b>✦</b></span><span>POS / Kasir <b>✦</b></span><span>Invoice <b>✦</b></span><span>Surat Jalan <b>✦</b></span><span>Absensi QR <b>✦</b></span><span>Dashboard Penjualan <b>✦</b></span><span>Website Company Profile <b>✦</b></span>
+      <span>Inventory <b>✦</b></span><span>POS / Kasir <b>✦</b></span><span>Invoice <b>✦</b></span><span>Surat Jalan <b>✦</b></span><span>Absensi QR <b>✦</b></span><span>Dashboard Penjualan <b>✦</b></span><span>Website Company Profile <b>✦</b></span>
+    </div>
+  </div>
+
+  <section class="section manifesto">
+    <p class="eyebrow">Manifesto</p>
+    <p class="big reveal">Toko yang ramai berhak punya sistem <mark>serapi perusahaan besar</mark>, tanpa biaya perusahaan besar.</p>
+    <p class="reveal">
+      Banyak toko sebenarnya sudah ramai, tapi operasionalnya masih jalan dengan
+      buku, chat, dan spreadsheet yang tidak nyambung. Akibatnya stok tidak
+      akurat, tagihan tercecer, dan owner tidak tahu laba hari ini. Itu yang kami bereskan.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">01 — Yang kami bereskan</p>
+      <h2>Stok, kasir, laporan. Nyambung.</h2>
+      <p>
+        Banyak toko sebenarnya sudah ramai, tapi operasionalnya masih jalan
+        dengan buku, chat, dan spreadsheet yang tidak nyambung. Akibatnya stok
+        tidak akurat, tagihan tercecer, dan owner tidak tahu laba hari ini.
+      </p>
+    </div>
+    <div class="grid">
+      <article class="card reveal">
+        <span class="tag">Inventory &amp; POS</span>
+        <h3>Stok dan kasir nyambung</h3>
+        <p>Barang keluar-masuk tercatat otomatis dari transaksi, lengkap dengan invoice dan surat jalan.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Keuangan</span>
+        <h3>Tagihan tidak tercecer</h3>
+        <p>Invoice, bukti pembayaran bernomor, dan rekap laba harian tersimpan rapi per transaksi.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Karyawan</span>
+        <h3>Absensi tanpa rekap chat</h3>
+        <p>Presensi QR/barcode dan rekap kehadiran otomatis, tanpa mengumpulkan absen dari grup chat.</p>
+      </article>
+      <article class="card reveal">
+        <span class="tag">Data</span>
+        <h3>Laporan yang bisa dibaca</h3>
+        <p>Dashboard penjualan, produk terlaris, dan pelanggan paling bernilai dari data yang sudah Anda punya.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <p class="eyebrow">02 — Cara kami bekerja</p>
+      <h2>Mulai kecil, buktikan dulu, baru besarkan.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div><h3>Konsultasi &amp; pemetaan alur</h3><p>Kami dengarkan dulu cara toko Anda berjalan sekarang, lalu petakan bagian mana yang paling menyita waktu.</p></div></div>
+      <div class="step reveal"><div><h3>Proposal tertulis yang jelas</h3><p>Scope, yang tidak termasuk, timeline, dan harga disepakati di depan. Tidak ada biaya siluman di tengah jalan.</p></div></div>
+      <div class="step reveal"><div><h3>Demo di staging, Anda yang menilai</h3><p>Anda coba dulu sistemnya dengan data contoh sebelum dipakai beneran di toko.</p></div></div>
+      <div class="step reveal"><div><h3>Serah terima &amp; pendampingan</h3><p>Dokumentasi singkat, training pemakaian, dan masa pendampingan setelah sistem berjalan.</p></div></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-inner reveal">
+      <h2>Ceritakan masalah operasional toko Anda.</h2>
+      <p>Konsultasi awal gratis. Kami bantu petakan apakah Anda butuh sistem baru, atau cukup merapikan yang sudah ada.</p>
+      <a class="btn btn-primary" href="/kontak/">Mulai konsultasi</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // 3D dimuat malas: teks hero tampil dan ter-index dulu, objek menyusul.
+  const loadHero3d = () => import("../scripts/hero3d.js");
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(loadHero3d, { timeout: 1800 });
+  } else {
+    setTimeout(loadHero3d, 600);
+  }
+</script>
