@@ -1,57 +1,48 @@
 ---
 import Base from '../layouts/Base.astro';
+const prinsip = [
+  ['Scope tertulis sejak awal', 'Apa yang dikerjakan, apa yang tidak, berapa lama, dan berapa biayanya. Semua jelas sebelum mulai.'],
+  ['Demo sebelum dipakai beneran', 'Sistem dicoba dulu di staging dengan data contoh. Anda yang memutuskan layak jalan atau belum.'],
+  ['Biaya operasional dijaga hemat', 'Kami pilih teknologi yang biaya bulanannya masuk akal untuk UMKM, bukan yang paling mewah.'],
+  ['Data usaha milik Anda', 'Data dan akses sistem adalah milik Anda. Kami bantu kelola, bukan menyandera.'],
+];
 ---
-
 <Base
   title="Tentang Lunaris Teams — Tim Sistem & Data untuk Toko dan UMKM"
   description="Lunaris Teams adalah tim dua orang berlatar Sistem Informasi: pengembangan sistem operasional toko dan analisis data/dashboard untuk UMKM di Indonesia."
   path="/tentang/"
 >
-  <section class="section page-hero">
-    <div class="section-head">
-      <p class="eyebrow">Tentang kami</p>
-      <h1>Tim kecil, tanggung jawab jelas.</h1>
-      <p>
-        Lunaris Teams dibentuk oleh dua orang berlatar Sistem Informasi yang
-        percaya satu hal: usaha kecil berhak punya sistem serapi perusahaan besar,
-        tanpa biaya dan kerumitan perusahaan besar. Karena timnya kecil,
-        Anda bicara langsung dengan orang yang membangun sistemnya.
-      </p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <span class="tag">Sistem &amp; backend</span>
-        <h3>Muhammad Pashya Mahesa Farhat</h3>
-        <p>
-          Fokus pada arsitektur sistem, backend, database, dan aplikasi.
-          Berpengalaman membangun sistem HR dan sistem operasional toko
-          dengan hak akses per peran dan pengujian otomatis.
-        </p>
-        <p><a class="more" href="https://github.com/Jimsipelaut">GitHub →</a></p>
+  <section class="wrap phero">
+    <p class="mono"><b>Tentang kami</b></p>
+    <h1>Tim kecil,<br />tanggung jawab <em>jelas.</em></h1>
+    <p class="lead">Lunaris Teams dibentuk oleh dua orang berlatar Sistem Informasi yang percaya satu hal: usaha kecil berhak punya sistem serapi perusahaan besar, tanpa biaya dan kerumitan perusahaan besar. Karena timnya kecil, Anda bicara langsung dengan orang yang membangun sistemnya.</p>
+  </section>
+  <section class="wrap" style="padding-top:70px">
+    <div class="work">
+      <article class="card rv c6">
+        <p class="mono">Sistem &amp; backend</p>
+        <h3>Muhammad Pashya<br />Mahesa Farhat</h3>
+        <p>Fokus pada arsitektur sistem, backend, database, dan aplikasi. Berpengalaman membangun sistem HR dan sistem operasional toko dengan hak akses per peran dan pengujian otomatis.</p>
+        <a class="more" href="https://github.com/Jimsipelaut">GitHub ↗</a>
       </article>
-      <article class="card reveal">
-        <span class="tag">Data &amp; dashboard</span>
-        <h3>Naufal Daffa Erlangga</h3>
-        <p>
-          Fokus pada analisis data dan machine learning: segmentasi pelanggan,
-          analisis attrition, dan dashboard yang membantu owner membaca
-          kondisi usaha dari angka.
-        </p>
-        <p><a class="more" href="https://github.com/nfldffa">GitHub →</a></p>
+      <article class="card rv c6">
+        <p class="mono">Data &amp; dashboard</p>
+        <h3>Naufal Daffa<br />Erlangga</h3>
+        <p>Fokus pada analisis data dan machine learning: segmentasi pelanggan, analisis attrition, dan dashboard yang membantu owner membaca kondisi usaha dari angka.</p>
+        <a class="more" href="https://github.com/nfldffa">GitHub ↗</a>
       </article>
     </div>
   </section>
-
-  <section class="section">
-    <div class="section-head">
-      <p class="eyebrow">Prinsip kerja</p>
-      <h2>Yang kami pegang di setiap project.</h2>
+  <section class="wrap">
+    <div class="shead">
+      <div><p class="mono rv">Prinsip kerja</p>
+      <h2 class="rv">Yang kami pegang<br />di setiap <em>project.</em></h2></div>
     </div>
     <div class="steps">
-      <div class="step reveal"><div><h3>Scope tertulis sejak awal</h3><p>Apa yang dikerjakan, apa yang tidak, berapa lama, dan berapa biayanya. Semua jelas sebelum mulai.</p></div></div>
-      <div class="step reveal"><div><h3>Demo sebelum dipakai beneran</h3><p>Sistem dicoba dulu di staging dengan data contoh. Anda yang memutuskan layak jalan atau belum.</p></div></div>
-      <div class="step reveal"><div><h3>Biaya operasional dijaga hemat</h3><p>Kami pilih teknologi yang biaya bulanannya masuk akal untuk UMKM, bukan yang paling mewah.</p></div></div>
-      <div class="step reveal"><div><h3>Data usaha milik Anda</h3><p>Data dan akses sistem adalah milik Anda. Kami bantu kelola, bukan menyandera.</p></div></div>
+      {prinsip.map(([h, p], i) => (
+        <div class="step rv"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
+      ))}
     </div>
+    <div style="height:110px"></div>
   </section>
 </Base>

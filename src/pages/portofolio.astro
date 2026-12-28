@@ -1,85 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
+const karya = [
+  ['c7', 'Studi kasus utama', 'Sistem Operasional Toko Material', 'Inventory, POS marketing, meja kasir terpisah, invoice, surat jalan yang keluar setelah lunas, akuntansi dan jurnal, HR dan absensi karyawan, dengan hak akses per peran dan ribuan pengujian otomatis.', 'https://github.com/Jimsipelaut/sagara-baja-suite'],
+  ['c5', 'Presensi', 'Presensi QR UKM Bulutangkis', 'Sistem presensi mobile-first dengan pemindaian QR badge anggota dan rekap kehadiran otomatis, menggantikan rekap manual dari chat grup.', 'https://github.com/Jimsipelaut/badminton-attendance'],
+  ['c4', 'Data & BI', 'Analisis Retensi Pelanggan', 'Analisis cohort dan churn pelanggan selama 18 bulan dengan MySQL dan Power BI, dikaitkan ke nilai pelanggan jangka panjang (CLV).', 'https://github.com/Jimsipelaut/Cohort-Retention-Analysis'],
+  ['c4', 'Data & BI', 'Pipeline Data Warehouse', 'ETL Python ke PostgreSQL dengan skema bintang, lalu dashboard eksekutif Power BI untuk data penjualan.', 'https://github.com/Jimsipelaut/data-warehouse-superstore-etl'],
+  ['c4', 'Mobile', 'OurSpace', 'Aplikasi Flutter privat untuk pasangan dengan widget Android yang live, dibangun dengan biaya operasional Rp0 di Firebase Spark.', 'https://github.com/Jimsipelaut/OurSpace'],
+  ['c12', 'Data & ML', 'Segmentasi & Prediksi', 'Segmentasi pelanggan RFM, analisis attrition karyawan, dan dashboard data dari sisi data science tim kami.', 'https://github.com/nfldffa'],
+];
 ---
-
 <Base
   title="Portofolio Lunaris Teams — Sistem Toko Material, Presensi, Dashboard & Aplikasi"
   description="Portofolio Lunaris Teams: sistem inventory POS dan HR untuk toko material di Bekasi, presensi QR UKM, analisis retensi pelanggan, pipeline data warehouse, dan aplikasi Flutter."
   path="/portofolio/"
 >
-  <section class="section page-hero">
-    <div class="section-head">
-      <p class="eyebrow">Portofolio</p>
-      <h1>Bukti kerja, bukan sekadar janji.</h1>
-      <p>
-        Project utama kami adalah sistem operasional untuk toko material.
-        Sisanya menunjukkan rentang kemampuan tim: presensi, data, dan aplikasi mobile.
-      </p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <span class="tag">Studi kasus utama</span>
-        <h3>Sistem Operasional Toko Material</h3>
-        <p>
-          Inventory, POS marketing, meja kasir terpisah, invoice, surat jalan
-          yang keluar setelah lunas, akuntansi dan jurnal, HR dan absensi
-          karyawan, dengan hak akses per peran dan ribuan pengujian otomatis.
-        </p>
-        <p><a class="more" href="https://github.com/Jimsipelaut/sagara-baja-suite">Lihat repositori →</a></p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Presensi</span>
-        <h3>Presensi QR UKM Bulutangkis</h3>
-        <p>
-          Sistem presensi mobile-first dengan pemindaian QR badge anggota dan
-          rekap kehadiran otomatis, menggantikan rekap manual dari chat grup.
-        </p>
-        <p><a class="more" href="https://github.com/Jimsipelaut/badminton-attendance">Lihat repositori →</a></p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Data &amp; BI</span>
-        <h3>Analisis Retensi Pelanggan</h3>
-        <p>
-          Analisis cohort dan churn pelanggan selama 18 bulan dengan MySQL dan
-          Power BI, dikaitkan ke nilai pelanggan jangka panjang (CLV).
-        </p>
-        <p><a class="more" href="https://github.com/Jimsipelaut/Cohort-Retention-Analysis">Lihat repositori →</a></p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Data &amp; BI</span>
-        <h3>Pipeline Data Warehouse</h3>
-        <p>
-          ETL Python ke PostgreSQL dengan skema bintang, lalu dashboard
-          eksekutif Power BI untuk data penjualan.
-        </p>
-        <p><a class="more" href="https://github.com/Jimsipelaut/data-warehouse-superstore-etl">Lihat repositori →</a></p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Mobile</span>
-        <h3>OurSpace</h3>
-        <p>
-          Aplikasi Flutter privat untuk pasangan dengan widget Android yang
-          live, dibangun dengan biaya operasional Rp0 di Firebase Spark.
-        </p>
-        <p><a class="more" href="https://github.com/Jimsipelaut/OurSpace">Lihat repositori →</a></p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Data &amp; ML</span>
-        <h3>Segmentasi &amp; Prediksi</h3>
-        <p>
-          Segmentasi pelanggan RFM, analisis attrition karyawan, dan dashboard
-          data dari sisi data science tim kami.
-        </p>
-        <p><a class="more" href="https://github.com/nfldffa">Lihat profil data kami →</a></p>
-      </article>
+  <section class="wrap phero">
+    <p class="mono"><b>Portofolio</b></p>
+    <h1>Bukti kerja,<br />bukan sekadar <em>janji.</em></h1>
+    <p class="lead">Project utama kami adalah sistem operasional untuk toko material. Sisanya menunjukkan rentang kemampuan tim: presensi, data, dan aplikasi mobile.</p>
+  </section>
+  <section class="wrap" style="padding-top:70px">
+    <div class="work">
+      {karya.map(([cls, tag, h, p, href]) => (
+        <article class={`card rv ${cls === 'c12' ? 'c8' : cls}`}>
+          <p class="mono">{tag}</p><h3>{h}</h3><p>{p}</p>
+          <a class="more" href={href}>Lihat repositori ↗</a>
+        </article>
+      ))}
     </div>
   </section>
-
-  <section class="cta-band">
-    <div class="cta-inner reveal">
-      <h2>Mau sistem seperti ini di toko Anda?</h2>
-      <p>Mulai dari konsultasi dan demo. Anda nilai dulu alurnya cocok atau tidak, baru bicara harga.</p>
-      <a class="btn btn-primary" href="/kontak/">Minta demo</a>
-    </div>
+  <section class="wrap bigcta">
+    <h2 class="rv">Mau sistem seperti ini<br />di <em>toko Anda?</em></h2>
+    <p class="rv">Mulai dari konsultasi dan demo. Anda nilai dulu alurnya cocok atau tidak, baru bicara harga.</p>
+    <a class="cta solid rv" href="/kontak/">Minta demo ↗</a>
   </section>
 </Base>

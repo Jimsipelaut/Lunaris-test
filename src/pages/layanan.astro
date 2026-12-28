@@ -1,81 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
+const layanan = [
+  ['01', 'Sistem Inventory & POS Custom', 'Produk utama', 'Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke supplier, dan laporan laba dalam satu sistem, dengan hak akses per peran: owner, admin, marketing, kasir, karyawan.'],
+  ['02', 'Presensi QR / Barcode', 'Pintu masuk', 'Absensi karyawan pakai QR atau barcode dari HP, rekap kehadiran otomatis per periode. Cocok sebagai project pertama yang cepat terasa manfaatnya.'],
+  ['03', 'Dashboard Penjualan & BI', 'Pintu masuk', 'Data penjualan dari Excel atau sistem yang sudah ada kami ubah jadi dashboard: tren penjualan, produk terlaris, segmentasi pelanggan, dan retensi pelanggan.'],
+  ['04', 'Website Company Profile', 'Pintu masuk', 'Website cepat dan mudah ditemukan di Google, lengkap dengan katalog produk dan tombol WhatsApp, supaya calon pelanggan gampang menghubungi Anda.'],
+  ['05', 'Audit Stok & Alur Kasir', 'Konsultasi', 'Kami periksa alur stok, kasir, dan pencatatan Anda, lalu beri temuan tertulis dan rekomendasi perbaikan. Tanpa kewajiban lanjut ke project sistem.'],
+  ['06', 'Aplikasi Web & Mobile', 'Pengembangan', 'Aplikasi web dan Android sesuai kebutuhan usaha, dari sistem internal sampai aplikasi pelanggan, dengan biaya operasional yang dijaga tetap hemat.'],
+];
 ---
-
 <Base
   title="Layanan Lunaris Teams — Sistem Inventory, POS, Absensi & Dashboard UMKM"
   description="Layanan Lunaris Teams: sistem inventory dan POS custom, presensi QR karyawan, dashboard penjualan dan BI, website company profile, serta audit alur stok dan kasir untuk toko dan UMKM."
   path="/layanan/"
 >
-  <section class="section page-hero">
-    <div class="section-head">
-      <p class="eyebrow">Layanan</p>
-      <h1>Satu tim untuk sistem dan datanya.</h1>
-      <p>
-        Kami tidak menjual aplikasi jadi yang dipaksakan ke semua usaha.
-        Sistem dibangun mengikuti alur toko Anda, lalu laporannya kami buat
-        supaya owner bisa mengambil keputusan dari angka, bukan perasaan.
-      </p>
-    </div>
-    <div class="grid">
-      <article class="card reveal">
-        <span class="tag">Produk utama</span>
-        <h3>Sistem Inventory &amp; POS Custom</h3>
-        <p>
-          Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke
-          supplier, dan laporan laba dalam satu sistem, dengan hak akses
-          per peran: owner, admin, marketing, kasir, karyawan.
-        </p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Pintu masuk</span>
-        <h3>Presensi QR / Barcode</h3>
-        <p>
-          Absensi karyawan pakai QR atau barcode dari HP, rekap kehadiran
-          otomatis per periode. Cocok sebagai project pertama yang cepat terasa manfaatnya.
-        </p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Pintu masuk</span>
-        <h3>Dashboard Penjualan &amp; BI</h3>
-        <p>
-          Data penjualan dari Excel atau sistem yang sudah ada kami ubah jadi
-          dashboard: tren penjualan, produk terlaris, segmentasi pelanggan,
-          dan retensi pelanggan.
-        </p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Pintu masuk</span>
-        <h3>Website Company Profile</h3>
-        <p>
-          Website cepat dan mudah ditemukan di Google, lengkap dengan katalog
-          produk dan tombol WhatsApp, supaya calon pelanggan gampang menghubungi Anda.
-        </p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Konsultasi</span>
-        <h3>Audit Stok &amp; Alur Kasir</h3>
-        <p>
-          Kami periksa alur stok, kasir, dan pencatatan Anda, lalu beri temuan
-          tertulis dan rekomendasi perbaikan. Tanpa kewajiban lanjut ke project sistem.
-        </p>
-      </article>
-      <article class="card reveal">
-        <span class="tag">Pengembangan</span>
-        <h3>Aplikasi Web &amp; Mobile</h3>
-        <p>
-          Aplikasi web dan Android sesuai kebutuhan usaha, dari sistem internal
-          sampai aplikasi pelanggan, dengan biaya operasional yang dijaga tetap hemat.
-        </p>
-      </article>
+  <section class="wrap phero">
+    <p class="mono"><b>Layanan</b></p>
+    <h1>Satu tim untuk<br />sistem <em>&amp; datanya.</em></h1>
+    <p class="lead">Kami tidak menjual aplikasi jadi yang dipaksakan ke semua usaha. Sistem dibangun mengikuti alur toko Anda, lalu laporannya kami buat supaya owner bisa mengambil keputusan dari angka, bukan perasaan.</p>
+  </section>
+  <section class="wrap" style="padding-top:70px">
+    <div class="index">
+      {layanan.map(([no, h, tag, p]) => (
+        <a class="row rv" href="/kontak/">
+          <span class="no">({no})</span><h3>{h}</h3><span class="tag">{tag}</span>
+          <p>{p}</p><span class="arr">↗</span>
+        </a>
+      ))}
     </div>
   </section>
-
-  <section class="cta-band">
-    <div class="cta-inner reveal">
-      <h2>Belum yakin butuh yang mana?</h2>
-      <p>Ceritakan dulu kondisi toko Anda. Kami bantu pilihkan yang paling berdampak, bukan yang paling mahal.</p>
-      <a class="btn btn-primary" href="/kontak/">Konsultasi gratis</a>
-    </div>
+  <section class="wrap bigcta">
+    <h2 class="rv">Belum yakin<br />butuh <em>yang mana?</em></h2>
+    <p class="rv">Ceritakan dulu kondisi toko Anda. Kami bantu pilihkan yang paling berdampak, bukan yang paling mahal.</p>
+    <a class="cta solid rv" href="/kontak/">Konsultasi gratis ↗</a>
   </section>
 </Base>
