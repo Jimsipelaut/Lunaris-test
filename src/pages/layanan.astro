@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 const layanan = [
-  ['01', 'Sistem Inventory & POS Custom', 'Produk utama', 'Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke supplier, dan laporan laba dalam satu sistem, dengan hak akses per peran: owner, admin, marketing, kasir, karyawan.'],
-  ['02', 'Presensi QR / Barcode', 'Pintu masuk', 'Absensi karyawan pakai QR atau barcode dari HP, rekap kehadiran otomatis per periode. Cocok sebagai project pertama yang cepat terasa manfaatnya.'],
-  ['03', 'Dashboard Penjualan & BI', 'Pintu masuk', 'Data penjualan dari Excel atau sistem yang sudah ada kami ubah jadi dashboard: tren penjualan, produk terlaris, segmentasi pelanggan, dan retensi pelanggan.'],
-  ['04', 'Website Company Profile', 'Pintu masuk', 'Website cepat dan mudah ditemukan di Google, lengkap dengan katalog produk dan tombol WhatsApp, supaya calon pelanggan gampang menghubungi Anda.'],
-  ['05', 'Audit Stok & Alur Kasir', 'Konsultasi', 'Kami periksa alur stok, kasir, dan pencatatan Anda, lalu beri temuan tertulis dan rekomendasi perbaikan. Tanpa kewajiban lanjut ke project sistem.'],
+  ['01', 'Sistem Inventory & POS Custom', 'Produk utama', 'Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke supplier, dan laporan laba dalam satu sistem, dengan hak akses per peran: owner, admin, marketing, kasir, dan karyawan.'],
+  ['02', 'Presensi QR / Barcode', 'Pintu masuk', 'Absensi karyawan menggunakan QR atau barcode dari HP, dengan rekap kehadiran otomatis per periode. Sesuai sebagai project pertama karena manfaatnya langsung terasa.'],
+  ['03', 'Dashboard Penjualan & BI', 'Pintu masuk', 'Data penjualan dari Excel atau sistem yang sudah ada kami olah menjadi dashboard: tren penjualan, produk terlaris, segmentasi pelanggan, dan retensi pelanggan.'],
+  ['04', 'Website Company Profile', 'Pintu masuk', 'Website perusahaan yang cepat dan mudah ditemukan di Google, dilengkapi katalog produk dan tombol WhatsApp agar calon pelanggan mudah menghubungi Anda.'],
+  ['05', 'Audit Stok & Alur Kasir', 'Konsultasi', 'Kami memeriksa alur stok, kasir, dan pencatatan Anda, kemudian menyampaikan temuan tertulis beserta rekomendasi perbaikan. Tanpa kewajiban melanjutkan ke project sistem.'],
   ['06', 'Aplikasi Web & Mobile', 'Pengembangan', 'Aplikasi web dan Android sesuai kebutuhan usaha, dari sistem internal sampai aplikasi pelanggan, dengan biaya operasional yang dijaga tetap hemat.'],
 ];
 ---
@@ -15,15 +15,15 @@ const layanan = [
   path="/layanan/"
 >
   <section class="wrap phero">
-    <div class="sticker floaty" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
+    <div class="sticker floaty" data-parallax="0.05" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
       <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#C6F16D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
     </div>
-    <div class="sticker wiggle" style="bottom:8%;right:24vw;width:66px;height:66px" aria-hidden="true">
+    <div class="sticker wiggle" data-parallax="0.09" style="bottom:8%;right:24vw;width:66px;height:66px" aria-hidden="true">
       <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
     </div>
     <p class="badge pink">★ Layanan</p>
-    <h1><span class="line">Satu tim untuk</span><span class="line">sistem &amp; <span class="hl lime">datanya.</span></span></h1>
-    <p class="lead">Kami tidak menjual aplikasi jadi yang dipaksakan ke semua usaha. Sistem dibangun mengikuti alur toko Anda, lalu laporannya kami buat supaya owner bisa mengambil keputusan dari angka, bukan perasaan.</p>
+    <h1><span class="line">Layanan sistem</span><span class="line">&amp; data untuk</span><span class="line">toko &amp; <span class="hl lime">UMKM.</span></span></h1>
+    <p class="lead">Sistem dibangun mengikuti alur operasional usaha Anda, bukan aplikasi jadi yang dipaksakan untuk semua jenis usaha. Laporan disusun agar pemilik usaha dapat mengambil keputusan berdasarkan data penjualan dan stok yang tercatat.</p>
   </section>
   <section>
     <div class="wrap">
@@ -39,11 +39,11 @@ const layanan = [
   </section>
   <section class="band band-yellow bigcta">
     <div class="wrap section-pad">
-      <div class="sticker wiggle" style="top:48px;right:6vw;width:92px;height:92px" aria-hidden="true">
+      <div class="sticker wiggle" data-parallax="0.07" style="top:48px;right:6vw;width:92px;height:92px" aria-hidden="true">
         <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
       </div>
-      <h2 class="rv">Belum yakin<br />butuh <span class="hl">yang mana?</span></h2>
-      <p class="rv">Ceritakan dulu kondisi toko Anda. Kami bantu pilihkan yang paling berdampak, bukan yang paling mahal.</p>
+      <h2 class="rv">Belum yakin layanan mana yang <span class="hl">sesuai?</span></h2>
+      <p class="rv">Sampaikan kondisi operasional usaha Anda saat ini. Kami bantu menentukan layanan yang paling relevan dengan kebutuhan dan skala usaha Anda.</p>
       <a class="cta solid rv" href="/kontak/">Konsultasi gratis ↗</a>
     </div>
   </section>

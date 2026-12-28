@@ -1,10 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 const prinsip = [
-  ['Scope tertulis sejak awal', 'Apa yang dikerjakan, apa yang tidak, berapa lama, dan berapa biayanya. Semua jelas sebelum mulai.'],
-  ['Demo sebelum dipakai beneran', 'Sistem dicoba dulu di staging dengan data contoh. Anda yang memutuskan layak jalan atau belum.'],
-  ['Biaya operasional dijaga hemat', 'Kami pilih teknologi yang biaya bulanannya masuk akal untuk UMKM, bukan yang paling mewah.'],
-  ['Data usaha milik Anda', 'Data dan akses sistem adalah milik Anda. Kami bantu kelola, bukan menyandera.'],
+  ['Ruang lingkup tertulis sejak awal', 'Pekerjaan yang dikerjakan, hal yang tidak termasuk, jadwal, dan biaya disepakati secara tertulis sebelum pengerjaan dimulai.'],
+  ['Uji coba sebelum digunakan', 'Sistem diuji terlebih dahulu di staging dengan data contoh. Keputusan untuk menerapkan sistem berada di tangan Anda.'],
+  ['Biaya operasional yang wajar', 'Teknologi dipilih berdasarkan kebutuhan dan skala usaha, dengan biaya operasional bulanan yang masuk akal untuk UMKM.'],
+  ['Data usaha milik Anda', 'Data dan akses sistem adalah milik Anda. Kami membantu pengelolaan sistem tanpa membatasi akses Anda terhadap data sendiri.'],
 ];
 ---
 <Base
@@ -13,12 +13,12 @@ const prinsip = [
   path="/tentang/"
 >
   <section class="wrap phero">
-    <div class="sticker floaty" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
+    <div class="sticker floaty" data-parallax="0.05" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
       <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
     </div>
     <p class="badge purple">★ Tentang kami</p>
-    <h1><span class="line">Tim kecil,</span><span class="line">tanggung jawab <span class="hl yellow">jelas.</span></span></h1>
-    <p class="lead">Lunaris Teams dibentuk oleh dua orang berlatar Sistem Informasi yang percaya satu hal: usaha kecil berhak punya sistem serapi perusahaan besar, tanpa biaya dan kerumitan perusahaan besar. Karena timnya kecil, Anda bicara langsung dengan orang yang membangun sistemnya.</p>
+    <h1><span class="line">Tentang</span><span class="line">Lunaris <span class="hl yellow">Teams.</span></span></h1>
+    <p class="lead">Lunaris Teams adalah tim dua orang berlatar belakang Sistem Informasi yang berfokus pada dua bidang: pengembangan sistem operasional untuk toko dan UMKM, serta analisis data dan dashboard penjualan. Karena timnya kecil, Anda berkomunikasi langsung dengan orang yang mengerjakan sistem Anda.</p>
   </section>
   <section>
     <div class="wrap">
@@ -26,13 +26,13 @@ const prinsip = [
         <article class="card rv c6">
           <span class="tag">Sistem &amp; backend</span>
           <h3 style="margin-top:34px">Muhammad Pashya<br />Mahesa Farhat</h3>
-          <p>Fokus pada arsitektur sistem, backend, database, dan aplikasi. Berpengalaman membangun sistem HR dan sistem operasional toko dengan hak akses per peran dan pengujian otomatis.</p>
+          <p>Berfokus pada arsitektur sistem, backend, database, dan aplikasi. Berpengalaman membangun sistem HR dan sistem operasional toko dengan hak akses per peran dan pengujian otomatis.</p>
           <a class="more" href="https://github.com/Jimsipelaut"><span>GitHub ↗</span></a>
         </article>
         <article class="card rv c6">
           <span class="tag">Data &amp; dashboard</span>
           <h3 style="margin-top:34px">Naufal Daffa<br />Erlangga</h3>
-          <p>Fokus pada analisis data dan machine learning: segmentasi pelanggan, analisis attrition, dan dashboard yang membantu owner membaca kondisi usaha dari angka.</p>
+          <p>Berfokus pada analisis data dan machine learning: segmentasi pelanggan, analisis attrition, dan dashboard yang membantu pemilik usaha membaca kondisi usaha dari data.</p>
           <a class="more" href="https://github.com/nfldffa"><span>GitHub ↗</span></a>
         </article>
       </div>
@@ -42,7 +42,7 @@ const prinsip = [
     <div class="wrap">
       <div class="shead">
         <div><p class="badge rv">Prinsip kerja</p>
-        <h2 class="rv">Yang kami pegang<br />di setiap <span class="hl">project.</span></h2></div>
+        <h2 class="rv">Prinsip yang kami terapkan di setiap <span class="hl">project.</span></h2></div>
       </div>
       <div class="steps">
         {prinsip.map(([h, p], i) => (

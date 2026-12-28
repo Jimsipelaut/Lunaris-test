@@ -182,9 +182,38 @@ footer{background:var(--ink);color:var(--cream);border-top:var(--bd);padding:cla
   .card .tag{position:static;align-self:flex-start;margin-top:16px;order:3}
   .foot-word{white-space:normal}
 }
+/* hover detail */
+.card .arr{transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.card:hover .arr{transform:translate(6px,-6px) rotate(8deg)}
+.step .n{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.step:hover .n{transform:rotate(10deg) scale(1.12)}
+.badge{transition:transform .25s}
+.badge:hover{transform:rotate(2deg) scale(1.05)}
+
+/* ---------- preloader (sekali per sesi) ---------- */
+#preloader{position:fixed;inset:0;z-index:200;background:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  transition:transform .6s cubic-bezier(.76,0,.24,1);animation:pre-failsafe .6s ease 2.6s forwards}
+#preloader.done{transform:translateY(-101%)}
+html.preloaded #preloader{display:none}
+@keyframes pre-failsafe{to{transform:translateY(-101%);visibility:hidden}}
+.pre-sticker{width:84px;height:84px;filter:drop-shadow(4px 4px 0 rgba(30,31,23,.9))}
+.pre-name{font-family:var(--display);text-transform:uppercase;text-align:center;font-size:clamp(44px,9vw,110px);line-height:.98}
+.pre-name span{color:var(--pink);-webkit-text-stroke:2px var(--ink)}
+.pre-bar{width:min(340px,70vw);height:22px;border:var(--bd);border-radius:999px;background:var(--cream);overflow:hidden;box-shadow:var(--shadow-sm)}
+.pre-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(-45deg,var(--green) 0 14px,var(--lime) 14px 28px)}
+.pre-pct{font-family:var(--display);font-size:clamp(22px,4vw,36px);background:var(--yellow);border:var(--bd);border-radius:999px;padding:4px 22px;box-shadow:var(--shadow-sm);transform:rotate(-2deg)}
+
+/* ---------- transisi antar halaman (View Transitions) ---------- */
+::view-transition-old(root){animation:vt-out .32s ease both}
+::view-transition-new(root){animation:vt-in .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-18px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(28px) scale(.995)}}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .rv,.hero h1 .line,.phero h1 .line{opacity:1;transform:none;animation:none;transition:none}
   .wiggle,.floaty,.spin-slow,.marquee-track{animation:none}
-  .card,.step,.cta,.logo,nav a{transition:none}
+  .card,.step,.cta,.logo,nav a,.card .arr,.step .n,.badge{transition:none}
+  #preloader{display:none}
+  ::view-transition-old(root),::view-transition-new(root){animation:none}
 }

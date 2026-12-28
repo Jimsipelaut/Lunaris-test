@@ -1,18 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
-const bereskan = [
-  ['01', 'Stok & kasir nyambung', 'Inventory & POS', 'Barang keluar-masuk tercatat otomatis dari transaksi, lengkap dengan invoice dan surat jalan.'],
-  ['02', 'Tagihan tidak tercecer', 'Keuangan', 'Invoice, bukti pembayaran bernomor, dan rekap laba harian tersimpan rapi per transaksi.'],
-  ['03', 'Absensi tanpa rekap chat', 'Karyawan', 'Presensi QR/barcode dan rekap kehadiran otomatis, tanpa mengumpulkan absen dari grup chat.'],
-  ['04', 'Laporan yang bisa dibaca', 'Data', 'Dashboard penjualan, produk terlaris, dan pelanggan paling bernilai dari data yang sudah Anda punya.'],
+const layanan = [
+  ['01', 'Inventory & POS terhubung', 'Stok & kasir', 'Setiap transaksi penjualan mengurangi stok secara otomatis. Invoice dan surat jalan diterbitkan dari transaksi yang sama, tanpa input ulang.'],
+  ['02', 'Invoice & pembayaran tercatat', 'Keuangan', 'Invoice, bukti pembayaran bernomor, dan rekap penjualan harian tersimpan per transaksi sehingga mudah ditelusuri kembali.'],
+  ['03', 'Absensi karyawan QR', 'Karyawan', 'Karyawan melakukan presensi dengan QR atau barcode dari HP. Rekap kehadiran per periode terbentuk otomatis, tanpa rekap manual dari chat.'],
+  ['04', 'Dashboard & laporan penjualan', 'Data', 'Tren penjualan, produk terlaris, dan pelanggan paling bernilai ditampilkan dalam dashboard yang dapat dibaca langsung oleh pemilik usaha.'],
 ];
 const cara = [
-  ['Konsultasi & pemetaan alur', 'Kami dengarkan dulu cara toko Anda berjalan sekarang, lalu petakan bagian mana yang paling menyita waktu.'],
-  ['Proposal tertulis yang jelas', 'Scope, yang tidak termasuk, timeline, dan harga disepakati di depan. Tidak ada biaya siluman di tengah jalan.'],
-  ['Demo di staging, Anda yang menilai', 'Anda coba dulu sistemnya dengan data contoh sebelum dipakai beneran di toko.'],
-  ['Serah terima & pendampingan', 'Dokumentasi singkat, training pemakaian, dan masa pendampingan setelah sistem berjalan.'],
+  ['Konsultasi & pemetaan kebutuhan', 'Kami mempelajari alur operasional usaha Anda saat ini dan menentukan bagian mana yang perlu disistemkan terlebih dahulu.'],
+  ['Proposal tertulis', 'Ruang lingkup pekerjaan, hal yang tidak termasuk, jadwal, dan biaya disepakati secara tertulis sebelum pengerjaan dimulai.'],
+  ['Uji coba di staging', 'Sistem diuji terlebih dahulu di lingkungan staging dengan data contoh. Anda menilai hasilnya sebelum sistem digunakan.'],
+  ['Implementasi & pendampingan', 'Setelah disetujui, sistem diterapkan di usaha Anda disertai dokumentasi singkat, pelatihan penggunaan, dan masa pendampingan.'],
 ];
-const marquee = 'Inventory ✦ POS ✦ Invoice ✦ Surat Jalan ✦ Absensi QR ✦ Dashboard Penjualan ✦ ';
+const marquee = 'Inventory ✦ POS / Kasir ✦ Invoice ✦ Surat Jalan ✦ Absensi QR ✦ Dashboard Penjualan ✦ ';
 ---
 <Base
   title="Lunaris Teams — Sistem Stok, Kasir, Invoice & Dashboard untuk Toko dan UMKM"
@@ -20,26 +20,26 @@ const marquee = 'Inventory ✦ POS ✦ Invoice ✦ Surat Jalan ✦ Absensi QR �
   path="/"
 >
   <section class="hero">
-    <div class="sticker floaty" style="top:5%;right:4vw;width:clamp(110px,17vw,230px);height:clamp(110px,17vw,230px)" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M68 8a42 42 0 1 0 24 62A50 50 0 0 1 68 8Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+    <div class="sticker floaty" data-parallax="0.05" style="top:5%;right:4vw;width:clamp(110px,17vw,230px);height:clamp(110px,17vw,230px)" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
     </div>
-    <div class="sticker wiggle" style="top:44%;right:20vw;width:74px;height:74px" aria-hidden="true">
+    <div class="sticker wiggle" data-parallax="0.09" style="top:46%;right:20vw;width:74px;height:74px" aria-hidden="true">
       <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
     </div>
-    <div class="sticker spin-slow" style="bottom:24%;left:-34px;width:120px;height:120px" aria-hidden="true">
-      <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#37C978" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    <div class="sticker spin-slow" data-parallax="0.04" style="bottom:24%;left:-34px;width:120px;height:120px" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#37C978" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
     </div>
-    <p class="badge">★ Sistem &amp; data untuk bisnis yang mau rapi — Bekasi, Indonesia</p>
+    <p class="badge">★ Lunaris Teams — Bekasi, Indonesia</p>
     <h1>
-      <span class="line">Sistem toko,</span>
-      <span class="line">serapi <span class="hl">bulan</span></span>
-      <span class="line outline">penuh.</span>
+      <span class="line">Sistem stok</span>
+      <span class="line">&amp; kasir untuk</span>
+      <span class="line">toko &amp; <span class="hl">UMKM.</span></span>
     </h1>
     <div class="hero-row">
-      <p>Kami membangun <strong>sistem operasional untuk toko dan UMKM</strong>: inventory, POS/kasir, invoice, surat jalan, absensi karyawan, sampai dashboard penjualan yang bisa dibaca owner tanpa menunggu rekap manual.</p>
+      <p>Lunaris Teams membangun <strong>sistem operasional untuk toko dan UMKM</strong>: inventory, POS/kasir, invoice, surat jalan, absensi karyawan, dan dashboard penjualan dalam satu sistem yang saling terhubung.</p>
       <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
         <a class="cta solid" href="/kontak/">Konsultasi gratis ↗</a>
-        <a class="cta pink" href="/portofolio/">Portofolio</a>
+        <a class="cta pink" href="/layanan/">Lihat layanan</a>
         <span class="badge cream">Scroll ↓</span>
       </div>
     </div>
@@ -51,24 +51,24 @@ const marquee = 'Inventory ✦ POS ✦ Invoice ✦ Surat Jalan ✦ Absensi QR �
 
   <section class="band band-yellow">
     <div class="wrap section-pad manifesto">
-      <div class="sticker wiggle" style="top:44px;right:5vw;width:84px;height:84px" aria-hidden="true">
+      <div class="sticker wiggle" data-parallax="0.07" style="top:44px;right:5vw;width:84px;height:84px" aria-hidden="true">
         <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#B9A7F9" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
       </div>
-      <p class="badge pink rv">Manifesto</p>
-      <p class="big rv">Toko yang ramai berhak punya sistem <span class="hl lime">serapi</span> perusahaan besar, tanpa biaya perusahaan besar.</p>
-      <p class="sub rv">Banyak toko sebenarnya sudah ramai, tapi operasionalnya masih jalan dengan buku, chat, dan spreadsheet yang tidak nyambung. Akibatnya stok tidak akurat, tagihan tercecer, dan owner tidak tahu laba hari ini. Itu yang kami bereskan.</p>
+      <p class="badge pink rv">Masalah yang kami selesaikan</p>
+      <p class="big rv">Stok tidak akurat, tagihan tercecer, laporan <span class="hl lime">terlambat.</span></p>
+      <p class="sub rv">Banyak toko masih mencatat operasional dengan buku, chat, dan spreadsheet yang tidak saling terhubung. Akibatnya data stok tidak akurat, tagihan sulit ditelusuri, dan pemilik usaha tidak mengetahui hasil penjualan hari ini. Lunaris Teams merapikan proses tersebut ke dalam satu sistem.</p>
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="shead">
-        <div><p class="badge rv">01 — Yang kami bereskan</p>
-        <h2 class="rv">Stok, kasir, laporan. <span class="hl yellow">Nyambung.</span></h2></div>
-        <p class="rv">Empat sumber kekacauan paling umum di toko, dibereskan dalam satu sistem yang saling terhubung.</p>
+        <div><p class="badge rv">01 — Layanan utama</p>
+        <h2 class="rv">Stok, kasir, dan laporan dalam <span class="hl yellow">satu sistem.</span></h2></div>
+        <p class="rv">Empat kebutuhan operasional yang paling umum di toko dan UMKM, dikerjakan dalam satu sistem yang saling terhubung.</p>
       </div>
       <div class="cards">
-        {bereskan.map(([no, h, tag, p]) => (
+        {layanan.map(([no, h, tag, p]) => (
           <a class="card rv" href="/layanan/">
             <span class="no">{no}</span><span class="tag">{tag}</span>
             <h3>{h}</h3><p>{p}</p><span class="arr">↗</span>
@@ -82,7 +82,7 @@ const marquee = 'Inventory ✦ POS ✦ Invoice ✦ Surat Jalan ✦ Absensi QR �
     <div class="wrap">
       <div class="shead">
         <div><p class="badge yellow rv">02 — Cara kami bekerja</p>
-        <h2 class="rv">Mulai kecil, buktikan dulu, baru <span class="hl">besarkan.</span></h2></div>
+        <h2 class="rv">Proses kerja yang jelas, dari konsultasi sampai <span class="hl">implementasi.</span></h2></div>
       </div>
       <div class="steps">
         {cara.map(([h, p], i) => (
@@ -94,13 +94,13 @@ const marquee = 'Inventory ✦ POS ✦ Invoice ✦ Surat Jalan ✦ Absensi QR �
 
   <section class="band band-green bigcta">
     <div class="wrap section-pad">
-      <div class="sticker floaty" style="top:52px;right:6vw;width:110px;height:110px" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><path d="M68 8a42 42 0 1 0 24 62A50 50 0 0 1 68 8Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+      <div class="sticker floaty" data-parallax="0.06" style="top:52px;right:6vw;width:110px;height:110px" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
       </div>
-      <p class="badge rv">Mulai dari sini</p>
-      <h2 class="rv">Ceritakan masalah<br /><span class="hl yellow">operasional</span> toko Anda.</h2>
-      <p class="rv">Konsultasi awal gratis. Kami bantu petakan apakah Anda butuh sistem baru, atau cukup merapikan yang sudah ada.</p>
-      <a class="cta pink rv" href="/kontak/">Mulai konsultasi ↗</a>
+      <p class="badge rv">Konsultasi awal</p>
+      <h2 class="rv">Diskusikan kebutuhan sistem <span class="hl yellow">toko Anda.</span></h2>
+      <p class="rv">Konsultasi awal tidak dikenakan biaya dan tanpa kewajiban. Kami bantu menilai apakah usaha Anda membutuhkan sistem baru atau cukup merapikan sistem yang sudah ada.</p>
+      <a class="cta pink rv" href="/kontak/">Hubungi kami ↗</a>
     </div>
   </section>
 </Base>
