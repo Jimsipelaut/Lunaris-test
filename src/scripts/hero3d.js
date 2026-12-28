@@ -6,6 +6,6 @@ export function initHero3D(){
   paint(cube(.95),C.v,1,{spin:-.18}),
   paint(ring(1.35,48,.5),C.o,1.1,{spin:.25}),
   paint(ring(1.55,48,1.15),C.c,.9,{spin:-.16}),
-  paint(cluster(46),C.c,.7),
- ],{mouse:true,scale:.30});
+  paint(cluster(22),C.c,.7),
+ ],{mouse:true,scale:.34});
 }

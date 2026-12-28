@@ -1,7 +1,7 @@
 import{mount,cube,box,ring,bars,star,cluster,octa,paint,C}from'./lite3d.js';
 // Objek solid berisi: wajah terisi (faces) + detail modul per project.
-const F={o:'rgba(255,90,0,.85)',c:'rgba(56,189,248,.8)',v:'rgba(139,92,246,.85)',
- w:'rgba(226,232,240,.9)',d:'rgba(30,41,59,.95)',g:'rgba(52,211,153,.85)'};
+const F={o:'rgba(194,65,12,.88)',c:'rgba(91,122,140,.85)',v:'rgba(138,122,92,.85)',
+ w:'rgba(214,208,194,.95)',d:'rgba(38,34,28,.94)',g:'rgba(94,122,90,.85)'};
 const B=(w,h,d,fill,at,extra={})=>paint(box(w,h,d),C.w,1,{fill,at,...extra});
 const O=(s,fill,at,extra={})=>paint(octa(s),C.w,1,{fill,at,...extra});
 const qrTiles=()=>{const out=[],n=7;let s=13;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};
@@ -44,6 +44,6 @@ export function initPorto3D(){
  document.querySelectorAll('[data-porto3d]').forEach(card=>{
   const stage=card.querySelector('.porto-stage')||card;
   mount(stage,SCENES[card.dataset.porto3d]||SCENES.cluster,
-   {drag:true,dragEl:card,scale:.5,cy:.46});
+   {drag:true,dragEl:card,scale:.46,cy:.48,idle:true});
  });
 }

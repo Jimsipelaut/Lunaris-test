@@ -1,6 +1,5 @@
 ---
 import '../styles/global.css';
-import { ClientRouter } from 'astro:transitions';
 const { title, description, path } = Astro.props;
 const canonical = new URL(path, 'https://lunaristeams.pages.dev').href;
 const nav = [['/','Beranda'],['/layanan/','Layanan'],['/portofolio/','Portofolio'],['/tentang/','Tentang'],['/kontak/','Kontak']];
@@ -14,21 +13,18 @@ const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',na
 <link rel="canonical" href={canonical}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
 <meta property="og:type" content="website"/><meta property="og:site_name" content="Lunaris Teams"/>
 <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
-<meta name="twitter:card" content="summary"/><meta name="theme-color" content="#08090b"/>
+<meta name="twitter:card" content="summary"/><meta name="theme-color" content="#f6f4ef"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)}/>
 <script is:inline>try{if(sessionStorage.getItem('lunaris-preloaded')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('preloaded')}catch(e){}</script>
-<ClientRouter/>
 </head>
 <body>
-<div id="progress"></div><div id="cursor-dot" aria-hidden="true" transition:persist="cursor-dot"></div><div id="cursor-ring" aria-hidden="true" transition:persist="cursor-ring"><span>Lihat</span></div>
+<div id="progress"></div><div id="cursor-ring" aria-hidden="true"><span>Lihat</span></div>
 <div id="preloader" aria-hidden="true">
-  <div class="pre-top"><span>Lunaris Teams®</span><span>IT Systems Studio</span><span>EST. 2026 — Bekasi, ID</span></div>
-  <div><p class="pre-word">Lunaris<br/><em>Teams</em><i>.</i></p>
+  <p class="pre-word">Lunaris <em>Teams</em><i>.</i></p>
   <div class="pre-bar"><i></i></div>
-  <div class="pre-bot"><span class="pre-status">Memuat sistem…</span><span class="pre-pct">0%</span></div></div>
-  <div class="pre-top"><span>SYS — Sistem</span><span>DEV — Pengembangan</span><span>DATA — Analitik</span></div>
+  <span class="pre-pct">0%</span>
 </div>
 <noscript><style>#preloader{display:none!important}.rv{opacity:1;transform:none}</style></noscript>
 <header><div class="hbar">
@@ -47,128 +43,51 @@ const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',na
   </div>
 </div></footer>
 <script>
-const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function initPreloader(){
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// preloader singkat sekali per sesi
+(function(){
   const pre=document.getElementById('preloader');if(!pre)return;
   let seen=false;try{seen=!!sessionStorage.getItem('lunaris-preloaded')}catch(e){}
-  if(seen||reduced()){pre.remove();return}
+  if(seen||reduced){pre.remove();return}
   try{sessionStorage.setItem('lunaris-preloaded','1')}catch(e){}
-  const pct=pre.querySelector('.pre-pct'),bar=pre.querySelector('.pre-bar i'),st=pre.querySelector('.pre-status');
-  const words=['Memuat sistem…','Menyiapkan data…','Menghubungkan modul…','Siap.'];
-  const t0=performance.now(),dur=1300;
-  const tick=(t)=>{const p=Math.min(1,(t-t0)/dur);const v=Math.round((1-Math.pow(1-p,3))*100);
-    if(pct)pct.textContent=v+'%';if(bar)bar.style.width=v+'%';
-    if(st)st.textContent=words[Math.min(3,Math.floor(p*4))];
+  const pct=pre.querySelector('.pre-pct'),bar=pre.querySelector('.pre-bar i');
+  const t0=performance.now(),dur=650;
+  const tick=(t)=>{const p=Math.min(1,(t-t0)/dur),v=Math.round(p*100);
+    pct.textContent=v+'%';bar.style.width=v+'%';
     if(p<1)requestAnimationFrame(tick);
-    else setTimeout(()=>{pre.classList.add('done');setTimeout(()=>pre.remove(),850)},160)};
+    else{pre.classList.add('done');setTimeout(()=>pre.remove(),500)}};
   requestAnimationFrame(tick);
-}
-function initReveal(){
-  const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -5% 0px'});
-  document.querySelectorAll('.rv').forEach((el)=>{
-    const sibs=[...el.parentElement.children].filter((c)=>c.classList.contains('rv'));
-    el.style.transitionDelay=((sibs.indexOf(el)%4)*90)+'ms';io.observe(el)});
-}
-let bound=false;
-function initScroll(){
-  if(bound)return;bound=true;
-  // Animorio-style spring follow: parallax + velocity skew mengejar scroll, bukan nempel kaku
-  let sy=scrollY,vel=0,skew=0,sv=0,last=performance.now();
-  const loop=(t)=>{requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000);last=t;
-    const target=scrollY;vel=(target-sy);sy+=(target-sy)*(1-Math.pow(.0018,dt)); // exponential lag
-    const want=Math.max(-2.4,Math.min(2.4,vel*-.028));
-    sv+=(want-skew)*90*dt;sv*=Math.pow(.0001,dt);skew+=sv*dt; // spring underdamped
-    const h=document.documentElement,max=h.scrollHeight-innerHeight,bar=document.getElementById('progress');
-    if(bar)bar.style.transform=`scaleX(${max>0?sy/max:0})`;
-    if(!reduced()){
-      document.querySelectorAll('main section').forEach(el=>{el.style.transform=`skewY(${skew.toFixed(3)}deg)`});
-      const mid=innerHeight/2;
-      document.querySelectorAll('[data-parallax]').forEach(el=>{const r=el.getBoundingClientRect();
-        const off=(r.top+r.height/2-mid)*-parseFloat(el.dataset.parallax||'0.05');
-        const cur=parseFloat(el.dataset.pcur||'0'),nxt=cur+(off-cur)*(1-Math.pow(.002,dt));
-        el.dataset.pcur=nxt;el.style.translate='0 '+nxt.toFixed(1)+'px'});
-      const mq=document.querySelector('.marquee-track');
-      if(mq)mq.style.animationDuration=Math.max(9,26-Math.abs(vel)*.05)+'s';
-    }};
-  requestAnimationFrame(loop);
-}
-function springTo(el,apply){
-  let tx=0,ty=0,x=0,y=0,vx=0,vy=0,raf=0,last=0;
-  const step=(t)=>{const dt=Math.min(.04,(t-last)/1000||.016);last=t;
-    vx+=((tx-x)*170-vx*16)*dt;vy+=((ty-y)*170-vy*16)*dt;x+=vx*dt;y+=vy*dt;apply(x,y);
-    if(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(vx)+Math.abs(vy)>.01)raf=requestAnimationFrame(step);else raf=0};
-  return (nx,ny)=>{tx=nx;ty=ny;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
-}
-function initTilt(){
-  if(reduced()||matchMedia('(pointer: coarse)').matches)return;
-  document.querySelectorAll('[data-tilt]:not([data-bound])').forEach((el)=>{el.dataset.bound=1;
-    const set=springTo(el,(x,y)=>{el.style.transform=`perspective(1000px) rotateY(${x}deg) rotateX(${y}deg) translateY(${x||y?-7:0}px)`});
-    el.addEventListener('pointerenter',()=>el.classList.add('tilting'));
-    el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
-      const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
-      el.style.setProperty('--mx',(px*100)+'%');el.style.setProperty('--my',(py*100)+'%');
-      set((px-.5)*10,(.5-py)*10)});
-    el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');set(0,0)});
-  });
-  document.querySelectorAll('.row,.cta,.chip').forEach((el)=>{
-    el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
-      el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
-      el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
-  });
-}
-function initCursor(){
-  if(window.__lunarisCursor||reduced()||matchMedia('(pointer: coarse)').matches)return;
-  window.__lunarisCursor=true;
-  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,vx=0,vy=0,seen=false,last=performance.now();
-  const loop=(t)=>{requestAnimationFrame(loop);const dt=Math.min(.04,(t-last)/1000);last=t;
-    const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
-    if(!dot||!ring||!seen)return;
-    // spring Animorio vernier: stiffness 170, damping di bawah kritis -> overshoot halus
-    vx+=((x-rx)*170-vx*15)*dt;vy+=((y-ry)*170-vy*15)*dt;rx+=vx*dt;ry+=vy*dt;
-    const speed=Math.hypot(vx,vy),stretch=1+Math.min(.55,speed/2600),ang=Math.atan2(vy,vx)*180/Math.PI;
-    dot.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
-    ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%) rotate(${ang}deg) scale(${stretch},${2-stretch>0.6?2-stretch:.6})`;
-    const sp=ring.querySelector('span');if(sp)sp.style.transform=`rotate(${-ang}deg)`;
-  };
-  requestAnimationFrame(loop);
+})();
+// reveal sekali jalan
+const io=new IntersectionObserver((es)=>es.forEach((e)=>{
+  if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}
+}),{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*70)+'ms';io.observe(el)});
+// progress + header: listener scroll pasif, tanpa loop permanen
+const bar=document.getElementById('progress'),header=document.querySelector('header');
+let ticking=false;
+addEventListener('scroll',()=>{if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{ticking=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform='scaleX('+(max>0?scrollY/max:0)+')';
+    header.classList.toggle('scrolled',scrollY>8);
+  })},{passive:true});
+// ring kursor: rAF hanya saat bergerak, berhenti saat diam; kursor asli tetap terlihat
+if(!reduced&&matchMedia('(pointer: fine)').matches){
+  const ring=document.getElementById('cursor-ring');
+  let x=0,y=0,rx=0,ry=0,raf=0,seen=false;
+  const step=()=>{rx+=(x-rx)*.16;ry+=(y-ry)*.16;
+    ring.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';
+    if(Math.abs(x-rx)+Math.abs(y-ry)>.4)raf=requestAnimationFrame(step);else raf=0};
   addEventListener('pointermove',(e)=>{x=e.clientX;y=e.clientY;
-    if(!seen){seen=true;rx=x;ry=y;document.documentElement.classList.add('has-cursor');document.body.classList.add('cursor-on')}},{passive:true});
-  const hoverables='a,button,.porto-card,[data-tilt],.row,.tags i';
+    if(!seen){seen=true;rx=x;ry=y;document.body.classList.add('cursor-on')}
+    if(!raf)raf=requestAnimationFrame(step)},{passive:true});
   document.addEventListener('pointerover',(e)=>{
-    document.body.classList.toggle('cursor-hover',!!e.target.closest(hoverables));
+    document.body.classList.toggle('cursor-hover',!!e.target.closest('a,button'));
     document.body.classList.toggle('cursor-view',!!e.target.closest('.porto-card'));
   });
-  document.addEventListener('pointerdown',()=>document.body.classList.add('cursor-down'));
-  document.addEventListener('pointerup',()=>document.body.classList.remove('cursor-down'));
-  document.addEventListener('mouseleave',()=>{document.body.classList.remove('cursor-on');document.documentElement.classList.remove('has-cursor');seen=false});
+  document.addEventListener('mouseleave',()=>{document.body.classList.remove('cursor-on');seen=false});
 }
-function initMagnetic(){
-  if(reduced()||matchMedia('(pointer: coarse)').matches)return;
-  document.querySelectorAll('.cta,nav a,.logo').forEach((el)=>{
-    if(el.dataset.mag)return;el.dataset.mag=1;
-    const set=springTo(el,(x,y)=>{el.style.translate=`${x}px ${y}px`});
-    el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
-      set((e.clientX-r.left-r.width/2)*.18,(e.clientY-r.top-r.height/2)*.3)});
-    el.addEventListener('pointerleave',()=>set(0,0));
-  });
-}
-function initCounters(){
-  document.querySelectorAll('.cell .num').forEach((el)=>{
-    const m=el.textContent.trim().match(/^(\d+)(%?)$/);if(!m)return;
-    const end=+m[1],suf=m[2];if(end<10)return;
-    const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(!e.isIntersecting)return;io.disconnect();
-      if(reduced()){el.textContent=end+suf;return}
-      const t0=performance.now(),dur=1300;
-      const tick=(t)=>{const p=Math.min(1,(t-t0)/dur);
-        el.textContent=Math.round(end*(1-Math.pow(1-p,4)))+suf;
-        if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
-    io.observe(el)});
-}
-function init(){initPreloader();initReveal();initScroll();initTilt();initCursor();initMagnetic();initCounters()}
-document.addEventListener('astro:page-load',init);
-document.addEventListener('astro:before-swap',(e)=>{try{
-  if(sessionStorage.getItem('lunaris-preloaded')||reduced())e.newDocument.documentElement.classList.add('preloaded');
-}catch(err){}});
 </script>
 </body>
 </html>

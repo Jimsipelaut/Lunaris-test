@@ -15,9 +15,9 @@ const { items } = Astro.props;
   </a>))}
 </div>
 <script>
-document.addEventListener('astro:page-load',()=>{
+(()=>{
   if(!document.querySelector('[data-porto3d]'))return;
   const go=()=>import('../scripts/porto3d.js').then(m=>m.initPorto3D());
   'requestIdleCallback'in window?requestIdleCallback(go,{timeout:900}):setTimeout(go,250);
-});
+})();
 </script>

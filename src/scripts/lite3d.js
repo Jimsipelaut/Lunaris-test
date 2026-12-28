@@ -2,27 +2,27 @@
 // Satu rAF bersama untuk semua canvas yang terlihat, DPR maks 1.25, 30fps.
 const scenes=new Set();let raf=0,last=0;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-function loop(t){raf=requestAnimationFrame(loop);if(t-last<15)return;last=t;scenes.forEach(s=>s.visible&&s.draw(t/1000))}
+// loop hanya hidup bila ada scene aktif+terlihat; 30fps cukup untuk gerak lambat
+function loop(t){raf=0;let any=false;
+ scenes.forEach(s=>{if(s.visible&&s.active){any=true;if(t-last>=33)s.draw(t/1000)}});
+ if(any){if(t-last>=33)last=t;raf=requestAnimationFrame(loop)}}
+function wake(){if(!raf&&!reduced())raf=requestAnimationFrame(loop)}
 export function mount(host,build,opts={}){
  if(!host||host.dataset.ready)return;host.dataset.ready='1';
  const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
  cv.style.cssText='display:block;width:100%;height:100%';host.appendChild(cv);
  const ctx=cv.getContext('2d');const st={rx:-.42,ry:.6,vx:0,vy:.004,mx:0,my:0,hover:0,drag:false};
  const shapes=build();let W=0,H=0;
- const resize=()=>{const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.1);
+ const resize=()=>{const r=host.getBoundingClientRect(),d=1;
   W=Math.max(50,r.width);H=Math.max(50,r.height);cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
  resize();new ResizeObserver(resize).observe(host);
- const scene={visible:false,draw(t){
+ const scene={visible:false,active:!opts.idle,draw(t){
   if(!st.drag){st.vy+=(.004-st.vy)*.02;st.ry+=st.vy+(st.hover?.012:0);st.rx+= (opts.mouse?st.my*.35:-.42-st.rx)*.04;if(opts.mouse)st.ry+=st.mx*.002}
   ctx.clearRect(0,0,W,H);
   const cx=W*(opts.cx??.5),cy=H*(opts.cy??.5),S=Math.min(W,H)*(opts.scale||.34),f=4.2;
   const cosY=Math.cos(st.ry),sinY=Math.sin(st.ry),cosX=Math.cos(st.rx),sinX=Math.sin(st.rx);
   const proj=p=>{let[x,y,z]=p;let x1=x*cosY-z*sinY,z1=x*sinY+z*cosY,y1=y*cosX-z1*sinX,z2=y*sinX+z1*cosX;
    const k=f/(f+z2);return[cx+x1*S*k,cy+y1*S*k,k,z2]};
-  // halo
-  const g=ctx.createRadialGradient(cx,cy,0,cx,cy,S*1.7);
-  g.addColorStop(0,'rgba(255,90,0,.20)');g.addColorStop(.55,'rgba(139,92,246,.08)');g.addColorStop(1,'rgba(0,0,0,0)');
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   const items=[];
   shapes.forEach(sh=>{
    const pts=sh.pts.map(p=>{const q=sh.spin?[p[0]*Math.cos(t*sh.spin)-p[2]*Math.sin(t*sh.spin),p[1],p[0]*Math.sin(t*sh.spin)+p[2]*Math.cos(t*sh.spin)]:p;
@@ -36,19 +36,18 @@ export function mount(host,build,opts={}){
   items.forEach(it=>{const a=Math.max(.12,Math.min(1,1.15-it.z*.28));
    if(it.face){ctx.globalAlpha=Math.max(.18,Math.min(.82,.95-it.z*.32));ctx.fillStyle=it.c;ctx.beginPath();
     it.face.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fill();
-    ctx.globalAlpha*=.5;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=.7;ctx.stroke();return}
+    ctx.globalAlpha*=.5;ctx.strokeStyle='rgba(23,21,18,.35)';ctx.lineWidth=.7;ctx.stroke();return}
    if(it.dot){ctx.globalAlpha=a;ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(it.dot[0],it.dot[1],(it.r||2.1)*it.dot[2],0,7);ctx.fill();return}
    ctx.globalAlpha=a;ctx.strokeStyle=it.c;ctx.lineWidth=it.w;ctx.beginPath();ctx.moveTo(it.a[0],it.a[1]);ctx.lineTo(it.b[0],it.b[1]);ctx.stroke()});
   ctx.globalAlpha=1;
  }};
  scenes.add(scene);
  new IntersectionObserver(es=>{scene.visible=es[0].isIntersecting;
-  if(scene.visible&&!raf&&!reduced())raf=requestAnimationFrame(loop);
-  if(scene.visible&&reduced())scene.draw(1.2)},{threshold:.05}).observe(host);
+  if(scene.visible){scene.draw(1.2);wake()}},{threshold:.05}).observe(host);
  if(opts.mouse)addEventListener('pointermove',e=>{st.mx=e.clientX/innerWidth-.5;st.my=e.clientY/innerHeight-.5},{passive:true});
  if(opts.drag){let px=0,py=0,moved=0;const el=opts.dragEl||host;
-  el.addEventListener('pointerenter',()=>st.hover=1);el.addEventListener('pointerleave',()=>{st.hover=0;st.drag=false});
-  el.addEventListener('pointerdown',e=>{st.drag=true;moved=0;px=e.clientX;py=e.clientY});
+  el.addEventListener('pointerenter',()=>{st.hover=1;scene.active=true;wake()});el.addEventListener('pointerleave',()=>{st.hover=0;st.drag=false;if(opts.idle){scene.active=false;scene.draw(performance.now()/1000)}});
+  el.addEventListener('pointerdown',e=>{st.drag=true;scene.active=true;wake();moved=0;px=e.clientX;py=e.clientY});
   addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-px,dy=e.clientY-py;moved+=Math.abs(dx)+Math.abs(dy);
    st.vy=dx*.0012;st.ry+=dx*.012;st.rx=Math.max(-1.2,Math.min(1.2,st.rx+dy*.01));px=e.clientX;py=e.clientY},{passive:true});
   addEventListener('pointerup',()=>{if(st.drag&&moved>8)el.dataset.dragged='1',setTimeout(()=>delete el.dataset.dragged,50);st.drag=false});
@@ -74,6 +73,6 @@ export const cluster=n=>{const p=[],e=[];let s=7;const rnd=()=>{s=(s*16807)%2147
  return{pts:p,edges:e,dots:true}};
 export const qrGrid=()=>{const p=[],e=[],n=6;for(let y=0;y<n;y++)for(let x=0;x<n;x++){p.push([(x-(n-1)/2)*.34,(y-(n-1)/2)*.34,0]);
   if(x<n-1&&(x*y+x+y)%3)e.push([y*n+x,y*n+x+1]);if(y<n-1&&(x+y)%2)e.push([y*n+x,(y+1)*n+x])}return{pts:p,edges:e,dots:true}};
-const C={o:'#ff6a1a',c:'#7ee7ff',v:'#a78bfa',w:'rgba(240,240,245,.85)'};
+const C={o:'#c2410c',c:'#5b7a8c',v:'#8a7a5c',w:'rgba(23,21,18,.75)'};
 export const paint=(sh,color,w=1.2,extra={})=>Object.assign(sh,{color,w},extra);
 export {C};
