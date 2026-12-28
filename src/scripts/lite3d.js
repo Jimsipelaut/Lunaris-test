@@ -15,7 +15,7 @@ export function mount(host,build,opts={}){
  const scene={visible:false,draw(t){
   if(!st.drag){st.vy+=(.004-st.vy)*.02;st.ry+=st.vy+(st.hover?.012:0);st.rx+= (opts.mouse?st.my*.35:-.42-st.rx)*.04;if(opts.mouse)st.ry+=st.mx*.002}
   ctx.clearRect(0,0,W,H);
-  const cx=W/2,cy=H/2,S=Math.min(W,H)*(opts.scale||.34),f=4.2;
+  const cx=W*(opts.cx??.5),cy=H*(opts.cy??.5),S=Math.min(W,H)*(opts.scale||.34),f=4.2;
   const cosY=Math.cos(st.ry),sinY=Math.sin(st.ry),cosX=Math.cos(st.rx),sinX=Math.sin(st.rx);
   const proj=p=>{let[x,y,z]=p;let x1=x*cosY-z*sinY,z1=x*sinY+z*cosY,y1=y*cosX-z1*sinX,z2=y*sinX+z1*cosX;
    const k=f/(f+z2);return[cx+x1*S*k,cy+y1*S*k,k,z2]};
@@ -27,13 +27,17 @@ export function mount(host,build,opts={}){
   shapes.forEach(sh=>{
    const pts=sh.pts.map(p=>{const q=sh.spin?[p[0]*Math.cos(t*sh.spin)-p[2]*Math.sin(t*sh.spin),p[1],p[0]*Math.sin(t*sh.spin)+p[2]*Math.cos(t*sh.spin)]:p;
     return proj([q[0]+(sh.at?.[0]||0),q[1]+(sh.at?.[1]||0)+Math.sin(t*1.2+(sh.phase||0))*.03,q[2]+(sh.at?.[2]||0)])});
+   (sh.faces||[]).forEach(fc=>items.push({face:fc.map(i=>pts[i]),c:sh.fill||sh.color,z:fc.reduce((a,i)=>a+pts[i][3],0)/fc.length}));
    sh.edges.forEach(e=>items.push({a:pts[e[0]],b:pts[e[1]],c:sh.color,w:sh.w||1.2,z:(pts[e[0]][3]+pts[e[1]][3])/2}));
-   if(sh.dots)pts.forEach(p=>items.push({dot:p,c:sh.color,z:p[3]}));
+   if(sh.dots)pts.forEach(p=>items.push({dot:p,c:sh.color,r:sh.dotR,z:p[3]}));
   });
   items.sort((a,b)=>b.z-a.z);
   ctx.lineCap='round';
   items.forEach(it=>{const a=Math.max(.12,Math.min(1,1.15-it.z*.28));
-   if(it.dot){ctx.globalAlpha=a;ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(it.dot[0],it.dot[1],2.1*it.dot[2],0,7);ctx.fill();return}
+   if(it.face){ctx.globalAlpha=Math.max(.18,Math.min(.82,.95-it.z*.32));ctx.fillStyle=it.c;ctx.beginPath();
+    it.face.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();ctx.fill();
+    ctx.globalAlpha*=.5;ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=.7;ctx.stroke();return}
+   if(it.dot){ctx.globalAlpha=a;ctx.fillStyle=it.c;ctx.beginPath();ctx.arc(it.dot[0],it.dot[1],(it.r||2.1)*it.dot[2],0,7);ctx.fill();return}
    ctx.globalAlpha=a;ctx.strokeStyle=it.c;ctx.lineWidth=it.w;ctx.beginPath();ctx.moveTo(it.a[0],it.a[1]);ctx.lineTo(it.b[0],it.b[1]);ctx.stroke()});
   ctx.globalAlpha=1;
  }};
@@ -55,9 +59,9 @@ export function mount(host,build,opts={}){
 }
 // --- pembangun bentuk ---
 export const cube=(s=1)=>{const p=[];for(const x of[-s,s])for(const y of[-s,s])for(const z of[-s,s])p.push([x,y,z]);
- const e=[];p.forEach((a,i)=>p.forEach((b,j)=>{if(j>i&&a.filter((v,k)=>v!==b[k]).length===1)e.push([i,j])}));return{pts:p,edges:e}};
+ const e=[];p.forEach((a,i)=>p.forEach((b,j)=>{if(j>i&&a.filter((v,k)=>v!==b[k]).length===1)e.push([i,j])}));return{pts:p,edges:e,faces:[[0,1,3,2],[4,6,7,5],[0,4,5,1],[2,3,7,6],[0,2,6,4],[1,5,7,3]]}};
 export const octa=(s=1)=>({pts:[[s,0,0],[-s,0,0],[0,s,0],[0,-s,0],[0,0,s],[0,0,-s]],
- edges:[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]]});
+ edges:[[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]],faces:[[0,2,4],[0,5,2],[0,3,5],[0,4,3],[1,4,2],[1,2,5],[1,5,3],[1,3,4]]});
 export const ring=(r=1,n=42,tilt=0)=>{const p=[],e=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2;
   p.push([Math.cos(a)*r,Math.sin(a)*r*Math.sin(tilt),Math.sin(a)*r*Math.cos(tilt)]);e.push([i,(i+1)%n])}return{pts:p,edges:e}};
 export const box=(w,h,d)=>{const c=cube(1);c.pts=c.pts.map(p=>[p[0]*w,p[1]*h,p[2]*d]);return c};

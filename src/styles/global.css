@@ -312,3 +312,23 @@ h1 .line>span{animation:rise 1.25s cubic-bezier(.34,1.35,.4,1) both}
 #cursor-ring{transition:width .38s cubic-bezier(.34,1.56,.64,1),height .38s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s}
 .row::before{transition:transform .55s cubic-bezier(.76,0,.24,1)}
 @media(prefers-reduced-motion:reduce){.rv{filter:none}main section{transform:none!important}}
+
+/* ===== v6 porto solid: komposisi penuh, overlay elegan ===== */
+.porto-card{height:clamp(320px,27vw,360px);border-radius:18px;
+ background:
+  radial-gradient(560px 340px at var(--mx,72%) var(--my,8%),rgba(255,90,0,.28),transparent 62%),
+  radial-gradient(480px 300px at 6% 92%,rgba(56,189,248,.18),transparent 62%),
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(165deg,#171b21,#0a0c0f 58%,#120c08);
+ background-size:auto,auto,44px 44px,44px 44px,auto}
+.porto-card.c4{height:clamp(300px,24vw,330px)}
+.porto-card.c12{height:clamp(320px,25vw,350px)}
+.porto-stage{inset:0 0 70px}
+.porto-stage::after{content:'';position:absolute;left:12%;right:12%;bottom:6px;height:34px;
+ background:radial-gradient(ellipse at center,rgba(0,0,0,.65),transparent 70%);filter:blur(6px)}
+.porto-meta{padding:15px 20px;background:linear-gradient(180deg,rgba(10,12,15,.35),rgba(7,8,10,.96))}
+.porto-desc{left:0;right:0;bottom:70px;max-width:none;padding:34px 20px 12px;font-size:13.5px;line-height:1.55;
+ border:0;background:linear-gradient(180deg,transparent,rgba(7,8,10,.88) 55%);
+ transform:translateY(14px);box-shadow:none;color:#e6ebf2}
+@media(max-width:900px){.porto-card,.porto-card.c7,.porto-card.c5,.porto-card.c4,.porto-card.c12{height:360px}}
