@@ -22,7 +22,7 @@ const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',na
 <ClientRouter/>
 </head>
 <body>
-<div id="progress"></div>
+<div id="progress"></div><div id="cursor-dot" aria-hidden="true"></div><div id="cursor-ring" aria-hidden="true"><span>Lihat</span></div>
 <div id="preloader" aria-hidden="true">
   <div class="pre-top"><span>Lunaris Teams®</span><span>IT Systems Studio</span><span>EST. 2026 — Bekasi, ID</span></div>
   <div><p class="pre-word">Lunaris<br/><em>Teams</em><i>.</i></p>
@@ -109,7 +109,50 @@ function initTilt(){
       el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')});
   });
 }
-function init(){initPreloader();initReveal();initScroll();initTilt()}
+function initCursor(){
+  if(reduced()||matchMedia('(pointer: coarse)').matches)return;
+  document.documentElement.classList.add('has-cursor');
+  const dot=document.getElementById('cursor-dot'),ring=document.getElementById('cursor-ring');
+  if(!dot||!ring)return;
+  let x=innerWidth/2,y=innerHeight/2,rx=x,ry=y,raf=0,seen=false;
+  const loop=()=>{rx+=(x-rx)*.16;ry+=(y-ry)*.16;
+    dot.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
+    ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    raf=requestAnimationFrame(loop)};
+  addEventListener('pointermove',(e)=>{x=e.clientX;y=e.clientY;
+    if(!seen){seen=true;rx=x;ry=y;document.body.classList.add('cursor-on');cancelAnimationFrame(raf);loop()}},{passive:true});
+  const hoverables='a,button,.porto-card,[data-tilt],.row,.tags i';
+  document.addEventListener('pointerover',(e)=>{
+    const t=e.target.closest(hoverables);
+    document.body.classList.toggle('cursor-hover',!!t);
+    document.body.classList.toggle('cursor-view',!!e.target.closest('.porto-card'));
+  });
+  document.addEventListener('pointerdown',()=>document.body.classList.add('cursor-down'));
+  document.addEventListener('pointerup',()=>document.body.classList.remove('cursor-down'));
+  document.addEventListener('mouseleave',()=>document.body.classList.remove('cursor-on'));
+}
+function initMagnetic(){
+  if(reduced()||matchMedia('(pointer: coarse)').matches)return;
+  document.querySelectorAll('.cta,nav a,.logo').forEach((el)=>{
+    el.addEventListener('pointermove',(e)=>{const r=el.getBoundingClientRect();
+      const dx=(e.clientX-r.left-r.width/2)*.18,dy=(e.clientY-r.top-r.height/2)*.28;
+      el.style.translate=`${dx}px ${dy}px`});
+    el.addEventListener('pointerleave',()=>{el.style.translate=''});
+  });
+}
+function initCounters(){
+  document.querySelectorAll('.cell .num').forEach((el)=>{
+    const m=el.textContent.trim().match(/^(\d+)(%?)$/);if(!m)return;
+    const end=+m[1],suf=m[2];if(end<10)return;
+    const io=new IntersectionObserver((es)=>es.forEach((e)=>{if(!e.isIntersecting)return;io.disconnect();
+      if(reduced()){el.textContent=end+suf;return}
+      const t0=performance.now(),dur=1300;
+      const tick=(t)=>{const p=Math.min(1,(t-t0)/dur);
+        el.textContent=Math.round(end*(1-Math.pow(1-p,4)))+suf;
+        if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}),{threshold:.4});
+    io.observe(el)});
+}
+function init(){initPreloader();initReveal();initScroll();initTilt();initCursor();initMagnetic();initCounters()}
 document.addEventListener('astro:page-load',init);
 document.addEventListener('astro:before-swap',(e)=>{try{
   if(sessionStorage.getItem('lunaris-preloaded')||reduced())e.newDocument.documentElement.classList.add('preloaded');

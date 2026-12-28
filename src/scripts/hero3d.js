@@ -3,6 +3,7 @@
 // melayang, partikel debu data. Mengikuti mouse (lerp), berhenti saat
 // di luar layar, statis pada prefers-reduced-motion.
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const ORG = 0xff5a00, CYAN = 0x7ee7ff, VIO = 0x8b5cf6;
 
@@ -12,14 +13,17 @@ export function initHero3D() {
   host.dataset.ready = '1';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   host.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
   scene.fog = new THREE.FogExp2(0x08090b, 0.045);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera.position.set(0, 0.4, 11.5);
@@ -39,7 +43,8 @@ export function initHero3D() {
     new THREE.IcosahedronGeometry(1.55, 1),
     new THREE.MeshPhysicalMaterial({
       color: 0x14181f, metalness: 0.92, roughness: 0.28,
-      clearcoat: 0.7, clearcoatRoughness: 0.35, flatShading: true,
+      clearcoat: 1, clearcoatRoughness: 0.18, flatShading: true, iridescence: 0.65, iridescenceIOR: 1.6,
+      sheen: 0.6, sheenColor: new THREE.Color(ORG), envMapIntensity: 1.5, specularIntensity: 1.2,
       emissive: 0x1a0a00, emissiveIntensity: 0.6,
     }));
   core.add(coreSolid);
@@ -69,6 +74,22 @@ export function initHero3D() {
     map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   }));
   halo.scale.setScalar(9); halo.position.z = -1.6; world.add(halo);
+  const halo2 = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, color: CYAN, transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo2.scale.setScalar(13); halo2.position.set(-2.4, 1.4, -3); world.add(halo2);
+  // cangkang fresnel: tepi objek menyala seperti postprocessing bloom
+  const fresnel = new THREE.Mesh(new THREE.IcosahedronGeometry(1.72, 2), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.BackSide,
+    uniforms: { c: { value: new THREE.Color(ORG) } },
+    vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader: 'uniform vec3 c; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(c, f * 0.85); }',
+  }));
+  core.add(fresnel);
+  // berkas cahaya volumetrik semu dari atas
+  const shaft = new THREE.Mesh(new THREE.ConeGeometry(3.4, 9, 32, 1, true), new THREE.MeshBasicMaterial({
+    color: ORG, transparent: true, opacity: 0.05, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+  shaft.position.set(1.2, 3.4, -1); shaft.rotation.z = 0.32; world.add(shaft);
+  const shadowBlob = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, color: 0x000000, transparent: true, opacity: 0.55, depthWrite: false }));
+  shadowBlob.scale.set(7.5, 2.1, 1); shadowBlob.position.y = -3.25; scene.add(shadowBlob);
 
   // ---- cincin orbit miring (torus tipis) ----
   const rings = [];
@@ -92,7 +113,7 @@ export function initHero3D() {
       new THREE.BoxGeometry(s, s, s),
       new THREE.MeshPhysicalMaterial({
         color: 0x181d24, metalness: 0.9, roughness: 0.25, clearcoat: 0.8,
-        emissive: nodeCols[i], emissiveIntensity: 0.55, flatShading: true,
+        emissive: nodeCols[i], emissiveIntensity: 0.55, flatShading: true, iridescence: 0.5, envMapIntensity: 1.4,
       }));
     const edge = new THREE.LineSegments(
       new THREE.EdgesGeometry(m.geometry),
@@ -165,6 +186,8 @@ export function initHero3D() {
     energy.rotation.y = -t * 0.8; energy.rotation.z = t * 0.5;
     const pulse = 1 + Math.sin(t * 2.4) * 0.07; energy.scale.setScalar(pulse);
     halo.material.opacity = 0.8 + Math.sin(t * 2.4) * 0.2;
+    shaft.material.opacity = 0.04 + Math.sin(t * 1.6) * 0.018;
+    fresnel.scale.setScalar(1 + Math.sin(t * 2.4) * 0.03);
     rings[0].rotation.z += 0.0016; rings[1].rotation.z -= 0.0011; rings[2].rotation.z += 0.0007;
     nodes.forEach((n, i) => {
       const a = n.phase + t * n.speed;

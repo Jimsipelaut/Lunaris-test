@@ -2,10 +2,13 @@
 // Hover: objek membesar + berputar lebih cepat + glow. Drag: putar bebas.
 // Klik (tanpa drag): buka repositori. Label minimal di overlay kartu.
 import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+let sharedEnv = null;
 
 const ORG = 0xff5a00, CYAN = 0x7ee7ff, VIO = 0x8b5cf6, INK = 0xf2f3f0;
 const mat = (color, emissive, ei = 0.5) => new THREE.MeshPhysicalMaterial({
-  color: 0x161b22, metalness: 0.9, roughness: 0.28, clearcoat: 0.8,
+  color: 0x161b22, metalness: 0.92, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.15,
+  iridescence: 0.55, iridescenceIOR: 1.55, sheen: 0.5, envMapIntensity: 1.45, specularIntensity: 1.15,
   emissive, emissiveIntensity: ei, flatShading: true,
 });
 const edge = (mesh, color, op = 0.9) => mesh.add(new THREE.LineSegments(
@@ -115,12 +118,14 @@ export function initPorto3D() {
     const host = card.querySelector('.porto-stage');
     const kind = card.dataset.porto3d;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
     host.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
+    if (!sharedEnv) { const pm = new THREE.PMREMGenerator(renderer); sharedEnv = pm.fromScene(new RoomEnvironment(), 0.04).texture; }
+    scene.environment = sharedEnv; scene.environmentIntensity = 0.5;
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 50); camera.position.set(0, 0.6, 8.6);
     scene.add(new THREE.AmbientLight(0x334155, 1.7));
     const key = new THREE.PointLight(ORG, 150, 30); key.position.set(5, 5, 6); scene.add(key);
@@ -129,6 +134,14 @@ export function initPorto3D() {
     const group = new THREE.Group(); scene.add(group);
     (builders[kind] || builders.sagara)(group);
     group.rotation.x = 0.18;
+    const pN = 130, pp = new Float32Array(pN * 3);
+    for (let i = 0; i < pN; i++) { pp[i*3] = (Math.random()-0.5)*8; pp[i*3+1] = (Math.random()-0.5)*5.4; pp[i*3+2] = -1.5 - Math.random()*2.5; }
+    const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+    const dust = new THREE.Points(pg, new THREE.PointsMaterial({ color: ORG, size: 0.035, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+    scene.add(dust);
+    const floor = new THREE.GridHelper(14, 22, ORG, 0x232a33);
+    floor.material.transparent = true; floor.material.opacity = 0.13; floor.position.y = -2.35; scene.add(floor);
+    const cursorLight = new THREE.PointLight(0xffffff, 0, 18); cursorLight.position.set(0, 1, 5); scene.add(cursorLight);
 
     let hover = 0, hoverT = 0, dragX = 0.5, dragY = 0.18, velX = 0, dragging = false, moved = 0, visible = true;
     let px = 0, py = 0;
@@ -142,6 +155,8 @@ export function initPorto3D() {
       const r = card.getBoundingClientRect();
       card.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100) + '%');
       card.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100) + '%');
+      cursorLight.position.x = ((e.clientX - r.left) / r.width - 0.5) * 9;
+      cursorLight.position.y = (0.5 - (e.clientY - r.top) / r.height) * 6;
       if (!dragging) return;
       const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
       moved += Math.abs(dx) + Math.abs(dy);
@@ -168,7 +183,7 @@ export function initPorto3D() {
       group.rotation.y = dragX; group.rotation.x = dragY + Math.sin(t * 0.8) * 0.04;
       group.position.y = Math.sin(t * 1.15) * 0.13;
       group.scale.setScalar(1 + hover * 0.13);
-      key.intensity = 150 + hover * 170;
+      key.intensity = 150 + hover * 170; cursorLight.intensity = hover * 90; dust.rotation.y = t * 0.05; dust.material.opacity = 0.35 + hover * 0.45;
       group.traverse((o) => {
         if (o.name === 'spin') o.rotation.z += 0.006 + hover * 0.02;
         else if (o.name === 'bob') { o.position.y = 1.55 + Math.sin(t * 2) * 0.16; o.rotation.z = t * 1.4; }
