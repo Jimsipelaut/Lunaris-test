@@ -15,23 +15,36 @@ const layanan = [
   path="/layanan/"
 >
   <section class="wrap phero">
-    <p class="mono"><b>Layanan</b></p>
-    <h1>Satu tim untuk<br />sistem <em>&amp; datanya.</em></h1>
+    <div class="sticker floaty" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#C6F16D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sticker wiggle" style="bottom:8%;right:24vw;width:66px;height:66px" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="badge pink">★ Layanan</p>
+    <h1><span class="line">Satu tim untuk</span><span class="line">sistem &amp; <span class="hl lime">datanya.</span></span></h1>
     <p class="lead">Kami tidak menjual aplikasi jadi yang dipaksakan ke semua usaha. Sistem dibangun mengikuti alur toko Anda, lalu laporannya kami buat supaya owner bisa mengambil keputusan dari angka, bukan perasaan.</p>
   </section>
-  <section class="wrap" style="padding-top:70px">
-    <div class="index">
-      {layanan.map(([no, h, tag, p]) => (
-        <a class="row rv" href="/kontak/">
-          <span class="no">({no})</span><h3>{h}</h3><span class="tag">{tag}</span>
-          <p>{p}</p><span class="arr">↗</span>
-        </a>
-      ))}
+  <section>
+    <div class="wrap">
+      <div class="cards" style="padding-top:26px">
+        {layanan.map(([no, h, tag, p]) => (
+          <a class="card rv" href="/kontak/">
+            <span class="no">{no}</span><span class="tag">{tag}</span>
+            <h3>{h}</h3><p>{p}</p><span class="arr">↗</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
-  <section class="wrap bigcta">
-    <h2 class="rv">Belum yakin<br />butuh <em>yang mana?</em></h2>
-    <p class="rv">Ceritakan dulu kondisi toko Anda. Kami bantu pilihkan yang paling berdampak, bukan yang paling mahal.</p>
-    <a class="cta solid rv" href="/kontak/">Konsultasi gratis ↗</a>
+  <section class="band band-yellow bigcta">
+    <div class="wrap section-pad">
+      <div class="sticker wiggle" style="top:48px;right:6vw;width:92px;height:92px" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 class="rv">Belum yakin<br />butuh <span class="hl">yang mana?</span></h2>
+      <p class="rv">Ceritakan dulu kondisi toko Anda. Kami bantu pilihkan yang paling berdampak, bukan yang paling mahal.</p>
+      <a class="cta solid rv" href="/kontak/">Konsultasi gratis ↗</a>
+    </div>
   </section>
 </Base>

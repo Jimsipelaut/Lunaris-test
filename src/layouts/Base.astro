@@ -30,6 +30,10 @@ const jsonld = {
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#FFFFEB" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
 </head>
 <body>
@@ -43,8 +47,15 @@ const jsonld = {
   </header>
   <main><slot /></main>
   <footer>
-    <div class="foot-word">Lunaris Teams</div>
-    <div class="foot-row mono">
+    <div class="sticker floaty" style="top:36px;right:5vw;width:104px;height:104px" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M68 8a42 42 0 1 0 24 62A50 50 0 0 1 68 8Z" fill="#FFD93D" stroke="#FFFFEB" stroke-width="5" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sticker wiggle" style="bottom:130px;right:24vw;width:56px;height:56px" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FF8FB2" stroke="#FFFFEB" stroke-width="5" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="badge pink foot-badge">Sistem &amp; data untuk UMKM</p>
+    <div class="foot-word">Lunaris<br />Teams<span class="dot">.</span></div>
+    <div class="foot-row">
       <span>© 2026 Lunaris Teams — Bekasi, Indonesia</span>
       <a href="mailto:pashya.mahesa@gmail.com">pashya.mahesa@gmail.com</a>
       <span>Sistem &amp; data untuk UMKM</span>

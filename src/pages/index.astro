@@ -12,6 +12,7 @@ const cara = [
   ['Demo di staging, Anda yang menilai', 'Anda coba dulu sistemnya dengan data contoh sebelum dipakai beneran di toko.'],
   ['Serah terima & pendampingan', 'Dokumentasi singkat, training pemakaian, dan masa pendampingan setelah sistem berjalan.'],
 ];
+const marquee = 'Inventory ✦ POS ✦ Invoice ✦ Surat Jalan ✦ Absensi QR ✦ Dashboard Penjualan ✦ ';
 ---
 <Base
   title="Lunaris Teams — Sistem Stok, Kasir, Invoice & Dashboard untuk Toko dan UMKM"
@@ -19,64 +20,87 @@ const cara = [
   path="/"
 >
   <section class="hero">
-    <div class="stars" aria-hidden="true"></div>
-    <div class="moon" aria-hidden="true"></div>
-    <p class="mono"><b>●</b>&nbsp; Sistem &amp; data untuk bisnis yang mau rapi — Bekasi, Indonesia</p>
+    <div class="sticker floaty" style="top:5%;right:4vw;width:clamp(110px,17vw,230px);height:clamp(110px,17vw,230px)" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M68 8a42 42 0 1 0 24 62A50 50 0 0 1 68 8Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sticker wiggle" style="top:44%;right:20vw;width:74px;height:74px" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sticker spin-slow" style="bottom:24%;left:-34px;width:120px;height:120px" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#37C978" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="badge">★ Sistem &amp; data untuk bisnis yang mau rapi — Bekasi, Indonesia</p>
     <h1>
-      <span class="line-mask"><span>Sistem toko,</span></span>
-      <span class="line-mask"><span class="thin">serapi <em>bulan</em></span></span>
-      <span class="line-mask"><span>penuh.</span></span>
+      <span class="line">Sistem toko,</span>
+      <span class="line">serapi <span class="hl">bulan</span></span>
+      <span class="line outline">penuh.</span>
     </h1>
     <div class="hero-row">
       <p>Kami membangun <strong>sistem operasional untuk toko dan UMKM</strong>: inventory, POS/kasir, invoice, surat jalan, absensi karyawan, sampai dashboard penjualan yang bisa dibaca owner tanpa menunggu rekap manual.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center">
         <a class="cta solid" href="/kontak/">Konsultasi gratis ↗</a>
-        <a class="cta" href="/portofolio/">Portofolio</a>
+        <a class="cta pink" href="/portofolio/">Portofolio</a>
+        <span class="badge cream">Scroll ↓</span>
       </div>
     </div>
-    <div class="hero-foot mono">
-      <span>Inventory — POS — Invoice</span><span>Surat Jalan — Absensi QR</span><span>Dashboard Penjualan</span><span>Scroll ↓</span>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track"><span>{marquee.repeat(2)}</span><span>{marquee.repeat(2)}</span></div>
+  </div>
+
+  <section class="band band-yellow">
+    <div class="wrap section-pad manifesto">
+      <div class="sticker wiggle" style="top:44px;right:5vw;width:84px;height:84px" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#B9A7F9" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="badge pink rv">Manifesto</p>
+      <p class="big rv">Toko yang ramai berhak punya sistem <span class="hl lime">serapi</span> perusahaan besar, tanpa biaya perusahaan besar.</p>
+      <p class="sub rv">Banyak toko sebenarnya sudah ramai, tapi operasionalnya masih jalan dengan buku, chat, dan spreadsheet yang tidak nyambung. Akibatnya stok tidak akurat, tagihan tercecer, dan owner tidak tahu laba hari ini. Itu yang kami bereskan.</p>
     </div>
   </section>
 
-  <section class="wrap manifesto">
-    <p class="mono rv"><b>Manifesto</b></p>
-    <p class="big rv">Toko yang ramai berhak punya sistem <em>serapi perusahaan besar</em>, tanpa biaya perusahaan besar.</p>
-    <p class="sub rv">Banyak toko sebenarnya sudah ramai, tapi operasionalnya masih jalan dengan buku, chat, dan spreadsheet yang tidak nyambung. Akibatnya stok tidak akurat, tagihan tercecer, dan owner tidak tahu laba hari ini. Itu yang kami bereskan.</p>
-  </section>
-
-  <section class="wrap">
-    <div class="shead">
-      <div><p class="mono rv">01 — Yang kami bereskan</p>
-      <h2 class="rv">Stok, kasir, laporan. <em>Nyambung.</em></h2></div>
-      <p class="rv">Empat sumber kekacauan paling umum di toko, dibereskan dalam satu sistem yang saling terhubung.</p>
-    </div>
-    <div class="index">
-      {bereskan.map(([no, h, tag, p]) => (
-        <a class="row rv" href="/layanan/">
-          <span class="no">({no})</span><h3>{h}</h3><span class="tag">{tag}</span>
-          <p>{p}</p><span class="arr">↗</span>
-        </a>
-      ))}
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div><p class="badge rv">01 — Yang kami bereskan</p>
+        <h2 class="rv">Stok, kasir, laporan. <span class="hl yellow">Nyambung.</span></h2></div>
+        <p class="rv">Empat sumber kekacauan paling umum di toko, dibereskan dalam satu sistem yang saling terhubung.</p>
+      </div>
+      <div class="cards">
+        {bereskan.map(([no, h, tag, p]) => (
+          <a class="card rv" href="/layanan/">
+            <span class="no">{no}</span><span class="tag">{tag}</span>
+            <h3>{h}</h3><p>{p}</p><span class="arr">↗</span>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="wrap">
-    <div class="shead">
-      <div><p class="mono rv">02 — Cara kami bekerja</p>
-      <h2 class="rv">Mulai kecil, buktikan dulu, <em>baru besarkan.</em></h2></div>
-    </div>
-    <div class="steps">
-      {cara.map(([h, p], i) => (
-        <div class="step rv"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
-      ))}
+  <section class="band band-purple">
+    <div class="wrap">
+      <div class="shead">
+        <div><p class="badge yellow rv">02 — Cara kami bekerja</p>
+        <h2 class="rv">Mulai kecil, buktikan dulu, baru <span class="hl">besarkan.</span></h2></div>
+      </div>
+      <div class="steps">
+        {cara.map(([h, p], i) => (
+          <div class="step rv"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="wrap bigcta">
-    <p class="mono rv"><b>Mulai dari sini</b></p>
-    <h2 class="rv">Ceritakan masalah<br /><em>operasional</em> toko Anda.</h2>
-    <p class="rv">Konsultasi awal gratis. Kami bantu petakan apakah Anda butuh sistem baru, atau cukup merapikan yang sudah ada.</p>
-    <a class="cta solid rv" href="/kontak/">Mulai konsultasi ↗</a>
+  <section class="band band-green bigcta">
+    <div class="wrap section-pad">
+      <div class="sticker floaty" style="top:52px;right:6vw;width:110px;height:110px" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M68 8a42 42 0 1 0 24 62A50 50 0 0 1 68 8Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+      <p class="badge rv">Mulai dari sini</p>
+      <h2 class="rv">Ceritakan masalah<br /><span class="hl yellow">operasional</span> toko Anda.</h2>
+      <p class="rv">Konsultasi awal gratis. Kami bantu petakan apakah Anda butuh sistem baru, atau cukup merapikan yang sudah ada.</p>
+      <a class="cta pink rv" href="/kontak/">Mulai konsultasi ↗</a>
+    </div>
   </section>
 </Base>

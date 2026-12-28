@@ -15,23 +15,36 @@ const karya = [
   path="/portofolio/"
 >
   <section class="wrap phero">
-    <p class="mono"><b>Portofolio</b></p>
-    <h1>Bukti kerja,<br />bukan sekadar <em>janji.</em></h1>
+    <div class="sticker floaty" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M68 8a42 42 0 1 0 24 62A50 50 0 0 1 68 8Z" fill="#B9A7F9" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="sticker wiggle" style="bottom:10%;right:26vw;width:62px;height:62px" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 2l11 34 36 1-29 22 10 35L50 73 22 94l10-35L3 37l36-1Z" fill="#37C978" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="badge yellow">★ Portofolio</p>
+    <h1><span class="line">Bukti kerja,</span><span class="line">bukan sekadar <span class="hl">janji.</span></span></h1>
     <p class="lead">Project utama kami adalah sistem operasional untuk toko material. Sisanya menunjukkan rentang kemampuan tim: presensi, data, dan aplikasi mobile.</p>
   </section>
-  <section class="wrap" style="padding-top:70px">
-    <div class="work">
-      {karya.map(([cls, tag, h, p, href]) => (
-        <article class={`card rv ${cls === 'c12' ? 'c8' : cls}`}>
-          <p class="mono">{tag}</p><h3>{h}</h3><p>{p}</p>
-          <a class="more" href={href}>Lihat repositori ↗</a>
-        </article>
-      ))}
+  <section>
+    <div class="wrap">
+      <div class="work" style="padding-top:26px">
+        {karya.map(([cls, tag, h, p, href]) => (
+          <article class={`card rv ${cls === 'c12' ? 'c8' : cls}`}>
+            <span class="tag">{tag}</span><h3 style="margin-top:34px">{h}</h3><p>{p}</p>
+            <a class="more" href={href}><span>Lihat repositori ↗</span></a>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
-  <section class="wrap bigcta">
-    <h2 class="rv">Mau sistem seperti ini<br />di <em>toko Anda?</em></h2>
-    <p class="rv">Mulai dari konsultasi dan demo. Anda nilai dulu alurnya cocok atau tidak, baru bicara harga.</p>
-    <a class="cta solid rv" href="/kontak/">Minta demo ↗</a>
+  <section class="band band-purple bigcta">
+    <div class="wrap section-pad">
+      <div class="sticker floaty" style="top:48px;right:6vw;width:100px;height:100px" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M30 6c22-8 52 4 60 26 7 20-4 44-24 56C45 100 14 94 5 70-3 48 10 13 30 6Z" fill="#FFD93D" stroke="#1E1F17" stroke-width="4" stroke-linejoin="round"/></svg>
+      </div>
+      <h2 class="rv">Mau sistem seperti ini<br />di <span class="hl yellow">toko Anda?</span></h2>
+      <p class="rv">Mulai dari konsultasi dan demo. Anda nilai dulu alurnya cocok atau tidak, baru bicara harga.</p>
+      <a class="cta pink rv" href="/kontak/">Minta demo ↗</a>
+    </div>
   </section>
 </Base>

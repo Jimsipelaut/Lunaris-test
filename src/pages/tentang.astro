@@ -13,36 +13,42 @@ const prinsip = [
   path="/tentang/"
 >
   <section class="wrap phero">
-    <p class="mono"><b>Tentang kami</b></p>
-    <h1>Tim kecil,<br />tanggung jawab <em>jelas.</em></h1>
+    <div class="sticker floaty" style="top:36px;right:5vw;width:clamp(96px,15vw,190px);height:clamp(96px,15vw,190px)" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><path d="M50 0l9 22 20-12-6 23 24 3-17 16 17 16-24 3 6 23-20-12-9 22-9-22-20 12 6-23-24-3 17-16L3 36l24-3-6-23 20 12Z" fill="#FF8FB2" stroke="#1E1F17" stroke-width="3.5" stroke-linejoin="round"/></svg>
+    </div>
+    <p class="badge purple">★ Tentang kami</p>
+    <h1><span class="line">Tim kecil,</span><span class="line">tanggung jawab <span class="hl yellow">jelas.</span></span></h1>
     <p class="lead">Lunaris Teams dibentuk oleh dua orang berlatar Sistem Informasi yang percaya satu hal: usaha kecil berhak punya sistem serapi perusahaan besar, tanpa biaya dan kerumitan perusahaan besar. Karena timnya kecil, Anda bicara langsung dengan orang yang membangun sistemnya.</p>
   </section>
-  <section class="wrap" style="padding-top:70px">
-    <div class="work">
-      <article class="card rv c6">
-        <p class="mono">Sistem &amp; backend</p>
-        <h3>Muhammad Pashya<br />Mahesa Farhat</h3>
-        <p>Fokus pada arsitektur sistem, backend, database, dan aplikasi. Berpengalaman membangun sistem HR dan sistem operasional toko dengan hak akses per peran dan pengujian otomatis.</p>
-        <a class="more" href="https://github.com/Jimsipelaut">GitHub ↗</a>
-      </article>
-      <article class="card rv c6">
-        <p class="mono">Data &amp; dashboard</p>
-        <h3>Naufal Daffa<br />Erlangga</h3>
-        <p>Fokus pada analisis data dan machine learning: segmentasi pelanggan, analisis attrition, dan dashboard yang membantu owner membaca kondisi usaha dari angka.</p>
-        <a class="more" href="https://github.com/nfldffa">GitHub ↗</a>
-      </article>
+  <section>
+    <div class="wrap">
+      <div class="work" style="padding-top:26px">
+        <article class="card rv c6">
+          <span class="tag">Sistem &amp; backend</span>
+          <h3 style="margin-top:34px">Muhammad Pashya<br />Mahesa Farhat</h3>
+          <p>Fokus pada arsitektur sistem, backend, database, dan aplikasi. Berpengalaman membangun sistem HR dan sistem operasional toko dengan hak akses per peran dan pengujian otomatis.</p>
+          <a class="more" href="https://github.com/Jimsipelaut"><span>GitHub ↗</span></a>
+        </article>
+        <article class="card rv c6">
+          <span class="tag">Data &amp; dashboard</span>
+          <h3 style="margin-top:34px">Naufal Daffa<br />Erlangga</h3>
+          <p>Fokus pada analisis data dan machine learning: segmentasi pelanggan, analisis attrition, dan dashboard yang membantu owner membaca kondisi usaha dari angka.</p>
+          <a class="more" href="https://github.com/nfldffa"><span>GitHub ↗</span></a>
+        </article>
+      </div>
     </div>
   </section>
-  <section class="wrap">
-    <div class="shead">
-      <div><p class="mono rv">Prinsip kerja</p>
-      <h2 class="rv">Yang kami pegang<br />di setiap <em>project.</em></h2></div>
+  <section class="band band-green">
+    <div class="wrap">
+      <div class="shead">
+        <div><p class="badge rv">Prinsip kerja</p>
+        <h2 class="rv">Yang kami pegang<br />di setiap <span class="hl">project.</span></h2></div>
+      </div>
+      <div class="steps">
+        {prinsip.map(([h, p], i) => (
+          <div class="step rv"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
+        ))}
+      </div>
     </div>
-    <div class="steps">
-      {prinsip.map(([h, p], i) => (
-        <div class="step rv"><span class="n">{i + 1}</span><h3>{h}</h3><p>{p}</p></div>
-      ))}
-    </div>
-    <div style="height:110px"></div>
   </section>
 </Base>
