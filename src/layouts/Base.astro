@@ -115,6 +115,10 @@ document.body.appendChild(rail);
 // parallax nomor chapter (--sp), chapter aktif. rAF hanya saat scroll/resize.
 const bar=document.getElementById('progress'),header=document.querySelector('header');
 const root=document.documentElement,hasHero=!!document.querySelector('.hero-obj');
+const navLinks=[...document.querySelectorAll('header nav a')];
+const isHome=location.pathname==='/';
+const sectionNav=['/','/','/','/','/layanan/','/portofolio/','/tentang/','/kontak/'];
+if(isHome)header.classList.add('has-section-spy');
 let ticking=false;
 const update=()=>{ticking=false;
   const max=root.scrollHeight-innerHeight;
@@ -138,6 +142,10 @@ const update=()=>{ticking=false;
     }
   });
   railBtns.forEach((b,i)=>b.classList.toggle('on',i===active));
+  if(isHome){
+    const href=sectionNav[Math.min(active,sectionNav.length-1)]||'/';
+    navLinks.forEach((a)=>a.classList.toggle('section-on',a.getAttribute('href')===href));
+  }
 };
 const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(update)};
 addEventListener('scroll',onScroll,{passive:true});

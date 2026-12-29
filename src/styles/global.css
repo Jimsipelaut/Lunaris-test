@@ -770,3 +770,39 @@ footer{border-top:1px solid var(--line);padding:76px 0 38px;margin-top:8px;overf
 /* v11 disiplin warna Orano: kuning-putih-navy saja di permukaan */
 :root{--cy:#ffd400;--cy2:#ffd400}
 .ox-slide{position:relative}
+
+/* v11.1 polish: offset header, scrollspy, judul utuh, kontrol chapter jelas */
+html{scroll-padding-top:96px}
+main section{scroll-margin-top:96px}
+header.has-section-spy nav a[aria-current]:not(.section-on){
+  color:var(--mut);border-bottom-color:transparent}
+header.has-section-spy nav a.section-on{color:var(--ink);border-bottom-color:var(--cy)}
+.porto-stage{inset:0 0 86px}
+.porto-meta{min-height:86px;padding:13px 20px}
+.porto-titles strong{white-space:normal;overflow:visible;text-overflow:clip;
+  overflow-wrap:anywhere}
+.porto-desc{bottom:86px}
+.ox{-webkit-user-select:none;user-select:none}
+.ox-intro-chapters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;
+  margin-top:34px;font:600 10px ui-monospace,monospace;letter-spacing:.22em;
+  color:rgba(232,234,242,.62)}
+.ox-intro-chapters span:first-child{color:#ffd400}
+.ox-intro-hint{margin-top:14px;font:500 10px ui-monospace,monospace;
+  letter-spacing:.24em;color:rgba(232,234,242,.45);text-transform:uppercase}
+.ox-arrow:disabled{cursor:default;pointer-events:none}
+.ox-wave{appearance:none;border:0;background:transparent;padding:6px;cursor:pointer;
+  line-height:1;opacity:.72;transition:opacity .25s,transform .25s}
+.ox-wave:hover,.ox-wave:focus-visible{opacity:1;transform:scale(1.12)}
+.ox-wave.on{opacity:1;text-shadow:0 0 14px rgba(255,212,0,.9)}
+@media(max-width:760px){
+  html{scroll-padding-top:124px}
+  main section{scroll-margin-top:124px}
+  .ox-intro{padding:92px 7vw 54px}
+  .ox-sub{margin:14px 0 24px}
+  .ox-enter{padding:15px 48px}
+  .ox-intro-chapters{max-width:340px;gap:7px 12px;margin-top:22px;font-size:9px}
+  .ox-intro-hint{margin-top:10px;font-size:9px}
+  .ox-foot{display:flex;right:20px;bottom:18px;gap:0}
+  .ox-foot>span{display:none}
+  .ox-wave{font-size:24px}
+}

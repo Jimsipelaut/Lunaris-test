@@ -229,10 +229,13 @@ function go(n){
   track.style.transform=`translateX(${-i*100}%)`;
   slides.forEach((el,k)=>el.classList.toggle('on',k===i));
   count.querySelector('b').textContent='0'+(i+1);
-  count.querySelector('span').textContent=i+1<slides.length?'0'+(i+2):'00';
+  count.querySelector('span').textContent='0'+slides.length;
+  count.setAttribute('aria-label',`Chapter ${i+1} dari ${slides.length}`);
   count.classList.remove('roll');void count.offsetWidth;count.classList.add('roll');
-  document.getElementById('oxPrev').style.opacity=i===0?.25:1;
-  document.getElementById('oxNext').style.opacity=i===slides.length-1?.25:1;
+  const prev=document.getElementById('oxPrev'),next=document.getElementById('oxNext');
+  prev.disabled=i===0;next.disabled=i===slides.length-1;
+  prev.style.opacity=prev.disabled?.25:1;
+  next.style.opacity=next.disabled?.25:1;
   glitchText(slides[i].querySelector('.ox-verb'));wake();
 }
 function enter(){if(entered)return;entered=true;
@@ -243,13 +246,62 @@ function enter(){if(entered)return;entered=true;
 document.getElementById('oxEnter').onclick=enter;
 document.getElementById('oxPrev').onclick=()=>go(i-1);
 document.getElementById('oxNext').onclick=()=>go(i+1);
-document.getElementById('oxMenuBtn').onclick=()=>{menu.hidden=!menu.hidden;
-  ox.classList.toggle('menu-open',!menu.hidden)};
+const menuBtn=document.getElementById('oxMenuBtn');
+function setMenu(open){menu.hidden=!open;ox.classList.toggle('menu-open',open);
+  menuBtn.setAttribute('aria-expanded',String(open));
+  if(open)menu.querySelector('[data-go]')?.focus({preventScroll:true})}
+menuBtn.onclick=()=>setMenu(menu.hidden);
 menu.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
-  menu.hidden=true;ox.classList.remove('menu-open');
+  setMenu(false);
   const was=entered;enter();setTimeout(()=>go(+b.dataset.go),was?60:760)});
-addEventListener('keydown',e=>{if(!entered)return;
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuBtn.focus({preventScroll:true});return}
+  if(!entered||!menu.hidden)return;
   if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+
+/* waveform bukan dekorasi: ambien WebAudio opt-in, tanpa autoplay */
+const soundBtn=document.getElementById('oxSound');
+let audioCtx=null,audioMaster=null,audioNodes=[];
+function stopAmbient(){
+  if(!audioCtx||!audioMaster)return;
+  const t=audioCtx.currentTime;
+  audioMaster.gain.cancelScheduledValues(t);
+  audioMaster.gain.setTargetAtTime(0,t,.12);
+  const nodes=audioNodes;audioNodes=[];
+  setTimeout(()=>nodes.forEach(n=>{try{n.stop()}catch(e){}}),450);
+}
+async function toggleAmbient(){
+  if(!soundBtn)return;
+  const on=soundBtn.getAttribute('aria-pressed')==='true';
+  if(on){stopAmbient();soundBtn.setAttribute('aria-pressed','false');
+    soundBtn.setAttribute('aria-label','Nyalakan suara ambien');
+    soundBtn.classList.remove('on');return}
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    await audioCtx.resume();
+    if(!audioMaster){audioMaster=audioCtx.createGain();audioMaster.gain.value=0;
+      const filter=audioCtx.createBiquadFilter();filter.type='lowpass';
+      filter.frequency.value=720;audioMaster.connect(filter).connect(audioCtx.destination)}
+    [55,82.41,110].forEach((freq,k)=>{
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type=k===0?'sine':'triangle';osc.frequency.value=freq;
+      gain.gain.value=k===0?.5:.16;osc.connect(gain).connect(audioMaster);
+      osc.start();audioNodes.push(osc)});
+    const len=audioCtx.sampleRate*2,buffer=audioCtx.createBuffer(1,len,audioCtx.sampleRate);
+    const data=buffer.getChannelData(0);let last=0;
+    for(let n=0;n<len;n++){const white=Math.random()*2-1;
+      last=(last+.02*white)/1.02;data[n]=last*3.2}
+    const noise=audioCtx.createBufferSource(),noiseGain=audioCtx.createGain();
+    noise.buffer=buffer;noise.loop=true;noiseGain.gain.value=.12;
+    noise.connect(noiseGain).connect(audioMaster);noise.start();audioNodes.push(noise);
+    audioMaster.gain.cancelScheduledValues(audioCtx.currentTime);
+    audioMaster.gain.setTargetAtTime(.018,audioCtx.currentTime,.35);
+    soundBtn.setAttribute('aria-pressed','true');
+    soundBtn.setAttribute('aria-label','Matikan suara ambien');
+    soundBtn.classList.add('on');
+  }catch(e){soundBtn.setAttribute('aria-pressed','false')}
+}
+if(soundBtn)soundBtn.onclick=toggleAmbient;
 let wheelLock=false;
 ox.addEventListener('wheel',e=>{if(!entered||wheelLock||Math.abs(e.deltaY)<24)return;
   wheelLock=true;go(i+(e.deltaY>0?1:-1));setTimeout(()=>wheelLock=false,800)},{passive:true});
@@ -342,9 +394,13 @@ function drawScene(edges,time,oxOff,oyOff,tint,alphaMul){
     ctx.stroke();
   }
 }
+let lastFrame=0;
 function frame(now){
   raf=0;
   if(!visible||document.hidden)return;
+  if(!drag&&!holding&&glitchT<=.02&&now-lastFrame<32){
+    raf=requestAnimationFrame(frame);return}
+  lastFrame=now;
   const t=now/1000;
   if(!drag&&!reduced){tYaw+=vYaw;tPitch=clamp(tPitch+vPitch,-.85,.95);
     vYaw*=.94;vPitch*=.94;
@@ -374,8 +430,9 @@ function frame(now){
   }else{
     drawScene(edges,t,0,0,null,1);
   }
-  const busy=drag||holding||Math.abs(tYaw-yaw)>.0006||Math.abs(tZoom-zoom)>.002||glitchT>.02;
-  if(!reduced&&(busy||entered||true))raf=requestAnimationFrame(frame);
+  const busy=drag||holding||Math.abs(tYaw-yaw)>.0006||Math.abs(tPitch-pitch)>.0006||
+    Math.abs(tZoom-zoom)>.002||glitchT>.02;
+  if(busy||!reduced)raf=requestAnimationFrame(frame);
 }
 function wake(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
 resize();wake();
