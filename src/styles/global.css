@@ -647,3 +647,46 @@ footer{border-top:1px solid var(--line);padding:76px 0 38px;margin-top:8px;overf
 .odots button.on{background:#ffd400}
 @media(max-width:640px){.ohud-tr,.ohud-bl{display:none}.oarr{width:42px;height:42px}.oarr-l{left:10px}.oarr-r{right:10px}.oslide{padding:100px 12vw 90px}}
 @media(prefers-reduced-motion:reduce){.otrack,.oslide *{transition:none!important}}
+
+/* v10 Orano home->ENTER->slider */
+.ox{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(ellipse at 30% 45%,#101736,#05070f 65%);color:#e8eaf2}
+.ox:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at center,#000 25%,transparent 80%)}
+.ox-intro{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 6vw 60px;transition:opacity .6s,transform .6s}
+.ox-intro.out{opacity:0;transform:scale(1.06);pointer-events:none}
+.ox-kick{font:600 11px ui-monospace,monospace;letter-spacing:.34em;color:#ffd400;text-transform:uppercase}
+.ox-big{font-size:clamp(54px,11vw,138px);line-height:.95;letter-spacing:.08em;font-weight:800;margin:6px 0}
+.ox-outline{color:transparent;-webkit-text-stroke:1.5px rgba(232,234,242,.75)}
+.ox-sub{color:#a7abc0;max-width:520px;line-height:1.7;margin:20px 0 34px}
+.ox-enter{width:104px;height:104px;border-radius:50%;border:1.5px solid #ffd400;background:transparent;color:#ffd400;font:700 13px ui-monospace,monospace;letter-spacing:.24em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:.3s}
+.ox-enter:hover{background:#ffd400;color:#05070f;transform:scale(1.06)}
+.ox-stage{position:absolute;inset:0;opacity:0;transition:opacity .7s}
+.ox-stage.in{opacity:1}
+.ox-track{display:flex;height:100%;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+.ox-slide{flex:0 0 100%;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:2vw;padding:110px 7vw 100px}
+.ox-obj{--mx:0;--my:0;transform:perspective(1000px) rotateY(calc(var(--mx)*16deg)) rotateX(calc(var(--my)*-12deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 30px rgba(255,212,0,.16))}
+.ox-obj svg{width:100%;height:auto;animation:oxidle 7s ease-in-out infinite}
+@keyframes oxidle{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1.2deg)}}
+.ox-slide.zoom .ox-obj{transform:perspective(1000px) scale(1.55)}
+.ox-verb{font-size:clamp(38px,6vw,76px);letter-spacing:.1em;font-weight:800;margin:14px 0 8px;text-transform:uppercase}
+.ox-txt h3{font-size:clamp(20px,2.4vw,30px);margin:0 0 14px;color:#ffd400}
+.ox-txt p{color:#a7abc0;line-height:1.75;max-width:460px}
+.ox-hold{font:600 10px ui-monospace,monospace;letter-spacing:.3em;color:#6d7290;margin-top:28px}
+.ox-slide .ox-txt>*{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.ox-slide.on .ox-txt>*{opacity:1;transform:none}
+.ox-slide.on .ox-txt>*:nth-child(2){transition-delay:.15s}.ox-slide.on .ox-txt>*:nth-child(3){transition-delay:.28s}.ox-slide.on .ox-txt>*:nth-child(4){transition-delay:.4s}.ox-slide.on .ox-txt>*:nth-child(5){transition-delay:.52s}
+[data-glitch] span{display:inline-block}
+.glitching span{animation:oxglitch .6s steps(2) both;animation-delay:calc(var(--n)*28ms)}
+@keyframes oxglitch{0%{transform:translate(0);text-shadow:none}25%{transform:translate(-4px,2px) skewX(-8deg);text-shadow:3px 0 #ff004c,-3px 0 #00e5ff}50%{transform:translate(4px,-2px);text-shadow:-4px 0 #ff004c,4px 0 #00e5ff}75%{transform:translate(-2px,0) skewX(5deg);text-shadow:2px 0 #ffd400,-2px 0 #00e5ff}100%{transform:none;text-shadow:none}}
+.ox-counter{position:absolute;z-index:6;left:7vw;bottom:36px;font:600 15px ui-monospace,monospace;letter-spacing:.3em;color:#ffd400}
+.ox-arrow{position:absolute;z-index:6;bottom:26px;width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:20px;cursor:pointer;transition:.25s}
+.ox-arrow:hover{border-color:#ffd400;color:#ffd400;transform:scale(1.08)}
+.ox-prev{right:calc(7vw + 70px)}.ox-next{right:7vw}
+.ox-menu-btn{position:absolute;z-index:8;top:86px;right:28px;background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:10px 18px;font:600 11px ui-monospace,monospace;letter-spacing:.24em;cursor:pointer;display:flex;gap:10px;align-items:center}
+.ox-menu-btn:hover{border-color:#ffd400;color:#ffd400}
+.ox-menu{position:absolute;z-index:7;inset:0;background:rgba(5,7,15,.96);display:flex;flex-direction:column;justify-content:center;padding:100px 10vw;gap:6px}
+.ox-menu p{font:600 11px ui-monospace,monospace;letter-spacing:.34em;color:#ffd400}
+.ox-menu button,.ox-menu a{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.12);color:#e8eaf2;text-align:left;font-size:clamp(20px,3.4vw,38px);font-weight:700;letter-spacing:.06em;padding:14px 0;cursor:pointer;text-decoration:none;text-transform:uppercase}
+.ox-menu button span{color:#ffd400;font:600 13px ui-monospace,monospace;margin-right:22px}
+.ox-menu button:hover,.ox-menu a:hover{color:#ffd400;padding-left:12px}
+@media(max-width:760px){.ox-slide{grid-template-columns:1fr;padding:120px 9vw 120px;align-content:center;gap:10px}.ox-obj{max-width:340px;margin:0 auto}.ox-txt{text-align:center}.ox-txt p{margin-inline:auto}.ox-menu-btn span{display:none}}
+@media(prefers-reduced-motion:reduce){.ox *{animation:none!important;transition:none!important}}
