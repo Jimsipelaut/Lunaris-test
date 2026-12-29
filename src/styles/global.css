@@ -929,3 +929,10 @@ body.experience-home main{height:100svh}
 .ox-detail-scroll::-webkit-scrollbar-track{background:transparent}
 @media(max-width:760px){.ox-verb{font-size:29px;letter-spacing:.18em}
   .ox-d-spec-rows div{grid-template-columns:104px 1fr}}
+
+/* v12.2 counter detail pindah bawah, scan opaque, panah selalu di atas */
+.ox.detail-open .ox-counter{top:auto;bottom:30px}
+.ox-arrow{z-index:8;pointer-events:auto}
+.ox-scan-before{background:rgba(5,8,18,.94)}
+.ox-scan-after{background:linear-gradient(135deg,#07304a,#04101f)}
+@media(max-width:760px){.ox.detail-open .ox-counter{bottom:76px}}
