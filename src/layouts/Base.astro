@@ -15,16 +15,23 @@ const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',na
 <meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
 <meta name="twitter:card" content="summary"/><meta name="theme-color" content="#04070f"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)}/>
 <script is:inline>try{if(sessionStorage.getItem('lunaris-preloaded')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('preloaded')}catch(e){}</script>
 </head>
 <body>
 <div id="progress"></div><div id="cursor-ring" aria-hidden="true"><span>Lihat</span></div>
 <div id="preloader" aria-hidden="true">
-  <p class="pre-word">Lunaris <em>Teams</em><i>.</i></p>
-  <div class="pre-bar"><i></i></div>
-  <span class="pre-pct">0%</span>
+  <span class="pre-hud pre-tl"><b>|</b> Teknologi untuk operasional bisnis</span>
+  <span class="pre-hud pre-tr">Est. 2026</span>
+  <span class="pre-hud pre-bl">SYS / DEV / DATA</span>
+  <span class="pre-hud pre-br">Bekasi — Indonesia</span>
+  <div class="pre-in">
+    <svg class="pre-ring" viewBox="0 0 100 100"><circle class="pr-track" cx="50" cy="50" r="46"/><circle class="pr-arc" cx="50" cy="50" r="46"/><circle class="pr-moon" cx="50" cy="50" r="17"/><circle class="pr-dot" cx="50" cy="4" r="3"/></svg>
+    <p class="pre-word">Lunaris <em>Teams</em><i>.</i></p>
+    <p class="pre-sub">Sistem · Aplikasi · Data</p>
+    <span class="pre-pct">0%</span>
+  </div>
 </div>
 <noscript><style>#preloader{display:none!important}.rv{opacity:1;transform:none}.hero-grid{position:static;min-height:0;padding-top:126px}.pillars{margin-top:56px}</style></noscript>
 <header><div class="hbar">
@@ -50,12 +57,15 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seen=false;try{seen=!!sessionStorage.getItem('lunaris-preloaded')}catch(e){}
   if(seen||reduced){pre.remove();return}
   try{sessionStorage.setItem('lunaris-preloaded','1')}catch(e){}
-  const pct=pre.querySelector('.pre-pct'),bar=pre.querySelector('.pre-bar i');
-  const t0=performance.now(),dur=650;
-  const tick=(t)=>{const p=Math.min(1,(t-t0)/dur),v=Math.round(p*100);
-    pct.textContent=v+'%';bar.style.width=v+'%';
+  const pct=pre.querySelector('.pre-pct'),arc=pre.querySelector('.pr-arc');
+  const t0=performance.now(),dur=640;
+  // easeOutExpo: cepat di awal, melambat halus ke 100 (terasa advance,
+  // total tetap <1 detik); arc cincin mengikuti persen yang sama
+  const tick=(t)=>{const p=Math.min(1,(t-t0)/dur),
+      e=p>=1?1:1-Math.pow(2,-10*p),v=Math.round(e*100);
+    pct.textContent=v+'%';arc.style.strokeDashoffset=289*(1-e);
     if(p<1)requestAnimationFrame(tick);
-    else{pre.classList.add('done');setTimeout(()=>pre.remove(),500)}};
+    else{pre.classList.add('done');setTimeout(()=>pre.remove(),600)}};
   requestAnimationFrame(tick);
 })();
 // reveal sekali jalan
@@ -115,25 +125,36 @@ document.body.appendChild(rail);
 // parallax nomor chapter (--sp), chapter aktif. rAF hanya saat scroll/resize.
 const bar=document.getElementById('progress'),header=document.querySelector('header');
 const root=document.documentElement,hasHero=!!document.querySelector('.hero-obj');
-let ticking=false;
+let ticking=false,lastPage=-1,lastScroll=-1;
+// geometri section di-cache (diukur saat resize/font siap), bukan
+// getBoundingClientRect per section per frame scroll
+let secGeo=[];
+const measure=()=>{secGeo=sections.map(sec=>{const r=sec.getBoundingClientRect();
+  return{top:r.top+scrollY,h:r.height}})};
+measure();
+addEventListener('resize',measure,{passive:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{measure();onScroll()});
 const update=()=>{ticking=false;
   const max=root.scrollHeight-innerHeight;
   const page=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
   bar.style.transform='scaleX('+page+')';
-  root.style.setProperty('--page',page.toFixed(4));
+  if(Math.abs(page-lastPage)>.0001){lastPage=page;
+    root.style.setProperty('--page',page.toFixed(4))}
   header.classList.toggle('scrolled',scrollY>8);
   if(hasHero){
     const p=reduced?0:Math.min(1,Math.max(0,scrollY/(innerHeight*.82)));
-    root.style.setProperty('--scroll',p.toFixed(4));
+    if(Math.abs(p-lastScroll)>.0001){lastScroll=p;
+      root.style.setProperty('--scroll',p.toFixed(4))}
     document.body.classList.toggle('hero-gone',p>.5);
   }
   let active=0;
   sections.forEach((sec,i)=>{
-    const r=sec.getBoundingClientRect();
-    if(r.top<=innerHeight*.45)active=i;
-    if(!reduced&&r.bottom>0&&r.top<innerHeight){
+    const g=secGeo[i];if(!g)return;
+    const top=g.top-scrollY;
+    if(top<=innerHeight*.45)active=i;
+    if(!reduced&&top+g.h>0&&top<innerHeight){
       const sp=Math.max(-1,Math.min(1,
-        ((r.top+r.height/2)-innerHeight/2)/innerHeight));
+        ((top+g.h/2)-innerHeight/2)/innerHeight));
       sec.style.setProperty('--sp',sp.toFixed(3));
     }
   });

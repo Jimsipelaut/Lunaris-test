@@ -209,8 +209,25 @@ function sceneLunaris(b){ // bulan wireframe padat + cincin + satelit
     b.l([p[0]-.22,p[1],p[2]],[p[0]+.22,p[1],p[2]],Y,.95);
     b.l([p[0],p[1]-.22,p[2]],[p[0],p[1]+.22,p[2]],Y,.95)});
 }
-const SCENES=[sceneOperate,scenePresensi,sceneAnalyze,sceneBuild,sceneLunaris]
-  .map((fn,k)=>{const b=new Builder();environment(b,k+1);fn(b);return b.e});
+/* Perf: scene dibangun malas (scene 1 langsung, sisanya saat idle) dan
+   disimpan flat Float32Array [x1,y1,z1,x2,y2,z2,alpha,isYellow] dengan
+   alpha kuning sudah dikali 1.25 dan x sudah digeser +1.7 (pusat hero),
+   supaya loop render tanpa alokasi array per titik. */
+const SCENE_FN=[sceneOperate,scenePresensi,sceneAnalyze,sceneBuild,sceneLunaris];
+const SCENES=new Array(SCENE_FN.length);
+function buildScene(k){
+  if(SCENES[k])return SCENES[k];
+  const b=new Builder();environment(b,k+1);SCENE_FN[k](b);
+  const e=b.e,flat=new Float32Array(e.length*8);
+  for(let n=0;n<e.length;n++){const a=e[n][0],bb=e[n][1],isY=e[n][2]===Y?1:0,o=n*8;
+    flat[o]=a[0]+1.7;flat[o+1]=a[1];flat[o+2]=a[2];
+    flat[o+3]=bb[0]+1.7;flat[o+4]=bb[1];flat[o+5]=bb[2];
+    flat[o+6]=e[n][3]*(isY?1.25:1);flat[o+7]=isY}
+  return SCENES[k]=flat;
+}
+buildScene(0);
+const idle=window.requestIdleCallback||((f)=>setTimeout(f,300));
+idle(()=>{for(let k=1;k<SCENE_FN.length;k++)buildScene(k)},{timeout:1500});
 
 /* ---------- state kamera / interaksi ---------- */
 let yaw=-.32,pitch=.16,tYaw=yaw,tPitch=pitch,vYaw=0,vPitch=0;
@@ -225,7 +242,7 @@ function glitchText(el){if(!el)return;el.classList.remove('glitching');void el.o
   el.classList.add('glitching');setTimeout(()=>el.classList.remove('glitching'),700)}
 function go(n){
   const ni=clamp(n,0,slides.length-1);if(ni===i&&entered)return;
-  i=ni;glitchT=1;
+  i=ni;glitchT=1;buildScene(i);
   track.style.transform=`translateX(${-i*100}%)`;
   slides.forEach((el,k)=>el.classList.toggle('on',k===i));
   count.querySelector('b').textContent='0'+(i+1);
@@ -255,12 +272,12 @@ ox.addEventListener('wheel',e=>{if(!entered||wheelLock||Math.abs(e.deltaY)<24)re
   wheelLock=true;go(i+(e.deltaY>0?1:-1));setTimeout(()=>wheelLock=false,800)},{passive:true});
 
 /* pointer: drag putar 360°, tahan diam = zoom kamera masuk */
-function setCursor(e){const r=ox.getBoundingClientRect();
+function setCursor(e,r){r=r||ox.getBoundingClientRect();
   cursor.style.transform=`translate(${e.clientX-r.left}px,${e.clientY-r.top}px) translate(-50%,-50%)`;
   cursor.classList.add('show')}
 ox.addEventListener('pointermove',e=>{
-  setCursor(e);
   const r=ox.getBoundingClientRect();
+  setCursor(e,r);
   tHoverX=(e.clientX-r.left)/r.width-.5;tHoverY=(e.clientY-r.top)/r.height-.5;
   if(drag&&e.pointerId===drag.id){
     const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
@@ -299,56 +316,83 @@ ox.addEventListener('dblclick',e=>{if(e.target.closest('button,a'))return;
 
 /* ---------- render ---------- */
 function resize(){const r=ox.getBoundingClientRect();
-  DPR=Math.min(devicePixelRatio||1,1.25);W=r.width;H=r.height;
+  /* cap DPR 1.25 + budget ~3,2 Mpx: layar 2560x1440 turun ke DPR 1
+     (3,7 Mpx) dari 5,8 Mpx; laptop/HP umum tidak berubah */
+  DPR=Math.max(1,Math.min(devicePixelRatio||1,1.25,
+    Math.sqrt(3.2e6/Math.max(1,r.width*r.height))));
+  W=r.width;H=r.height;
   cv.width=W*DPR;cv.height=H*DPR;wake()}
-addEventListener('resize',resize);
+let resizeQueued=false;
+addEventListener('resize',()=>{if(resizeQueued)return;resizeQueued=true;
+  requestAnimationFrame(()=>{resizeQueued=false;resize()})});
 new IntersectionObserver(en=>{visible=en[0].isIntersecting;wake()}).observe(ox);
 document.addEventListener('visibilitychange',wake);
 
-function drawScene(edges,time,oxOff,oyOff,tint,alphaMul){
+/* bucket alpha tetap (21 level x kuning/pucat), dipakai ulang tiap frame;
+   strokeStyle dihitung sekali. tint glitch memakai 21 bucket pertama. */
+const buckets=Array.from({length:42},()=>[]);
+const styleTable=rgb=>Array.from({length:21},(_,k)=>`rgba(${rgb},${k/20})`);
+const STY={y:styleTable('255,212,0'),p:styleTable(P),
+  red:styleTable('255,0,76'),cyan:styleTable('0,229,255')};
+function drawScene(flat,time,oxOff,oyOff,tint,alphaMul,shear){
   const cyaw=Math.cos(yaw),syaw=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
   const mobile=W<760;
   const scale=Math.min(W,H)*(mobile?.20:.215)*zoom;
-  // saat zoom kamera masuk: pusat geser ke hero object kiri
-  const cx=W*(mobile?.5:.30)+ (zoom-1)*W*.06 + oxOff;
+  const cx=W*(mobile?.5:.30)+(zoom-1)*W*.06+oxOff;
   const cyy=H*(mobile?.40:.54)+oyOff;
-  const buckets=new Map();
-  for(const [a,b,c,a0] of edges){
-    const pa=proj(a),pb=proj(b);if(!pa||!pb)continue;
-    const depth=clamp(1-(pa[2]+pb[2])/2/14,.12,1);
-    const al=Math.round(clamp(a0*depth*(c===Y?1.25:1),0,1)*alphaMul*20)/20;
-    if(al<=0)continue;
-    const key=(tint||c)+'|'+al;
-    let arr=buckets.get(key);if(!arr){arr=[];buckets.set(key,arr)}
-    arr.push(pa[0],pa[1],pb[0],pb[1]);
-  }
-  function proj(p){
-    const x=p[0]+1.7,y=p[1],z=p[2];           // putar mengelilingi hero
-    const x1=x*cyaw+z*syaw,z1=-x*syaw+z*cyaw;
-    const y1=y*cp-z1*sp,z2=y*sp+z1*cp;
-    const d=10.5-z2;if(d<2.2)return null;
-    const f=scale*7.4/d;
-    return [cx+x1*f+hoverX*18, cyy-y1*f+hoverY*12, d];
+  const hx=hoverX*18,hy=hoverY*12,fBase=scale*7.4,bandH=H/9;
+  for(let k=0;k<42;k++)buckets[k].length=0;
+  const used=[];
+  for(let o=0;o<flat.length;o+=8){
+    let x=flat[o],y=flat[o+1],z=flat[o+2];
+    let x1=x*cyaw+z*syaw,z1=-x*syaw+z*cyaw;
+    let y1=y*cp-z1*sp,d=10.5-(y*sp+z1*cp);
+    if(d<2.2)continue;
+    let f=fBase/d;let ax=cx+x1*f+hx,ay=cyy-y1*f+hy;
+    x=flat[o+3];y=flat[o+4];z=flat[o+5];
+    x1=x*cyaw+z*syaw;z1=-x*syaw+z*cyaw;
+    y1=y*cp-z1*sp;const d2=10.5-(y*sp+z1*cp);
+    if(d2<2.2)continue;
+    f=fBase/d2;let bx=cx+x1*f+hx,by=cyy-y1*f+hy;
+    if((ax<-60&&bx<-60)||(ax>W+60&&bx>W+60)||
+       (ay<-60&&by<-60)||(ay>H+60&&by>H+60))continue; // di luar layar
+    const depth=clamp(1-(d+d2)/28,.12,1);
+    const ai=Math.round(clamp(flat[o+6]*depth,0,1)*alphaMul*20);
+    if(ai<=0)continue;
+    if(shear){ // irisan glitch: geser x per pita-y, dalam pass yang sama
+      ax+=Math.sin(Math.floor(clamp(ay,0,H-1)/bandH)*7.3+time*40)*36*shear;
+      bx+=Math.sin(Math.floor(clamp(by,0,H-1)/bandH)*7.3+time*40)*36*shear;
+    }
+    const bi=tint?ai:(flat[o+7]?21+ai:ai);
+    const arr=buckets[bi];
+    if(!arr.length)used.push(bi);
+    arr.push(ax,ay,bx,by);
   }
   ctx.lineWidth=Math.max(1,DPR*.8);
-  for(const [key,arr] of buckets){
-    const [c,al]=key.split('|');
-    ctx.strokeStyle=c===Y?`rgba(255,212,0,${al})`
-      :c.length>3&&c[0]!=='#'?`rgba(${c},${al})`:`rgba(255,0,76,${al})`;
-    if(tint==='cyan')ctx.strokeStyle=`rgba(0,229,255,${al})`;
-    if(tint==='red')ctx.strokeStyle=`rgba(255,0,76,${al})`;
+  for(const bi of used){
+    const arr=buckets[bi];
+    ctx.strokeStyle=tint?STY[tint][bi]:(bi>=21?STY.y[bi-21]:STY.p[bi]);
     ctx.beginPath();
     for(let k=0;k<arr.length;k+=4){ctx.moveTo(arr[k],arr[k+1]);ctx.lineTo(arr[k+2],arr[k+3])}
     ctx.stroke();
   }
 }
+let lastDraw=0;
 function frame(now){
   raf=0;
   if(!visible||document.hidden)return;
+  /* Perf: interaksi/transisi/glitch = rAF penuh; diam (hanya idle sway)
+     dibatasi ~24fps. Sebelumnya loop 60fps jalan terus walau diam. */
+  const busy=drag||holding||glitchT>.02||
+    Math.abs(tYaw-yaw)>.002||Math.abs(tPitch-pitch)>.002||
+    Math.abs(tZoom-zoom)>.002||Math.abs(tHoverX-hoverX)>.004||
+    Math.abs(tHoverY-hoverY)>.004||Math.abs(vYaw)>.0004||Math.abs(vPitch)>.0004;
+  if(!reduced&&!busy&&now-lastDraw<41){raf=requestAnimationFrame(frame);return}
+  const dt=lastDraw?Math.min(50,now-lastDraw):16.7;lastDraw=now;
   const t=now/1000;
   if(!drag&&!reduced){tYaw+=vYaw;tPitch=clamp(tPitch+vPitch,-.85,.95);
     vYaw*=.94;vPitch*=.94;
-    if(Math.abs(vYaw)<.0004)tYaw+=Math.sin(t*.35)*.00045; // idle sway halus
+    if(Math.abs(vYaw)<.0004)tYaw+=Math.sin(t*.35)*.00045*(dt/16.7); // idle sway
   }
   yaw+=(tYaw-yaw)*.14;pitch+=(tPitch-pitch)*.14;
   zoom+=(tZoom-zoom)*.075;
@@ -357,25 +401,19 @@ function frame(now){
     arc.style.strokeDashoffset=289*(1-p)}
   ctx.setTransform(DPR,0,0,DPR,0,0);
   ctx.clearRect(0,0,W,H);
-  const edges=SCENES[i];
+  const edges=buildScene(i);
   if(glitchT>0.02&&!reduced){
     const g=glitchT;
-    // streak chromatic: salinan merah/cyan bergeser + irisan horizontal
-    drawScene(edges,t,-14*g,2*g,'red',.55*g+.2);
-    drawScene(edges,t,14*g,-2*g,'cyan',.55*g+.2);
-    const bands=9;
-    for(let bnd=0;bnd<bands;bnd++){
-      ctx.save();ctx.beginPath();
-      ctx.rect(0,H/bands*bnd,W,H/bands);ctx.clip();
-      drawScene(edges,t,Math.sin(bnd*7.3+t*40)*36*g,0,null,1);
-      ctx.restore();
-    }
-    glitchT*=.86;
+    /* streak chromatic + irisan horizontal dalam 3 pass
+       (sebelumnya 11 pass: 2 chromatic + 9 pita clip) */
+    drawScene(edges,t,-14*g,2*g,'red',.55*g+.2,0);
+    drawScene(edges,t,14*g,-2*g,'cyan',.55*g+.2,0);
+    drawScene(edges,t,0,0,null,1,g);
+    glitchT*=Math.pow(.86,dt/16.7);
   }else{
-    drawScene(edges,t,0,0,null,1);
+    drawScene(edges,t,0,0,null,1,0);
   }
-  const busy=drag||holding||Math.abs(tYaw-yaw)>.0006||Math.abs(tZoom-zoom)>.002||glitchT>.02;
-  if(!reduced&&(busy||entered||true))raf=requestAnimationFrame(frame);
+  if(!reduced)raf=requestAnimationFrame(frame);
 }
 function wake(){if(!raf&&visible&&!document.hidden)raf=requestAnimationFrame(frame)}
 resize();wake();
