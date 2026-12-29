@@ -1,12 +1,12 @@
 ---
 import '../styles/global.css';
-const { title, description, path, experience = false } = Astro.props;
+const { title, description, path } = Astro.props;
 const canonical = new URL(path, 'https://lunaristeams.pages.dev').href;
 const nav = [['/','Beranda'],['/layanan/','Layanan'],['/portofolio/','Portofolio'],['/tentang/','Tentang'],['/kontak/','Kontak']];
 const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',name:'Lunaris Teams',url:'https://lunaristeams.pages.dev',email:'pashya.mahesa@gmail.com',description:'Tim teknologi informasi: sistem operasional bisnis, aplikasi web dan mobile, presensi digital, serta analisis data dan dashboard untuk toko dan UMKM.',foundingDate:'2026',areaServed:'ID',address:{'@type':'PostalAddress',addressLocality:'Bekasi',addressCountry:'ID'}};
 ---
 <!doctype html>
-<html lang="id" data-experience={experience ? 'true' : undefined}>
+<html lang="id">
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title><meta name="description" content={description}/>
@@ -17,15 +17,14 @@ const jsonld = {'@context':'https://schema.org','@type':'ProfessionalService',na
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)}/>
-<script is:inline>try{if((!document.documentElement.dataset.experience&&sessionStorage.getItem('lunaris-preloaded'))||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('preloaded')}catch(e){}</script>
+<script is:inline>try{if(sessionStorage.getItem('lunaris-preloaded')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('preloaded')}catch(e){}</script>
 </head>
-<body class={experience ? 'experience-home' : undefined}>
+<body>
 <div id="progress"></div><div id="cursor-ring" aria-hidden="true"><span>Lihat</span></div>
 <div id="preloader" aria-hidden="true">
   <p class="pre-word">Lunaris <em>Teams</em><i>.</i></p>
   <div class="pre-bar"><i></i></div>
   <span class="pre-pct">0%</span>
-  {experience && <p class="pre-sound">∿&nbsp; Nyalakan volume untuk pengalaman penuh</p>}
 </div>
 <noscript><style>#preloader{display:none!important}.rv{opacity:1;transform:none}.hero-grid{position:static;min-height:0;padding-top:126px}.pillars{margin-top:56px}</style></noscript>
 <header><div class="hbar">
@@ -48,12 +47,11 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // preloader singkat sekali per sesi
 (function(){
   const pre=document.getElementById('preloader');if(!pre)return;
-  const experience=document.documentElement.dataset.experience==='true';
   let seen=false;try{seen=!!sessionStorage.getItem('lunaris-preloaded')}catch(e){}
-  if((seen&&!experience)||reduced){pre.remove();return}
+  if(seen||reduced){pre.remove();return}
   try{sessionStorage.setItem('lunaris-preloaded','1')}catch(e){}
   const pct=pre.querySelector('.pre-pct'),bar=pre.querySelector('.pre-bar i');
-  const t0=performance.now(),dur=experience?1500:650;
+  const t0=performance.now(),dur=650;
   const tick=(t)=>{const p=Math.min(1,(t-t0)/dur),v=Math.round(p*100);
     pct.textContent=v+'%';bar.style.width=v+'%';
     if(p<1)requestAnimationFrame(tick);
@@ -117,10 +115,6 @@ document.body.appendChild(rail);
 // parallax nomor chapter (--sp), chapter aktif. rAF hanya saat scroll/resize.
 const bar=document.getElementById('progress'),header=document.querySelector('header');
 const root=document.documentElement,hasHero=!!document.querySelector('.hero-obj');
-const navLinks=[...document.querySelectorAll('header nav a')];
-const isHome=location.pathname==='/';
-const sectionNav=['/','/','/','/','/layanan/','/portofolio/','/tentang/','/kontak/'];
-if(isHome)header.classList.add('has-section-spy');
 let ticking=false;
 const update=()=>{ticking=false;
   const max=root.scrollHeight-innerHeight;
@@ -144,10 +138,6 @@ const update=()=>{ticking=false;
     }
   });
   railBtns.forEach((b,i)=>b.classList.toggle('on',i===active));
-  if(isHome){
-    const href=sectionNav[Math.min(active,sectionNav.length-1)]||'/';
-    navLinks.forEach((a)=>a.classList.toggle('section-on',a.getAttribute('href')===href));
-  }
 };
 const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(update)};
 addEventListener('scroll',onScroll,{passive:true});

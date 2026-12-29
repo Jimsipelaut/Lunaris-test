@@ -1,168 +1,140 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const chapters = [
-  {
-    slug: 'operate', verb: 'OPERATE', title: 'Stok & Kasir',
-    lead: 'Mencatat stok, penjualan, dan pembayaran di banyak titik sekaligus itu menantang. Sistem kami menyatukan inventory, POS marketing, meja kasir, invoice, surat jalan, nyicil & COD, sampai laporan laba — hak akses per peran, semua tercatat.',
-    points: [
-      ['Inventory yang bisa ditelusuri', 'Stok masuk, stok keluar, pembelian ke supplier, dan penyesuaian tercatat sebagai riwayat, bukan sekadar angka akhir yang berubah tanpa jejak.'],
-      ['POS dan meja kasir terpisah', 'Marketing membuat penjualan, kasir menerima pembayaran. Pemisahan peran ini membuat uang dan barang tidak dikendalikan satu akun yang sama.'],
-      ['Dokumen mengikuti status bayar', 'Invoice dan surat jalan bergerak mengikuti pembayaran. Barang tidak mudah keluar sebelum kewajiban pelanggan jelas.'],
-      ['Laporan untuk keputusan', 'Penjualan, piutang, pembelian, dan laba operasional terbaca dari data transaksi yang sama, tanpa rekap ulang di spreadsheet terpisah.'],
-    ],
-    specs: [['Modul', 'Inventory · POS · Kasir · Invoice · Surat jalan'], ['Akses', 'Owner · Admin · Marketing · Kasir · Karyawan'], ['Kontrol', 'Audit log · Status pembayaran · Riwayat stok']],
-    scan: ['MANUAL', 'Stok di chat, nota terpisah, selisih baru ketahuan belakangan.', 'TERCATAT', 'Setiap barang dan pembayaran punya status serta riwayat.'],
-    proof: ['Sistem Operasional Toko Material', 'Inventory, POS marketing, meja kasir terpisah, invoice, surat jalan setelah pembayaran lunas, akuntansi dan jurnal, HR dan absensi — hak akses per peran dengan pengujian otomatis.', 'https://github.com/Jimsipelaut/sagara-baja-suite'],
-  },
-  {
-    slug: 'presensi', verb: 'PRESENSI', title: 'Presensi QR',
-    lead: 'Kehadiran karyawan tidak lagi direkap dari chat. Scan QR dari HP, data karyawan dan dokumen HR terpusat, rekap otomatis per periode — rapi tanpa kerja manual berulang.',
-    points: [
-      ['Scan dari HP karyawan', 'Badge atau kode QR dipindai saat datang dan pulang. Catatan waktu masuk langsung ke sistem, bukan menunggu admin menyalin pesan.'],
-      ['Data karyawan terpusat', 'Profil, jabatan, dokumen HR, dan status kepegawaian berada dalam satu tempat yang aksesnya bisa dibatasi per peran.'],
-      ['Rekap per periode', 'Hadir, terlambat, izin, dan alpa dirangkum otomatis untuk kebutuhan evaluasi maupun penggajian.'],
-      ['Pengecualian tetap terlihat', 'Koreksi kehadiran tidak menghapus jejak. Perubahan dicatat supaya alasan dan pelakunya bisa diperiksa.'],
-    ],
-    specs: [['Input', 'QR / barcode dari HP'], ['Output', 'Rekap hadir · Terlambat · Izin · Alpa'], ['Akses', 'Admin HR · Atasan · Karyawan']],
-    scan: ['REKAP CHAT', 'Pesan tercecer, jam hadir disalin manual, rawan terlewat.', 'SCAN QR', 'Waktu tercatat saat kejadian dan rekap terbentuk otomatis.'],
-    proof: ['Presensi QR UKM', 'Pemindaian QR badge anggota dan rekap kehadiran otomatis, mobile-first.', 'https://github.com/Jimsipelaut/badminton-attendance'],
-  },
-  {
-    slug: 'analyze', verb: 'ANALYZE', title: 'Data Jadi Keputusan',
-    lead: 'Catatan transaksi yang menumpuk tidak berguna kalau tidak terbaca. Dashboard penjualan, segmentasi dan retensi pelanggan, pipeline ETL — data berubah jadi arah bisnis yang jelas.',
-    points: [
-      ['Dashboard penjualan', 'Tren omzet, produk terlaris, dan performa periode berjalan dibaca dalam satu layar, bukan dari banyak file yang versinya berbeda.'],
-      ['Segmentasi pelanggan', 'RFM dan nilai pelanggan jangka panjang membantu membedakan pelanggan setia, pelanggan baru, dan pelanggan yang mulai hilang.'],
-      ['Analisis retensi', 'Cohort dan churn menunjukkan apakah pelanggan kembali setelah pembelian pertama, dan di bulan ke berapa mereka berhenti.'],
-      ['Pipeline data rapi', 'ETL Python ke PostgreSQL skema bintang membuat data siap dianalisis berulang tanpa membersihkan file dari nol setiap bulan.'],
-    ],
-    specs: [['Sumber', 'Excel · Database transaksi · Sistem berjalan'], ['Alat', 'Power BI · MySQL · PostgreSQL · ETL Python'], ['Metode', 'RFM · CLV · Cohort · Churn']],
-    scan: ['DATA MENTAH', 'Baris transaksi menumpuk, pola pelanggan tidak terlihat.', 'DASHBOARD', 'Tren, segmen, dan risiko churn terbaca sebagai keputusan.'],
-    proof: ['Analisis Retensi & Data Warehouse', 'Cohort dan churn 18 bulan dengan MySQL dan Power BI, serta ETL Python ke PostgreSQL skema bintang dengan dashboard eksekutif.', 'https://github.com/Jimsipelaut/Cohort-Retention-Analysis'],
-  },
-  {
-    slug: 'build', verb: 'BUILD', title: 'Web & Mobile',
-    lead: 'Company profile cepat terindeks Google, aplikasi web internal, dan aplikasi Android hemat biaya operasional — dibangun mengikuti alur bisnis Anda, bukan template generik.',
-    points: [
-      ['Website yang ditemukan Google', 'Astro menghasilkan HTML statis cepat dengan title, meta, canonical, sitemap, robots, dan structured data sejak awal.'],
-      ['Aplikasi mengikuti alur', 'Form, peran pengguna, persetujuan, dan laporan dirancang dari proses nyata bisnis, bukan memaksa bisnis mengikuti template.'],
-      ['Mobile hemat operasional', 'Flutter dan Firebase dipakai seperlunya, dengan biaya operasional dijaga tetap masuk akal untuk skala UMKM.'],
-      ['Integrasi dan otomasi', 'REST API, webhook, notifikasi, dan migrasi data menghubungkan sistem yang sudah ada tanpa membuang semuanya.'],
-    ],
-    specs: [['Web', 'Astro · WordPress · PHP · JavaScript · SEO teknis'], ['Mobile', 'Flutter · Firebase · Android widget'], ['Integrasi', 'REST API · Webhook · Otomasi laporan']],
-    scan: ['TEMPLATE GENERIK', 'Tampilan jadi, tetapi alur bisnis dipaksa menyesuaikan.', 'DIBANGUN DARI ALUR', 'Fitur lahir dari proses, peran, dan batasan usaha Anda.'],
-    proof: ['OurSpace', 'Aplikasi Flutter dengan widget Android live dan biaya operasional Rp0 di Firebase Spark.', 'https://github.com/Jimsipelaut/OurSpace'],
-  },
-  {
-    slug: 'lunaris', verb: 'LUNARIS', title: 'Mulai Dari Alur Anda',
-    lead: 'Ruang lingkup tertulis, uji staging dulu sebelum dipakai, data dan akses sepenuhnya milik Anda. Tim teknologi informasi berdiri 2026 di Bekasi.',
-    points: [
-      ['Dua orang inti', 'Anda berkomunikasi langsung dengan orang yang merancang dan membangun sistem, tanpa perantara berlapis. Satu berfokus arsitektur sistem dan backend, satu berfokus analisis data dan machine learning.'],
-      ['Visi yang dipegang', 'Operasional rapi, keputusan berbasis data. Setiap keputusan bisnis diambil dari data yang akurat, bukan perkiraan.'],
-      ['Proses yang jelas', 'Konsultasi dan pemetaan, proposal tertulis, uji coba staging dengan data contoh, lalu implementasi dan pendampingan.'],
-      ['Milik Anda sepenuhnya', 'Data, akses, dan dokumentasi diserahkan kepada klien. Biaya operasional teknologi dijaga tetap wajar untuk skala UMKM.'],
-    ],
-    specs: [['Berdiri', '2026 — Bekasi, Indonesia'], ['Bidang', 'Sistem operasional · Aplikasi · Data'], ['Komitmen', 'Ruang lingkup tertulis · Uji staging · 100% milik klien']],
-    scan: ['VENDOR LEPAS TANGAN', 'Sistem diserahkan, pengguna belajar sendiri, akses tidak jelas.', 'DIDAMPINGI', 'Diuji di staging, didokumentasikan, dan akses milik Anda.'],
-    proof: ['Konsultasi awal — gratis', 'Diskusikan kebutuhan sistem bisnis Anda tanpa kewajiban. Kami bantu menilai apakah usaha Anda membutuhkan sistem baru atau cukup merapikan sistem yang sudah ada.', '/kontak/'],
-  },
+import PortoGrid from '../components/PortoGrid.astro';
+const bidang=[
+ ['2026','Tahun berdiri','Lunaris Teams terbentuk pada 2026 di Bekasi sebagai tim teknologi informasi dua orang berlatar Sistem Informasi.'],
+ ['02','Orang inti','Anda berkomunikasi langsung dengan orang yang merancang dan membangun sistem Anda, tanpa perantara berlapis.'],
+ ['03','Bidang gerak','Sistem operasional bisnis, pengembangan aplikasi, dan analisis data — tiga bidang yang saling terhubung.'],
+ ['Tertulis','Ruang lingkup','Pekerjaan, batasan, jadwal, dan biaya disepakati tertulis sebelum pengerjaan dimulai.'],
 ];
+const skills=[
+ ['Sistem Operasional','SYS / 01','','Inventory, POS/kasir, invoice, surat jalan, pembelian, pembayaran, dan laporan keuangan operasional dalam satu sistem dengan hak akses per peran.',['Inventory','POS','Invoice','Multi-role','Audit log']],
+ ['Pengembangan Web','DEV / 02','','Aplikasi web dan company profile dengan struktur SEO teknis, dari landing page sampai sistem internal.',['Astro','WordPress','PHP','JavaScript','SEO teknis']],
+ ['HR & Presensi Digital','SYS / 03','','Data karyawan, dokumen HR, rekrutmen, dan presensi QR/barcode dengan rekap otomatis per periode.',['Presensi QR','Data karyawan','Dokumen HR','Rekap otomatis']],
+ ['Data & Dashboard','DATA / 04','','Dashboard penjualan, segmentasi pelanggan, analisis retensi, dan pipeline data untuk membaca penjualan dan pelanggan.',['Power BI','MySQL','PostgreSQL','ETL Python','RFM / CLV']],
+ ['Aplikasi Mobile','DEV / 05','','Aplikasi Android untuk kebutuhan internal maupun pelanggan, dengan Flutter dan Firebase.',['Flutter','Firebase','Android widget']],
+ ['Integrasi & Otomasi','SYS / 06','','Menghubungkan sistem yang sudah ada, mengotomasi rekap dan notifikasi, serta merapikan alur data antar bagian.',['REST API','Webhook','Otomasi laporan','Migrasi data']],
+];
+const layanan=[
+ ['01','Sistem Inventory & POS Custom','Produk utama','Stok, penjualan, invoice, surat jalan, pembayaran, pembelian ke supplier, dan laporan laba dalam satu sistem, dengan hak akses owner, admin, marketing, kasir, dan karyawan.'],
+ ['02','Presensi QR / Barcode','Karyawan','Absensi dari HP karyawan dengan rekap kehadiran otomatis per periode, menggantikan rekap manual dari chat.'],
+ ['03','Dashboard Penjualan & BI','Data','Tren penjualan, produk terlaris, segmentasi dan retensi pelanggan dari data Excel atau sistem yang sudah berjalan.'],
+ ['04','Website Company Profile','Digital presence','Website perusahaan dengan katalog produk, struktur SEO teknis, dan jalur kontak yang jelas.'],
+ ['05','Audit Stok & Alur Kasir','Konsultasi','Pemeriksaan alur stok, kasir, dan pencatatan dengan temuan tertulis serta rekomendasi perbaikan.'],
+ ['06','Aplikasi Web & Mobile','Pengembangan','Sistem internal sampai aplikasi pelanggan, dibangun sesuai proses bisnis Anda.'],
+];
+const porto=[
+ ['c7','01','Studi kasus utama','Sistem Operasional Toko Material','Inventory, POS marketing, meja kasir terpisah, invoice, surat jalan setelah pembayaran lunas, akuntansi dan jurnal, HR dan absensi — hak akses per peran dengan hak akses per peran.','https://github.com/Jimsipelaut/sagara-baja-suite','sagara'],
+ ['c5','02','Presensi','Presensi QR UKM','Pemindaian QR badge anggota dan rekap kehadiran otomatis, mobile-first.','https://github.com/Jimsipelaut/badminton-attendance','qr'],
+ ['c4','03','Data & BI','Analisis Retensi Pelanggan','Cohort dan churn 18 bulan dengan MySQL dan Power BI, dikaitkan nilai pelanggan jangka panjang.','https://github.com/Jimsipelaut/Cohort-Retention-Analysis','cohort'],
+ ['c4','04','Data engineering','Pipeline Data Warehouse','ETL Python ke PostgreSQL skema bintang, dashboard eksekutif Power BI.','https://github.com/Jimsipelaut/data-warehouse-superstore-etl','star'],
+ ['c4','05','Mobile','OurSpace','Aplikasi Flutter dengan widget Android live, widget Android dan Firebase.','https://github.com/Jimsipelaut/OurSpace','phone'],
+ ['c4','06','nfldffa · Data & ML','Segmentasi Pelanggan RFM','Segmentasi pelanggan dengan RFM dan K-Means menjadi empat kelompok, dilengkapi demo interaktif Gradio.','https://github.com/nfldffa/Customer-Segmentation-RFM','cluster'],
+ ['c4','07','nfldffa · HR Analytics','Analisis Attrition Karyawan','Analisis faktor attrition dan model XGBoost untuk memperkirakan risiko karyawan keluar, dilengkapi dashboard Looker Studio.','https://github.com/nfldffa/HR-Attrition','cohort'],
+ ['c4','08','nfldffa · AI Search','SmartDoc Search','Pencarian dokumen PDF berdasarkan nama file dan isi dokumen dengan LangChain, Sentence-Transformers, ChromaDB, dan Streamlit.','https://github.com/nfldffa/SmartDoc-Search','star'],
+];
+const cara=[
+ ['Konsultasi & pemetaan','Kami mempelajari alur operasional Anda dan menentukan bagian yang perlu disistemkan terlebih dahulu.'],
+ ['Proposal tertulis','Ruang lingkup, batasan, jadwal, dan biaya disepakati tertulis sebelum pengerjaan.'],
+ ['Uji coba staging','Sistem diuji di lingkungan staging dengan data contoh. Anda menilai sebelum digunakan.'],
+ ['Implementasi & pendampingan','Penerapan di usaha Anda, dokumentasi singkat, pelatihan, dan masa pendampingan.'],
+];
+const mq='Sistem Operasional · Inventory & POS · Presensi QR · Dashboard Data · Web & Mobile · Integrasi API';
 ---
-<Base experience title="Lunaris Teams — Tim Teknologi Informasi: Sistem Bisnis, Aplikasi & Data" description="Lunaris Teams adalah tim teknologi informasi yang berdiri 2026 di Bekasi: sistem operasional bisnis, inventory dan POS, presensi digital, aplikasi web dan mobile, serta analisis data dan dashboard untuk toko dan UMKM." path="/">
+<Base title="Lunaris Teams — Tim Teknologi Informasi: Sistem Bisnis, Aplikasi & Data" description="Lunaris Teams adalah tim teknologi informasi yang berdiri 2026 di Bekasi: sistem operasional bisnis, inventory dan POS, presensi digital, aplikasi web dan mobile, serta analisis data dan dashboard untuk toko dan UMKM." path="/">
 <section class="ox" id="ox" aria-label="Lunaris Teams experience">
  <canvas id="oxCanvas" aria-hidden="true"></canvas>
  <div class="ox-hud ox-hud-tl"><i></i>TEKNOLOGI UNTUK OPERASIONAL BISNIS</div>
- <button class="ox-menu-btn" id="oxMenuBtn" aria-label="Menu experiences" aria-controls="oxMenu" aria-expanded="false">LIVE THE EXPERIENCES <span>☰</span></button>
- <div class="ox-counter" id="oxCount" hidden aria-label="Chapter 1 dari 5"><b>01</b><em></em><span>05</span></div>
- <button class="ox-back" id="oxBack" hidden>← CHAPTERS</button>
+ <button class="ox-menu-btn" id="oxMenuBtn" aria-label="Menu experiences">LIVE THE EXPERIENCES <span>☰</span></button>
+ <div class="ox-counter" id="oxCount" hidden><b>01</b><em></em><span>02</span></div>
  <div class="ox-logo" aria-hidden="true"><i></i>lunaris<b>teams</b></div>
- <div class="ox-foot"><span aria-hidden="true">ID</span><button class="ox-wave" id="oxSound" type="button" aria-label="Nyalakan suara ambien" aria-pressed="false" title="Suara ambien">∿</button><span aria-hidden="true">BEKASI — INDONESIA</span></div>
-
+ <div class="ox-foot" aria-hidden="true"><span>ID</span><span class="ox-wave">∿</span><span>BEKASI — INDONESIA</span></div>
  <div class="ox-intro" id="oxIntro">
   <p class="ox-kick">IT SYSTEMS STUDIO — EST. 2026 — BEKASI</p>
   <h1 class="ox-big" data-glitch>LUNARIS</h1><h1 class="ox-big ox-outline" data-glitch>TEAMS</h1>
   <p class="ox-sub">Sistem operasional bisnis, aplikasi &amp; data untuk toko dan UMKM. Seret objek untuk memutar — tahan untuk zoom masuk.</p>
   <button class="ox-enter" id="oxEnter">ENTER</button>
-  <p class="ox-intro-chapters" aria-label="Lima chapter: Operate, Presensi, Analyze, Build, Lunaris">
-    <span>01 OPERATE</span><span>02 PRESENSI</span><span>03 ANALYZE</span><span>04 BUILD</span><span>05 LUNARIS</span>
-  </p>
-  <p class="ox-intro-hint">ENTER untuk mulai · ← → pindah chapter</p>
  </div>
-
  <div class="ox-stage" id="oxStage" hidden>
   <div class="ox-track" id="oxTrack">
-   {chapters.map((c, n) => (
-    <article class="ox-slide"><div class="ox-txt">
-     <h2 class="ox-verb" data-glitch>{c.verb}</h2><h3>{c.title}</h3><p>{c.lead}</p>
-     <button class="ox-cta" data-open={n}>ENTER</button>
-    </div></article>
-   ))}
+<article class="ox-slide"><div class="ox-txt"><h2 class="ox-verb" data-glitch>OPERATE</h2><h3>Stok & Kasir</h3><p>Inventory, POS marketing, meja kasir, invoice, surat jalan, pembayaran nyicil dan COD, serta laporan laba dalam satu sistem. Hak akses dibedakan untuk owner, admin, marketing, kasir, dan karyawan.</p><a class="ox-cta" href="/layanan/">ENTER</a></div></article>
+<article class="ox-slide"><div class="ox-txt"><h2 class="ox-verb" data-glitch>PRESENSI</h2><h3>Presensi QR</h3><p>Karyawan memindai QR dari HP. Data karyawan, dokumen HR, dan rekap kehadiran per periode tersimpan dalam satu tempat.</p><a class="ox-cta" href="/layanan/">ENTER</a></div></article>
+<article class="ox-slide"><div class="ox-txt"><h2 class="ox-verb" data-glitch>ANALYZE</h2><h3>Data Jadi Keputusan</h3><p>Dashboard penjualan, segmentasi pelanggan, analisis retensi, dan pipeline ETL dari data transaksi yang sudah ada.</p><a class="ox-cta" href="/portofolio/">ENTER</a></div></article>
+<article class="ox-slide"><div class="ox-txt"><h2 class="ox-verb" data-glitch>BUILD</h2><h3>Web & Mobile</h3><p>Company profile, aplikasi web internal, dan aplikasi Android. Struktur halaman dan fitur disusun mengikuti kebutuhan usaha.</p><a class="ox-cta" href="/layanan/">ENTER</a></div></article>
+<article class="ox-slide"><div class="ox-txt"><h2 class="ox-verb" data-glitch>LUNARIS</h2><h3>Mulai Dari Alur Anda</h3><p>Ruang lingkup dan biaya disepakati tertulis. Sistem diuji di staging sebelum digunakan. Lunaris Teams berdiri 2026 di Bekasi.</p><a class="ox-cta" href="/kontak/">ENTER</a></div></article>
   </div>
-  <button class="ox-arrow ox-prev" id="oxPrev" aria-label="Chapter sebelumnya" disabled>←</button>
-  <button class="ox-arrow ox-next" id="oxNext" aria-label="Chapter berikutnya">→</button>
+  <button class="ox-arrow ox-prev" id="oxPrev" aria-label="Sebelumnya">←</button>
+  <button class="ox-arrow ox-next" id="oxNext" aria-label="Berikutnya">→</button>
   <p class="ox-hold" id="oxHold">CLICK AND HOLD</p>
  </div>
-
- {chapters.map((c, n) => (
-  <article class="ox-detail" data-detail={c.slug} hidden aria-label={`Chapter ${n + 1}: ${c.verb} — ${c.title}`}>
-   <div class="ox-detail-scroll" data-scroll>
-    <div class="ox-d-hero">
-     <p class="ox-d-kick">CHAPTER 0{n + 1} — {c.title.toUpperCase()}</p>
-     <h2 class="ox-d-verb">{c.verb}</h2>
-     <p class="ox-d-lead">{c.lead}</p>
-     <p class="ox-d-cue">SCROLL ↓</p>
-    </div>
-
-    <div class="ox-d-grid">
-     {c.points.map(([h, p], k) => (
-      <div class="ox-d-card"><span>0{k + 1}</span><h3>{h}</h3><p>{p}</p></div>
-     ))}
-    </div>
-
-    <div class="ox-d-quote">
-     <p>“{c.points[0][1]}”</p>
-    </div>
-
-    <div class="ox-scan" style="--scan:50%">
-     <div class="ox-scan-head"><span>INSPEKSI</span><strong>Geser untuk memindai perubahan</strong></div>
-     <div class="ox-scan-stage">
-      <div class="ox-scan-layer ox-scan-before"><small>{c.scan[0]}</small><p>{c.scan[1]}</p></div>
-      <div class="ox-scan-layer ox-scan-after"><small>{c.scan[2]}</small><p>{c.scan[3]}</p></div>
-      <i class="ox-scan-line" aria-hidden="true"></i>
-     </div>
-     <input class="ox-scan-range" type="range" min="0" max="100" value="50" aria-label={`Pindai chapter ${c.verb}: dari ${c.scan[0]} ke ${c.scan[2]}`} />
-    </div>
-
-    <div class="ox-d-spec">
-     <div class="ox-d-spec-rows">
-      {c.specs.map(([k, v]) => (<div><span>{k}</span><strong>{v}</strong></div>))}
-     </div>
-     <a class="ox-d-proof" href={c.proof[2]}>
-      <small>BUKTI / LANJUTAN</small><h3>{c.proof[0]} ↗</h3><p>{c.proof[1]}</p>
-     </a>
-    </div>
-
-    <div class="ox-d-next">
-     <button data-close>← KEMBALI KE CHAPTERS</button>
-     {n < chapters.length - 1
-       ? <button class="ox-d-next-btn" data-next={n + 1}>CHAPTER BERIKUTNYA — {chapters[n + 1].verb} →</button>
-       : <a class="ox-d-next-btn" href="/kontak/">MULAI KONSULTASI →</a>}
-    </div>
-   </div>
-  </article>
- ))}
-
- <button class="ox-progress" id="oxProgress" hidden aria-label="Kembali ke awal chapter">
-  <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ox-prog-bg" cx="50" cy="50" r="44"/><circle class="ox-prog-arc" cx="50" cy="50" r="44"/></svg>
-  <span>↑</span>
- </button>
-
  <div class="ox-cursor" id="oxCursor" aria-hidden="true"><svg viewBox="0 0 100 100"><circle class="ox-cur-bg" cx="50" cy="50" r="46"/><circle class="ox-cur-arc" cx="50" cy="50" r="46"/></svg><i></i></div>
- <nav class="ox-menu" id="oxMenu" hidden><p>EXPERIENCES</p>
-  {chapters.map((c, n) => (<button data-go={n}><span>0{n + 1}</span>{c.verb} — {c.title}</button>))}
-  <a href="/layanan/">Layanan ↗</a><a href="/portofolio/">Portofolio ↗</a><a href="/kontak/">Kontak ↗</a>
- </nav>
+ <nav class="ox-menu" id="oxMenu" hidden><p>EXPERIENCES</p><button data-go="0"><span>01</span>OPERATE — Stok & Kasir</button><button data-go="1"><span>02</span>PRESENSI — Presensi QR</button><button data-go="2"><span>03</span>ANALYZE — Data Jadi Keputusan</button><button data-go="3"><span>04</span>BUILD — Web & Mobile</button><button data-go="4"><span>05</span>LUNARIS — Mulai Dari Alur Anda</button><a href="/layanan/">Layanan ↗</a><a href="/portofolio/">Portofolio ↗</a><a href="/kontak/">Kontak ↗</a></nav>
 </section>
 <script>import '../scripts/ox11.js';</script>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>{mq} · </span><span>{mq} · </span></div></div>
+
+<section><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">01 — Profil</p>
+  <h2 class="rv">Bergerak di teknologi informasi untuk <span class="org">operasional bisnis.</span></h2></div>
+  <p class="rv">Lunaris Teams terbentuk pada 2026 dari dua orang berlatar Sistem Informasi: satu berfokus arsitektur sistem dan backend, satu berfokus analisis data dan machine learning.</p></div>
+  <div class="grid4">{bidang.map(([n,h,p])=>(<div class="cell rv"><div class="num">{n}</div><h3>{h}</h3><p>{p}</p></div>))}</div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">02 — Keahlian</p>
+  <h2 class="rv">Skill yang kami <span class="outline">kerjakan.</span></h2></div>
+  <p class="rv">Enam area pekerjaan yang kami kerjakan. Contohnya ada di portofolio.</p></div>
+  <div class="skills">{skills.map(([h,lvl,w,p,tags])=>(
+    <div class="skill rv"><div class="skill-top"><h3>{h}</h3><span class="lvl">{lvl}</span></div>
+    <p>{p}</p><div class="tags">{tags.map((t)=>(<i>{t}</i>))}</div>
+</div>))}
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">03 — Visi & misi</p>
+  <h2 class="rv">Arah yang kami <span class="org">pegang.</span></h2></div></div>
+  <div class="vm">
+    <div class="vm-card rv"><p class="mono org">Visi</p><h3>Operasional rapi, keputusan berbasis data.</h3>
+    <p>Membantu toko dan UMKM mencatat operasional dalam sistem, lalu membaca hasilnya dari laporan dan data.</p></div>
+    <div class="vm-card rv"><p class="mono org">Misi</p><h3>Yang kami lakukan.</h3>
+    <ul>
+      <li><b>01</b><span>Membangun sistem mengikuti alur bisnis klien, dengan ruang lingkup dan biaya tertulis sejak awal.</span></li>
+      <li><b>02</b><span>Menguji sistem di staging sebelum digunakan, agar klien menilai hasil sebelum diterapkan.</span></li>
+      <li><b>03</b><span>Menjaga biaya operasional teknologi tetap wajar untuk skala UMKM.</span></li>
+      <li><b>04</b><span>Memastikan data dan akses sistem tetap milik klien sepenuhnya.</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">04 — Layanan</p>
+  <h2 class="rv">Layanan <span class="outline">kami.</span></h2></div>
+  <p class="rv">Sistem operasional, presensi, dashboard, website, audit alur, serta aplikasi web dan mobile.</p></div>
+  <div class="rows">{layanan.map(([no,h,tag,p])=>(
+    <a class="row rv" href="/kontak/"><span class="rno">/{no}</span>
+    <h3><span class="rtag">{tag}</span>{h}</h3><p>{p}</p><span class="arr">↗</span></a>))}
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">05 — Portofolio</p>
+  <h2 class="rv">Project yang pernah <span class="org">kami bangun.</span></h2></div>
+  <p class="rv">Seret objek untuk memutar. Klik kartu untuk membuka repositori.</p></div>
+  <PortoGrid items={porto} />
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><p class="kicker rv">06 — Proses kerja</p>
+  <h2 class="rv">Jelas dari awal sampai <span class="outline">berjalan.</span></h2></div></div>
+  <div class="steps">{cara.map(([h,p],i)=>(<div class="step rv"><span class="n">0{i+1}</span><h3>{h}</h3><p>{p}</p></div>))}</div>
+</div></section>
+
+<section class="bigcta"><div class="wrap">
+  <p class="kicker rv">Konsultasi awal</p>
+  <h2 class="rv">Diskusikan kebutuhan sistem <span class="org">bisnis Anda.</span></h2>
+  <p class="rv">Ceritakan alur yang berjalan sekarang. Kami bantu memetakan bagian yang perlu disistemkan.</p>
+  <a class="cta solid rv" href="/kontak/">Hubungi kami ↗</a>
+</div></section>
 </Base>
+

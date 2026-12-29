@@ -9,7 +9,7 @@ phone:`<svg viewBox="0 0 220 160"><rect x="76" y="8" width="70" height="136" rx=
 cluster:`<svg viewBox="0 0 220 160"><g stroke="#141414" stroke-width="3"><circle cx="70" cy="56" r="24" fill="#d8d5cc"/><circle cx="138" cy="44" r="18" fill="#f2c94c"/><circle cx="152" cy="104" r="28" fill="#bfe3c8"/><circle cx="76" cy="114" r="16" fill="#fff"/></g><g fill="#e63312"><circle cx="62" cy="50" r="5"/><circle cx="80" cy="64" r="5"/><circle cx="138" cy="44" r="5"/><circle cx="144" cy="98" r="5"/><circle cx="162" cy="112" r="5"/><circle cx="76" cy="114" r="5"/></g><path d="M92 48l28-2M96 66l34 24M92 106l32-4" stroke="#141414" stroke-width="3" stroke-dasharray="5 5"/></svg>`};
 ---
 <div class="work porto-work">{items.map(([cls,no,tag,h,p,href,kind])=>(
-  <a class={`porto-card rv ${cls}`} href={href} target="_blank" rel="noopener" draggable="false"
+  <a class={`porto-card rv ${cls}`} href={href} target="_blank" rel="noopener"
      aria-label={`${h} — ${p} Buka repositori.`}>
     <span class="porto-stage" aria-hidden="true" set:html={obj[kind]||obj.cluster}></span>
     <span class="porto-hint" aria-hidden="true">seret · putar</span>
@@ -23,15 +23,11 @@ cluster:`<svg viewBox="0 0 220 160"><g stroke="#141414" stroke-width="3"><circle
 <script>
 document.querySelectorAll('.porto-card').forEach(card=>{
   const st=card.querySelector('.porto-stage');let drag=false,sx=0,ry=0,moved=false;
-  card.addEventListener('pointerdown',e=>{drag=true;moved=false;sx=e.clientX;
-    card.classList.add('dragging')});
+  card.addEventListener('pointerdown',e=>{drag=true;moved=false;sx=e.clientX});
   addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;
     if(Math.abs(dx)>6)moved=true;ry=Math.max(-38,Math.min(38,dx*.45));
     st.style.transform='perspective(700px) rotateY('+ry+'deg) rotateX(-4deg) translateY(-4px)'});
-  const endDrag=()=>{if(!drag)return;drag=false;st.style.transform='';
-    card.classList.remove('dragging')};
-  addEventListener('pointerup',endDrag);
-  addEventListener('pointercancel',endDrag);
+  addEventListener('pointerup',()=>{if(!drag)return;drag=false;st.style.transform=''});
   card.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false}});
 });
 </script>
