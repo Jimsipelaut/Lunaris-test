@@ -690,3 +690,20 @@ footer{border-top:1px solid var(--line);padding:76px 0 38px;margin-top:8px;overf
 .ox-menu button:hover,.ox-menu a:hover{color:#ffd400;padding-left:12px}
 @media(max-width:760px){.ox-slide{grid-template-columns:1fr;padding:120px 9vw 120px;align-content:center;gap:10px}.ox-obj{max-width:340px;margin:0 auto}.ox-txt{text-align:center}.ox-txt p{margin-inline:auto}.ox-menu-btn span{display:none}}
 @media(prefers-reduced-motion:reduce){.ox *{animation:none!important;transition:none!important}}
+
+/* v10.1 objek interaktif: drag-putar, hover, click-hold zoom */
+.ox-obj{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;transform:none;transition:filter .35s;outline:none}
+.ox-obj:focus-visible{outline:2px dashed #ffd400;outline-offset:10px;border-radius:18px}
+.ox-obj.hover{filter:drop-shadow(0 0 46px rgba(255,212,0,.38))}
+.ox-obj.dragging{cursor:grabbing;filter:drop-shadow(0 0 58px rgba(255,212,0,.5))}
+.ox-obj3d{position:relative;transform-style:preserve-3d;will-change:transform;pointer-events:none}
+.ox-obj3d svg{width:100%;height:auto;display:block}
+.ox-obj3d .ox-main{position:relative;z-index:2}
+.ox-obj3d .ox-layer{position:absolute;inset:0;opacity:.30;z-index:1}
+.ox-slide.zoom .ox-obj{transform:none}
+.ox-slide.zoom .ox-txt{opacity:.25;transition:opacity .4s}
+.ox-chip{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);z-index:5;white-space:nowrap;font:600 10px ui-monospace,monospace;letter-spacing:.26em;color:#05070f;background:#ffd400;border-radius:99px;padding:7px 14px;pointer-events:none;opacity:.92;transition:opacity .25s,transform .25s}
+.ox-obj.hover .ox-chip,.ox-obj.dragging .ox-chip{opacity:1;transform:translateX(-50%) translateY(-3px)}
+@media(max-width:760px){.ox-chip{bottom:-26px;font-size:9px}}
+.ox-menu[hidden],.ox-stage[hidden],.ox-intro[hidden]{display:none!important}
+.ox-verb .ltr,.ox-big .ltr{opacity:1!important;transform:none!important}
