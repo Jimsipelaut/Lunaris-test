@@ -243,7 +243,7 @@ function go(n,force=false){
   glitchText(slides[i].querySelector('.ox-verb'));wake();
 }
 function showSlider(){
-  mode='slider';detailIndex=-1;
+  mode='slider';detailIndex=-1;ox.classList.remove('detail-open');
   details.forEach(d=>d.hidden=true);
   backBtn.hidden=true;progressBtn.hidden=true;
   intro.hidden=true;stage.hidden=false;count.hidden=false;
@@ -258,7 +258,7 @@ function enter(){if(entered)return;entered=true;mode='slider';
   setTimeout(()=>{showSlider();
     glitchText(slides[i].querySelector('.ox-verb'));wake()},620);wake()}
 function openDetail(n,push=true){
-  entered=true;i=n;mode='detail';detailIndex=n;glitchT=1;
+  entered=true;i=n;mode='detail';detailIndex=n;glitchT=1;ox.classList.add('detail-open');
   intro.hidden=true;stage.hidden=true;count.hidden=false;
   details.forEach((d,k)=>d.hidden=k!==n);
   backBtn.hidden=false;progressBtn.hidden=false;
@@ -311,7 +311,17 @@ details.forEach(d=>{const sc=d.querySelector('[data-scroll]');
   sc.tabIndex=-1;
   sc.addEventListener('scroll',()=>updateDetailProgress(sc),{passive:true});
   const range=d.querySelector('.ox-scan-range'),scan=d.querySelector('.ox-scan');
-  range?.addEventListener('input',()=>scan.style.setProperty('--scan',range.value+'%'));
+  const setScan=v=>{const n=clamp(Math.round(v),0,100);
+    scan.style.setProperty('--scan',n+'%');if(range)range.value=n};
+  range?.addEventListener('input',()=>setScan(+range.value));
+  const scanStage=d.querySelector('.ox-scan-stage');let scanning=false;
+  const scanFromEvent=e=>{const r=scanStage.getBoundingClientRect();
+    setScan((e.clientX-r.left)/r.width*100)};
+  scanStage?.addEventListener('pointerdown',e=>{scanning=true;
+    scanStage.setPointerCapture(e.pointerId);scanFromEvent(e)});
+  scanStage?.addEventListener('pointermove',e=>{if(scanning)scanFromEvent(e)});
+  scanStage?.addEventListener('pointerup',()=>scanning=false);
+  scanStage?.addEventListener('pointercancel',()=>scanning=false);
 });
 addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!menu.hidden){setMenu(false);menuBtn.focus({preventScroll:true});return}
@@ -372,7 +382,7 @@ let wheelLock=false;
 ox.addEventListener('wheel',e=>{if(mode!=='slider'||!menu.hidden||wheelLock||Math.abs(e.deltaY)<24)return;
   wheelLock=true;go(i+(e.deltaY>0?1:-1));
   history.replaceState(null,'','#chapter-'+(i+1));
-  setTimeout(()=>wheelLock=false,800)},{passive:true});
+  setTimeout(()=>wheelLock=false,1250)},{passive:true});
 let touchStart=null;
 ox.addEventListener('touchstart',e=>{if(mode==='slider')
   touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});

@@ -909,3 +909,23 @@ body.experience-home main{height:100svh}
   .ox-d-next{flex-direction:column}.ox-d-next button,.ox-d-next a{text-align:center}
   .ox-progress{right:18px;bottom:78px;width:56px;height:56px}
 }
+
+/* v12.1 perbaikan hasil verifikasi live */
+.ox-verb{white-space:nowrap;font-size:clamp(30px,3.6vw,48px);letter-spacing:.24em}
+.ox-track{transition-duration:.65s}
+.ox.detail-open .ox-hud{display:none}
+.ox-counter{background:rgba(4,6,15,.82);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14)}
+.ox-d-verb .ltr{opacity:1!important;transform:none!important}
+.ox-d-cue{display:inline-block;width:max-content;background:rgba(4,6,15,.72);
+  padding:9px 14px;border:1px solid rgba(255,212,0,.35)}
+.ox-scan-stage{cursor:ew-resize;touch-action:none}
+.ox-scan-after{align-items:flex-end;text-align:right}
+.ox-d-spec-rows div{grid-template-columns:132px 1fr}
+.ox-d-spec-rows span{letter-spacing:.18em}
+.ox-detail-scroll{scrollbar-color:rgba(255,212,0,.35) transparent}
+.ox-detail-scroll::-webkit-scrollbar{width:6px}
+.ox-detail-scroll::-webkit-scrollbar-thumb{background:rgba(255,212,0,.35)}
+.ox-detail-scroll::-webkit-scrollbar-track{background:transparent}
+@media(max-width:760px){.ox-verb{font-size:29px;letter-spacing:.18em}
+  .ox-d-spec-rows div{grid-template-columns:104px 1fr}}
