@@ -806,3 +806,106 @@ header.has-section-spy nav a.section-on{color:var(--ink);border-bottom-color:var
   .ox-foot>span{display:none}
   .ox-wave{font-size:24px}
 }
+
+/* v12 alur persis referensi: loading -> intro -> chapter slider -> detail scroll.
+   Homepage terkunci satu layar; scroll hanya hidup di dalam detail chapter. */
+body.experience-home{height:100svh;overflow:hidden}
+body.experience-home header,body.experience-home footer,body.experience-home #rail,
+body.experience-home #progress,body.experience-home #cursor-ring{display:none!important}
+body.experience-home main{height:100svh}
+.pre-sound{font:600 10px ui-monospace,monospace;letter-spacing:.3em;color:#ffd400;
+  text-transform:uppercase;margin-top:18px}
+.ox{height:100svh;min-height:0}
+.ox-hud{top:34px}.ox-menu-btn{top:26px}.ox-counter{top:84px}
+.ox-back{position:absolute;z-index:8;top:26px;left:4vw;background:transparent;border:0;
+  color:rgba(232,234,242,.85);font:600 11px ui-monospace,monospace;letter-spacing:.3em;
+  cursor:pointer;padding:10px 0}
+.ox-back:hover{color:#ffd400}
+.ox-back[hidden],.ox-progress[hidden],.ox-detail[hidden]{display:none!important}
+.ox-cta{border:0;cursor:pointer;font:600 12px ui-monospace,monospace}
+.ox-detail{position:absolute;inset:0;z-index:4;cursor:default;touch-action:pan-y}
+.ox-detail-scroll{height:100%;overflow-y:auto;overflow-x:hidden;outline:none;
+  scrollbar-width:thin;scrollbar-color:#ffd400 transparent;
+  padding:0 clamp(20px,7vw,110px) 120px}
+.ox-d-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  max-width:760px;margin-left:auto;padding:120px 0 80px}
+.ox-d-kick{font:600 11px ui-monospace,monospace;letter-spacing:.34em;color:#ffd400}
+.ox-d-verb{font-size:clamp(52px,9vw,124px);line-height:.95;font-weight:800;letter-spacing:.06em;
+  margin:18px 0;color:transparent;-webkit-text-stroke:1.5px rgba(232,234,242,.8)}
+.ox-d-lead{font-size:clamp(17px,2vw,22px);line-height:1.75;color:rgba(232,234,242,.9);max-width:620px}
+.ox-d-cue{margin-top:54px;font:600 10px ui-monospace,monospace;letter-spacing:.4em;color:#ffd400;
+  animation:cue 2.2s ease-in-out infinite}
+.ox-d-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;
+  max-width:980px;margin:0 auto}
+.ox-d-card{background:rgba(5,8,18,.72);border:1px solid rgba(255,255,255,.14);
+  padding:30px;backdrop-filter:blur(6px)}
+.ox-d-card span{font:600 12px ui-monospace,monospace;color:#ffd400;letter-spacing:.3em}
+.ox-d-card h3{font-size:24px;margin:16px 0 12px}
+.ox-d-card p{color:rgba(210,214,232,.82);line-height:1.75}
+.ox-d-quote{max-width:980px;margin:90px auto;padding:54px clamp(24px,6vw,80px);
+  border-left:7px solid #ffd400;background:rgba(5,8,18,.55)}
+.ox-d-quote p{font-size:clamp(24px,3.4vw,42px);line-height:1.35;font-weight:700}
+.ox-scan{max-width:980px;margin:0 auto 90px;background:rgba(5,8,18,.78);
+  border:1px solid rgba(255,255,255,.16);padding:28px}
+.ox-scan-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  font:600 11px ui-monospace,monospace;letter-spacing:.28em;text-transform:uppercase}
+.ox-scan-head span{color:#ffd400}
+.ox-scan-stage{position:relative;height:300px;margin:24px 0;overflow:hidden;
+  background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;border:1px solid rgba(255,255,255,.12)}
+.ox-scan-layer{position:absolute;inset:0;display:flex;flex-direction:column;
+  justify-content:center;padding:clamp(24px,6vw,70px)}
+.ox-scan-layer small{font:600 11px ui-monospace,monospace;letter-spacing:.34em}
+.ox-scan-layer p{font-size:clamp(24px,4vw,46px);line-height:1.25;font-weight:800;max-width:720px;margin-top:16px}
+.ox-scan-before{color:rgba(232,234,242,.62)}
+.ox-scan-before small{color:#ff5c7a}
+.ox-scan-after{color:#fff;background:rgba(0,60,80,.34);
+  clip-path:inset(0 0 0 var(--scan))}
+.ox-scan-after small{color:#00e5ff}
+.ox-scan-line{position:absolute;top:0;bottom:0;left:var(--scan);width:2px;
+  background:#ffd400;box-shadow:0 0 22px #ffd400;transform:translateX(-1px)}
+.ox-scan-line:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:54px;height:54px;border-radius:50%;display:grid;place-items:center;
+  background:#ffd400;color:#05070f;font-size:22px;font-weight:800}
+.ox-scan-range{width:100%;accent-color:#ffd400;cursor:ew-resize}
+.ox-d-spec{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:980px;margin:0 auto}
+.ox-d-spec-rows{background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 9px);
+  border:1px solid rgba(255,255,255,.14);padding:10px 28px}
+.ox-d-spec-rows div{display:grid;grid-template-columns:110px 1fr;gap:18px;
+  padding:20px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.ox-d-spec-rows div:last-child{border-bottom:0}
+.ox-d-spec-rows span{font:600 10px ui-monospace,monospace;letter-spacing:.28em;color:#ffd400;text-transform:uppercase}
+.ox-d-spec-rows strong{line-height:1.6}
+.ox-d-proof{display:block;background:#fff;color:#0a0d1a;border-left:7px solid #ffd400;
+  padding:30px;text-decoration:none;transition:.25s}
+.ox-d-proof:hover{background:#ffd400}
+.ox-d-proof small{font:600 10px ui-monospace,monospace;letter-spacing:.3em}
+.ox-d-proof h3{font-size:28px;margin:14px 0 10px}
+.ox-d-proof p{line-height:1.7;color:rgba(10,13,26,.78)}
+.ox-d-next{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  max-width:980px;margin:100px auto 0}
+.ox-d-next button,.ox-d-next a{background:transparent;border:1px solid rgba(255,255,255,.35);
+  color:#fff;padding:18px 28px;font:600 11px ui-monospace,monospace;letter-spacing:.26em;
+  cursor:pointer;text-decoration:none}
+.ox-d-next .ox-d-next-btn{background:#fff;color:#0a0d1a;border-left:7px solid #ffd400}
+.ox-d-next button:hover,.ox-d-next a:hover{background:#ffd400;color:#0a0d1a}
+.ox-progress{position:absolute;z-index:8;right:4vw;bottom:96px;width:64px;height:64px;
+  border-radius:50%;border:0;background:rgba(5,8,18,.55);color:#ffd400;cursor:pointer;
+  display:grid;place-items:center}
+.ox-progress svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.ox-progress circle{fill:none;stroke-width:3}
+.ox-prog-bg{stroke:rgba(255,255,255,.22)}
+.ox-prog-arc{stroke:#ffd400;stroke-dasharray:276;stroke-dashoffset:276;stroke-linecap:round}
+.ox-progress span{font-size:20px}
+.ox-menu{z-index:10}
+@media(max-width:760px){
+  .ox-hud{display:none}.ox-counter{top:70px}.ox-back{left:20px;top:18px}
+  .ox-menu-btn{top:18px;right:20px}
+  .ox-detail-scroll{padding:0 20px 100px}
+  .ox-d-hero{min-height:100svh;margin:0;padding:110px 0 70px}
+  .ox-d-grid,.ox-d-spec{grid-template-columns:1fr}
+  .ox-scan-stage{height:340px}.ox-scan{padding:20px}
+  .ox-d-next{flex-direction:column}.ox-d-next button,.ox-d-next a{text-align:center}
+  .ox-progress{right:18px;bottom:78px;width:56px;height:56px}
+}
